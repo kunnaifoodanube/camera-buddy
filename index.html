@@ -1858,7 +1858,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const P = PCCoach.PURPOSES, ic = { social: "phone", sell: "bag", contest: "trophy" };
     v.innerHTML = `${topbar("ก่อนให้บัดดี้ดูรูป", "home")}<div class="page">
       <div style="display:flex;gap:12px;align-items:center;margin-top:4px"><img src="${p.url}" alt="รูปที่เลือก" style="width:88px;height:88px;object-fit:cover;border-radius:16px;flex:none">
-        <div><h2 style="margin:0;font-size:20px;line-height:1.35">ถ่ายรูปนี้ไว้ทำอะไรคะ?</h2><p class="muted" style="margin:4px 0 0;font-size:14px">บัดดี้จะดูให้ตรงกับงานที่จะใช้</p></div></div>
+        <div><h2 style="margin:0;font-size:20px;line-height:1.35">รูปนี้จะใช้งานด้านไหนคะ?</h2><p class="muted" style="margin:4px 0 0;font-size:14px">บัดดี้จะดูให้ตรงกับงานที่จะใช้</p></div></div>
       <div class="pur-list" id="prPur" style="margin-top:18px">${Object.entries(P).map(([k, x]) => `<button class="pur${k === p.purpose ? " on" : ""}" data-k="${k}" aria-pressed="${k === p.purpose}"><span class="pi p-${k}">${I(ic[k], 24)}</span><span><b>${esc(x.label)}</b><small>${esc(x.sub)}</small></span></button>`).join("")}</div>
       <div class="sec-title" style="margin-top:20px">เป็นภาพแบบไหน</div>
       <div class="chips" id="prGenre">${Object.entries(PCCoach.GENRES).map(([g, t]) => `<button class="chip${g === p.genreChosen ? " on" : ""}" data-g="${g}" aria-pressed="${g === p.genreChosen}">${esc(g === "auto" ? "ให้บัดดี้เดา" : t)}</button>`).join("")}</div>
