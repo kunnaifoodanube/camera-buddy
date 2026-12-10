@@ -242,6 +242,13 @@ details.more[open]>summary .ic{transform:rotate(90deg)}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 /* purpose (v0.8.0): pick what the photo is for, then see a verdict per purpose */
 .pur-list{display:flex;flex-direction:column;gap:10px}
+/* v0.8.2 "?" next to AI-related buttons: when to use Buddy alone vs with AI (owner 2026-12-10) */
+.qbtn{width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--sage-ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.qrow{display:flex;gap:10px;align-items:center}.qrow>.btn{flex:1;margin:0}
+.ah{border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);margin-top:12px;overflow:hidden}
+.ah h3{margin:0;padding:10px 14px;font-size:16px}.ah.me h3{background:var(--sage-light)}.ah.ai h3{background:var(--sun-light)}
+.ah ul{margin:0;padding:10px 14px 12px 32px;font-size:14.5px;line-height:1.6}
+.ah-tip{margin-top:14px;padding:12px 14px;border-radius:var(--r-md);background:var(--sky);color:var(--sky-ink);font-weight:700;text-align:center;font-size:15.5px}
 .pur{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:76px}
 .pur.on{border:2px solid var(--sage-ink);background:var(--sage-light)}
 .pur .pi{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
@@ -556,6 +563,7 @@ const CBIcons = (() => {
  "bag": "<path d=\"M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z\"/><path d=\"M9 8V6.5a3 3 0 0 1 6 0V8\"/>",
  "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0z\"/><path d=\"M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7\"/>",
  "tick": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>",
+ "help": "<circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9\"/><path d=\"M12 17.3v.2\"/>",
  "copy": "<rect x=\"8\" y=\"8\" width=\"11\" height=\"12\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h8\"/>"
 };
   function icon(name, size = 24, cls = "") { return `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`; }
@@ -1707,7 +1715,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.8.1";
+  const APP_VERSION = "0.8.2";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -1900,7 +1908,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="pur-list" id="prPur" style="margin-top:18px">${Object.entries(P).map(([k, x]) => `<button class="pur${k === p.purpose ? " on" : ""}" data-k="${k}" aria-pressed="${k === p.purpose}"><span class="pi p-${k}">${I(ic[k], 24)}</span><span><b>${esc(x.label)}</b><small>${esc(x.sub)}</small></span></button>`).join("")}</div>
       <div class="sec-title" style="margin-top:20px">เป็นภาพแบบไหน</div>
       <div class="chips" id="prGenre">${Object.entries(PCCoach.GENRES).map(([g, t]) => `<button class="chip${g === p.genreChosen ? " on" : ""}" data-g="${g}" aria-pressed="${g === p.genreChosen}">${esc(g === "auto" ? "ให้บัดดี้เดา" : t)}</button>`).join("")}</div>
-      <button class="btn btn-amber full" id="prGo" style="margin-top:22px;width:100%">${I("camera", 22)}ให้บัดดี้ดูรูป</button>
+      <div class="qrow" style="margin-top:22px"><button class="btn btn-amber full" id="prGo">${I("camera", 22)}ให้บัดดี้ดูรูป</button>${qBtn()}</div>
       <p class="cap muted" style="text-align:center;margin-top:8px">บัดดี้จำตัวเลือกนี้ไว้ใช้ครั้งหน้าค่ะ · <button class="linkbtn" id="prInfo">บัดดี้ดูอะไรบ้าง</button></p></div>`;
     $("#prPur").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; p.purpose = b.dataset.k; renderPrep(); };
     $("#prGenre").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; p.genreChosen = b.dataset.g; renderPrep(); };
@@ -1911,6 +1919,22 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       startAnalysis();
     };
   }
+  const qBtn = () => `<button class="qbtn" data-help="ai" aria-label="บัดดี้วัดเอง กับใช้ AI ต่างกันยังไง">${I("help", 22)}</button>`;
+  function aiHelpHTML() {
+    return `<h2 style="margin:0 0 4px">บัดดี้วัดเอง กับใช้ AI ต่างกันยังไง</h2>
+      <div class="ah me"><h3>บัดดี้วัดเอง (ไม่ใช้ AI)</h3><ul>
+        <li>เร็ว ผลขึ้นทันที · ไม่ต้องเข้าสู่ระบบ · ใช้ได้ไม่จำกัด</li>
+        <li>ดูได้: ภาพมืดหรือสว่างไป ชัดไหม มีเม็ดหยาบไหม สีเพี้ยนไหม</li>
+        <li>ดูไม่ได้: ในภาพมีอะไร จัดองค์ประกอบดีไหม มีอารมณ์หรือเรื่องเล่าไหม</li>
+        <li><b>เหมาะกับ</b> เช็กเร็ว ๆ ระหว่างถ่าย ถ่ายหลายรูปติดกัน หรือตอนใช้ AI ครบโควตา</li></ul></div>
+      <div class="ah ai"><h3>บัดดี้ + AI</h3><ul>
+        <li>รอประมาณ 10–30 วินาที · ต้องเข้าสู่ระบบ Puter (ฟรี) · ใช้ได้ชั่วโมงละ 10 รูป วันละ 30 รูป</li>
+        <li>ดูได้ทุกอย่างข้างบน และรู้ว่าในภาพมีอะไร ดูองค์ประกอบ อารมณ์ เรื่องราว แล้วแนะนำเจาะจงกับภาพนั้น</li>
+        <li><b>เหมาะกับ</b> ภาพที่จะใช้จริง เช่น ส่งงาน ลงขาย หรือส่งประกวด</li></ul></div>
+      <div class="ah-tip">จำง่าย ๆ: เช็กเร็วใช้บัดดี้ · ภาพจริงจังใช้ AI</div>
+      <p class="small muted" style="margin-top:10px">ปิด–เปิดการใช้ AI ได้ที่หน้าโปรไฟล์ ปุ่ม "ใช้ AI วิเคราะห์"</p>`;
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest('[data-help="ai"]'); if (b) { e.preventDefault(); openSheet(aiHelpHTML()); } });
   function criteriaHTML() {
     const P = PCCoach.PURPOSES, ic = { social: "phone", sell: "bag", contest: "trophy" };
     return `<h2 style="margin:0 0 4px">บัดดี้ดูอะไรบ้าง</h2><p class="muted" style="margin:0">รูปเดียวกัน ใช้กับงานต่างกัน ก็ดูต่างกันนะคะ</p>
@@ -2138,8 +2162,8 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         <a class="h-tile" href="#works"><span class="t-ic">${I("bookmark", 24)}</span><b>ผลงานของฉัน</b><span>ภาพที่บันทึกไว้</span></a>
         <a class="h-tile" href="#chat"><span class="t-ic">${I("chat", 24)}</span><b>คุยกับบัดดี้</b><span>ถามเรื่องถ่ายภาพ</span></a>
       </div>
-      ${ai.puter && ai.kind === "none" ? `<div class="login-card"><b>ให้บัดดี้ใช้ AI ช่วยดูรูป</b><p>เข้าสู่ระบบด้วยบัญชี Puter ของคุณเอง (สมัครฟรี) บัดดี้จะดูได้ละเอียดขึ้นค่ะ ถ้ายังไม่เข้า บัดดี้วัดแสง ความคม และสีให้ได้นะคะ</p><button class="btn btn-amber btn-block" id="btnPuter">${I("user", 22)}เข้าสู่ระบบ / สมัคร Puter</button><p class="fine">รูปที่ส่งให้ AI จะผ่าน Puter ไปยังผู้ให้บริการ AI · แอปไม่เก็บรูปไว้บนเซิร์ฟเวอร์</p></div>` : ""}
-      ${ai.kind === "puter" ? `<p class="h-status"><i></i>เชื่อม AI แล้ว · ${esc(ai.puterUser)}</p>` : ""}
+      ${ai.puter && ai.kind === "none" ? `<div class="login-card"><b>ให้บัดดี้ใช้ AI ช่วยดูรูป</b><p>เข้าสู่ระบบด้วยบัญชี Puter ของคุณเอง (สมัครฟรี) บัดดี้จะดูได้ละเอียดขึ้นค่ะ ถ้ายังไม่เข้า บัดดี้วัดแสง ความคม และสีให้ได้นะคะ</p><div class="qrow"><button class="btn btn-amber btn-block" id="btnPuter">${I("user", 22)}เข้าสู่ระบบ / สมัคร Puter</button>${qBtn()}</div><p class="fine">รูปที่ส่งให้ AI จะผ่าน Puter ไปยังผู้ให้บริการ AI · แอปไม่เก็บรูปไว้บนเซิร์ฟเวอร์</p></div>` : ""}
+      ${ai.kind === "puter" ? `<div class="qrow" style="justify-content:center"><p class="h-status" style="margin:0"><i></i>เชื่อม AI แล้ว · ${esc(ai.puterUser)}</p>${qBtn()}</div>` : ""}
       ${canOfferInstall() ? `<button class="btn btn-cream btn-block" id="btnInstall" style="margin-top:14px">${I("home", 22)}ติดตั้งเป็นแอปบนมือถือ</button>` : ""}
     </div>`;
     $("#btnLib").onclick = () => $("#inLibrary").click();
@@ -2184,7 +2208,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="ovbar"><div class="ovseg" id="ovSeg" aria-label="เครื่องมือดูบนภาพ"><button class="chip on" data-o="none" aria-pressed="true">${I("image", 20)}<span>ภาพปกติ</span></button><button class="chip" data-o="grid">${I("grid", 20)}<span>เส้นสามส่วน</span></button><button class="chip" data-o="clip">${I("sun", 20)}<span>สว่าง-มืด</span></button><button class="chip" data-o="focus">${I("target", 20)}<span>จุดที่คม</span></button></div>
         <p class="cap" id="ovLegend"></p></div>
       <div class="sect">
-        ${p.aiPending ? `<div class="note" role="status" aria-live="polite" style="align-items:center">${I("bulb", 20)}<span><b>บัดดี้กำลังดูละเอียดด้วย AI...</b><br><span id="aiWaitNote">${esc(p.aiNote || "ระหว่างนี้ดูผลเบื้องต้นด้านล่างได้เลยค่ะ หน้านี้จะอัปเดตเองเมื่อเสร็จ")}</span></span><button class="linkbtn" id="btnSkipAI">ข้าม</button></div>` : ""}
+        ${p.aiPending ? `<div class="note" role="status" aria-live="polite" style="align-items:center">${I("bulb", 20)}<span><b>บัดดี้กำลังดูละเอียดด้วย AI...</b><br><span id="aiWaitNote">${esc(p.aiNote || "ระหว่างนี้ดูผลเบื้องต้นด้านล่างได้เลยค่ะ หน้านี้จะอัปเดตเองเมื่อเสร็จ")}</span></span><button class="linkbtn" id="btnSkipAI">ข้าม</button>${qBtn()}</div>` : ""}
         ${p.aiError ? oops(p.aiError) + (PCCoach.AI.kind !== "none" ? `<button class="btn btn-outline full" id="btnRetryAI" style="margin:8px 0 4px">${I("bulb", 20)}ให้ AI ดูอีกครั้ง</button>` : "") : ""}
         ${purposeHTML(p)}
         <div class="bsay"><div class="glow">${pose("guide", 84)}</div><div class="bubble"><b>${esc(r.line || "บัดดี้ดูรูปให้แล้วค่ะ")}</b><p>${allGen ? `ยังไม่เจอจุดที่ต้องแก้ชัด ๆ ค่ะ ลองทำ ${tf.length} อย่างนี้ดูนะคะ` : `ลองปรับ ${tf.length} จุดนี้ก่อนนะคะ`}</p></div></div>
@@ -2462,7 +2486,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="prof"><div class="av-wrap">${avatar("lg")}<span class="dot ${on ? "" : "off"}"></span></div><div><h2>บัดดี้</h2><div class="muted" style="font-size:15px">Camera Buddy</div>
         <span class="status ${on ? "" : "off"}">${on ? "ออนไลน์" : "ใช้เครื่องวัดในเครื่อง"}</span></div></div>
       <p class="small muted" style="margin:8px 2px 14px">${k === "puter" ? `ใช้ AI ผ่านบัญชี Puter ของคุณ (${esc(PCCoach.AI.puterUser)})` : k === "claude" ? "ใช้ AI ผ่านบัญชี claude.ai ของคุณ" : k === "gemini" ? "ใช้ Gemini ด้วย API Key ของคุณ" : "ยังไม่ได้เข้าสู่ระบบ Puter — ยังวัดแสง ความคม สี และนอยส์ได้ตามปกติ"}</p>
-      <div class="set"><div class="li"><label class="switch"><span>ใช้ AI วิเคราะห์</span><input type="checkbox" id="pAI" ${useAI() ? "checked" : ""}></label></div></div>
+      <div class="set"><div class="li qrow"><label class="switch" style="flex:1"><span>ใช้ AI วิเคราะห์</span><input type="checkbox" id="pAI" ${useAI() ? "checked" : ""}></label>${qBtn()}</div></div>
       <div class="set"><div class="li"><div class="lh" style="margin-bottom:10px">ประเภทภาพที่ถ่ายบ่อย</div><div class="chips" id="pGenre">${Object.entries(PCCoach.GENRES).map(([g, t]) => `<button class="chip ${g === state.defaultGenre ? "on" : ""}" data-g="${g}">${esc(t)}</button>`).join("")}</div></div></div>
       <div class="set"><div class="li"><div class="lh">โควตาการใช้งาน AI</div>
         <div class="qrow"><span>ชั่วโมงนี้</span><b>${q.usedHour} / ${q.limits.perHour}</b>${qbar(q.usedHour, q.limits.perHour)}</div>
