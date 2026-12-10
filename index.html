@@ -1715,7 +1715,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.8.3";
+  const APP_VERSION = "0.8.4";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2135,6 +2135,25 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; if (location.hash.slice(1) === "" || location.hash === "#home") renderHome(); });
   window.addEventListener("appinstalled", () => { installEvt = null; toast("ติดตั้ง Camera Buddy แล้ว เปิดจากหน้าจอหลักได้เลยค่ะ"); renderHome(); });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  // v0.8.4: the Android app keeps the page alive in the background, so testers kept seeing an old version.
+  // When the app comes back to the front, check version.txt and reload if a newer version is live
+  // (never in the middle of a photo: only on home, tips, works or profile).
+  let lastVerCheck = 0;
+  async function checkForUpdate() {
+    if (location.protocol !== "https:" || Date.now() - lastVerCheck < 60000) return;
+    lastVerCheck = Date.now();
+    try {
+      const r = await fetch("version.txt?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const v = (await r.text()).trim();
+      if (!v || v === APP_VERSION) return;
+      const h = (location.hash || "#home").slice(1);
+      if (["home", "tips", "works", "profile", ""].includes(h)) { history.replaceState(null, "", location.pathname + "#home"); location.reload(); }
+      else toast("มีเวอร์ชันใหม่ของแอปแล้ว กลับหน้าแรกเพื่ออัปเดตค่ะ", 3500);
+    } catch (e) {}
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkForUpdate(); });
+  window.addEventListener("hashchange", () => { if (location.hash === "#home") checkForUpdate(); });
   const canOfferInstall = () => !isStandalone() && (installEvt || isIOS() || /android/i.test(navigator.userAgent));
   async function installApp() {
     if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; renderHome(); return; }
@@ -2500,7 +2519,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         ${k === "puter" ? `<div class="li" style="display:grid;gap:8px"><div class="lh">โมเดล AI</div><select class="field" id="puModel"><option value="">ค่าเริ่มต้นของ Puter</option>${PCCoach.AI.puterModel ? `<option value="${esc(PCCoach.AI.puterModel)}" selected>${esc(PCCoach.AI.puterModel)}</option>` : ""}</select>
           <details class="small"><summary>ยอดเครดิตจาก Puter</summary><pre id="puUsage" style="white-space:pre-wrap;font-size:13px;max-height:200px;overflow:auto">กำลังโหลด…</pre></details></div>` : ""}
       </div>` : ""}
-      <div class="set"><div class="li privacy"><span class="ib">${I("info", 22)}</span><div><div class="lh">รูปไม่ถูกเก็บบนเซิร์ฟเวอร์</div><ul class="bul small" style="margin-top:4px"><li>ภาพอยู่ในหน้านี้เท่านั้น บัดดี้ไม่เก็บไว้บนเซิร์ฟเวอร์</li><li>เมื่อใช้ AI ภาพที่ย่อเหลือไม่เกิน 1280 px และตัดข้อมูลกล้อง/ตำแหน่งออกแล้ว จะถูกส่งให้ AI ดูตามเงื่อนไขของผู้ให้บริการ</li><li>"ผลงาน" เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น</li><li>การนำภาพไปใช้ทดสอบหรือวิจัย ต้องได้รับความยินยอมก่อนเสมอ</li></ul><a href="privacy.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:600">อ่านนโยบายความเป็นส่วนตัว</a></div></div></div>
+      <div class="set"><div class="li privacy"><span class="ib">${I("info", 22)}</span><div><div class="lh">รูปไม่ถูกเก็บบนเซิร์ฟเวอร์</div><ul class="bul small" style="margin-top:4px"><li>ภาพอยู่ในหน้านี้เท่านั้น บัดดี้ไม่เก็บไว้บนเซิร์ฟเวอร์</li><li>เมื่อใช้ AI ภาพที่ย่อเหลือไม่เกิน 1024 px และตัดข้อมูลกล้อง/ตำแหน่งออกแล้ว จะถูกส่งให้ AI ดูตามเงื่อนไขของผู้ให้บริการ</li><li>"ผลงาน" เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น</li><li>การนำภาพไปใช้ทดสอบหรือวิจัย ต้องได้รับความยินยอมก่อนเสมอ</li></ul><a href="privacy.html" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:600">อ่านนโยบายความเป็นส่วนตัว</a></div></div></div>
       <button class="btn btn-danger btn-block" id="pWipe" style="margin-top:2px">${I("trash", 20)}ลบภาพ ผลวิเคราะห์ และผลงานทั้งหมด</button>
       <div class="sec-title">สำหรับผู้ทดสอบ</div><div class="set"><div class="li"><button class="btn btn-outline btn-block" id="pLogs">${I("copy", 20)}คัดลอกบันทึกการทดสอบ (${state.logs.length})</button></div></div>
       ${promoCard()}
