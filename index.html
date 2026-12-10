@@ -1432,7 +1432,7 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
   }
 
   /* ---------- usage limiter (per browser) ---------- */
-  const LIMITS = { perHour: 10, perDay: 30, minGapSec: 15 };
+  const LIMITS = { perHour: 10, perDay: 30, minGapSec: 5 }; // v0.8.1: 15 s made back-to-back photos feel slow
   const memLog = [];
   function readLog() { try { return JSON.parse(localStorage.getItem("pc_ai_log") || "[]"); } catch (e) { return memLog.slice(); } }
   function writeLog(a) { try { localStorage.setItem("pc_ai_log", JSON.stringify(a)); } catch (e) { memLog.length = 0; memLog.push(...a); } }
@@ -1707,7 +1707,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.8.0";
+  const APP_VERSION = "0.8.1";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -1773,7 +1773,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     try { const img = new Image(); img.src = url; await img.decode(); return img; } catch (e) { return null; } finally { URL.revokeObjectURL(url); }
   }
   const canvasOf = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
-  async function prepare(file, aiMax = 1280) {
+  async function prepare(file, aiMax = 1024) { // v0.8.1: 1280 → 1024 px for a faster AI reply
     // Android galleries often report an empty or odd file.type, so the real format is read from the file's first bytes.
     if (file.size > MAX_BYTES) throw new Error("ไฟล์ใหญ่เกิน 20 MB");
     const buf = await file.arrayBuffer();
@@ -1844,13 +1844,51 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     state.pending = p;
     go("prep");
   }
+  // v0.8.1 (owner 2026-12-10: waiting for the AI felt too long): show Buddy's own measurements at once,
+  // then let the AI look in the background and fill in the same page when it answers.
+  function quickLocal(photo) {
+    photo.local = photo.local || PCCoach.localReport(photo.metrics, photo.exif, photo);
+    photo.genreChosen = photo.genreChosen || state.defaultGenre;
+    photo.ai = null; photo.aiMeta = null; photo.aiError = null;
+    photo.genre = photo.genreChosen !== "auto" ? photo.genreChosen : "other";
+    photo.reaction = RX.forPhoto(photo);
+  }
+  async function aiInBackground(p) {
+    if (!(useAI() && PCCoach.AI.kind !== "none")) {
+      if (useAI()) p.aiError = PCCoach.aiErrorMessage({ code: "no_ai" });
+      addLog(p, "analyze"); return;
+    }
+    p.aiPending = true; p.aiAbort = new AbortController(); p.aiStart = Date.now();
+    const prompt = PCCoach.buildAnalyzePrompt({ metrics: p.metrics, exif: p.exif, genre: p.genreChosen, intent: p.intent || "", purpose: p.purpose || state.defaultPurpose });
+    const t0 = new Date();
+    try {
+      const r = await PCCoach.callAI(prompt, [p.blob], { signal: p.aiAbort.signal, onProgress: (t) => { p.aiNote = t; const n = document.getElementById("aiWaitNote"); if (n && state.before === p) n.textContent = t; } });
+      p.ai = PCCoach.normalizeAnalysis(PCCoach.parseJSON(r.text));
+      p.aiMeta = { engine: r.engine, model: r.model, promptVersion: PCCoach.PROMPT_VERSION, date: t0.toISOString(), seconds: Math.round((Date.now() - t0) / 1000), raw: r.text };
+    } catch (e) {
+      p.aiError = e && e.name === "AbortError" ? "ข้าม AI ตามที่เลือก — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : (e instanceof SyntaxError || /JSON/.test(e && e.message)) ? "AI ตอบกลับมาแบบอ่านไม่ออกค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ" : PCCoach.aiErrorMessage(e);
+      p.aiMeta = { engine: PCCoach.AI.kind, model: null, promptVersion: PCCoach.PROMPT_VERSION, date: t0.toISOString(), error: (e && (e.code || e.message)) || "error" };
+    }
+    p.aiPending = false; p.aiAbort = null; p.aiNote = "";
+    p.genre = p.genreChosen !== "auto" ? p.genreChosen : (p.ai && p.ai.genre) || "other";
+    p.reaction = RX.forPhoto(p);
+    addLog(p, "analyze");
+    // refresh the page only if this photo is still the one on screen
+    if (state.before === p && location.hash === "#result") {
+      if (quotaStop(p.aiMeta, "result")) { go("quota"); return; }
+      const y = window.scrollY; renderResult(); window.scrollTo(0, y);
+      if (p.ai) toast("บัดดี้ดูละเอียดเสร็จแล้วค่ะ", 2200);
+    }
+  }
   async function startAnalysis() {
     const p = state.pending; if (!p) { go("home"); return; }
     state.pending = null;
-    await analyzePrepared(p);
+    if (state.before && state.before.aiAbort) { try { state.before.aiAbort.abort(); } catch (e) {} }
+    quickLocal(p);
     clearPhotos(p.url);
     Object.assign(state, { batch: null, before: p, after: null, compare: null, chat: [], resultBack: "home" });
-    go(quotaStop(p.aiMeta, "result") ? "quota" : "result");
+    go("result");
+    aiInBackground(p);
   }
   function renderPrep() {
     const v = $("#v-prep"), p = state.pending;
@@ -2146,6 +2184,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="ovbar"><div class="ovseg" id="ovSeg" aria-label="เครื่องมือดูบนภาพ"><button class="chip on" data-o="none" aria-pressed="true">${I("image", 20)}<span>ภาพปกติ</span></button><button class="chip" data-o="grid">${I("grid", 20)}<span>เส้นสามส่วน</span></button><button class="chip" data-o="clip">${I("sun", 20)}<span>สว่าง-มืด</span></button><button class="chip" data-o="focus">${I("target", 20)}<span>จุดที่คม</span></button></div>
         <p class="cap" id="ovLegend"></p></div>
       <div class="sect">
+        ${p.aiPending ? `<div class="note" role="status" aria-live="polite" style="align-items:center">${I("bulb", 20)}<span><b>บัดดี้กำลังดูละเอียดด้วย AI...</b><br><span id="aiWaitNote">${esc(p.aiNote || "ระหว่างนี้ดูผลเบื้องต้นด้านล่างได้เลยค่ะ หน้านี้จะอัปเดตเองเมื่อเสร็จ")}</span></span><button class="linkbtn" id="btnSkipAI">ข้าม</button></div>` : ""}
         ${p.aiError ? oops(p.aiError) + (PCCoach.AI.kind !== "none" ? `<button class="btn btn-outline full" id="btnRetryAI" style="margin:8px 0 4px">${I("bulb", 20)}ให้ AI ดูอีกครั้ง</button>` : "") : ""}
         ${purposeHTML(p)}
         <div class="bsay"><div class="glow">${pose("guide", 84)}</div><div class="bubble"><b>${esc(r.line || "บัดดี้ดูรูปให้แล้วค่ะ")}</b><p>${allGen ? `ยังไม่เจอจุดที่ต้องแก้ชัด ๆ ค่ะ ลองทำ ${tf.length} อย่างนี้ดูนะคะ` : `ลองปรับ ${tf.length} จุดนี้ก่อนนะคะ`}</p></div></div>
@@ -2181,7 +2220,8 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       </div>`;
     bindOverlay(p); bindLog(p.logId); bindBento(v); bindPurpose(p);
     $("#btnSave").onclick = () => saveWork(p);
-    if ($("#btnRetryAI")) $("#btnRetryAI").onclick = async () => { await analyzePrepared(p); renderResult(); };
+    if ($("#btnRetryAI")) $("#btnRetryAI").onclick = () => { p.aiError = null; p.aiPending = true; renderResult(); aiInBackground(p); };
+    if ($("#btnSkipAI")) $("#btnSkipAI").onclick = () => { if (p.aiAbort) p.aiAbort.abort(); };
   }
   function bindOverlay(p) {
     const cv = $("#ov"); if (!cv) return;
