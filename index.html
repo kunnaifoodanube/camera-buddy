@@ -240,6 +240,35 @@ details.more[open]>summary .ic{transform:rotate(90deg)}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;margin:0}
 .kv dt{color:var(--muted)} .kv dd{margin:0}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
+/* purpose (v0.8.0): pick what the photo is for, then see a verdict per purpose */
+.pur-list{display:flex;flex-direction:column;gap:10px}
+.pur{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:76px}
+.pur.on{border:2px solid var(--sage-ink);background:var(--sage-light)}
+.pur .pi{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.pur b{display:block;font-size:16px}.pur small{display:block;font-size:13px;color:var(--muted)}
+.pi.p-social{background:#fff;color:var(--sage-ink)}.pi.p-sell{background:var(--sun-light);color:var(--sun-ink)}.pi.p-contest{background:var(--sky);color:var(--sky-ink)}
+.pp{margin:4px 0 14px}
+.pp-h{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:8px}
+.linkbtn{border:0;background:none;color:var(--sage-ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.pp-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--line);padding:4px;border-radius:14px}
+.pp-tabs button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:14.5px;cursor:pointer}
+.pp-tabs button.on{background:var(--surface);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(39,59,56,.12)}
+.pp-card{border-radius:var(--r-md);padding:14px;margin-top:10px}
+.pp-card.good{background:var(--sage-light);border:1px solid #C9DCCF}.pp-card.fix{background:var(--sun-light);border:1px solid #F0DDA8}
+.pp-top{display:flex;align-items:center;gap:10px}.pp-top b{font-size:17px;line-height:1.35}
+.pp-badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;color:#fff}
+.good .pp-badge{background:var(--sage-ink)}.fix .pp-badge{background:var(--sun-ink)}
+.pp-checks{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pp-c{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pp-c .dot{width:26px;height:26px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.pp-c .dot.ok{background:var(--sage-light);color:var(--sage-deep)}.pp-c .dot.no{background:var(--sun-light);color:var(--sun-ink)}.pp-c .dot.na{background:var(--line);color:var(--muted)}
+.pp-c span{font-size:15px;font-weight:600;line-height:1.4}.pp-c small{display:block;font-size:13.5px;color:var(--sun-ink);font-weight:400;line-height:1.45;margin-top:2px}
+.pp-src{font-size:12.5px;color:var(--muted);margin-top:8px;display:flex;gap:6px;align-items:center}
+.crit{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--border);background:var(--surface);margin-top:12px}
+.crit h3{margin:0;font-size:16px;display:flex;gap:10px;align-items:center;padding:10px 14px}
+.crit ul{margin:0;padding:10px 14px 4px 32px;font-size:14.5px;line-height:1.55}.crit .ok{padding:0 14px;font-size:14px;font-weight:600}.crit .src{padding:4px 14px 10px;font-size:12.5px;color:var(--muted)}
+.crit.c-social h3{background:var(--sage-light)}.crit.c-sell h3{background:var(--sun-light)}.crit.c-contest h3{background:var(--sky)}
+.crit.c-social .ok{color:var(--sage-deep)}.crit.c-sell .ok{color:var(--sun-ink)}.crit.c-contest .ok{color:var(--sky-ink)}
 .chip{border:0;border-radius:var(--r-pill);background:var(--chip-bg);color:var(--chip-fg);padding:0 16px;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
 .chip.on{background:var(--chip-on-bg);color:var(--chip-on-fg);font-weight:600}
 .find{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -463,6 +492,7 @@ section[data-dim="color"] .tipcard .ib,.tipcard[data-cdim="color"] .ib,section[d
   <section class="view" id="v-work"></section>
   <section class="view" id="v-tips"></section>
   <section class="view" id="v-profile"></section>
+  <section class="view" id="v-prep"></section>
   <section class="view" id="v-result"></section>
   <section class="view" id="v-batch"></section>
   <section class="view" id="v-adjust"></section>
@@ -522,6 +552,10 @@ const CBIcons = (() => {
  "book": "<path d=\"M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1c3-2 6-2 9-1V5c-3-1-6-1-9 1z M12 6v14\"/>",
  "info": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 11v5M12 8h.01\"/>",
  "chevron": "<path d=\"M9 5l7 7-7 7\"/>",
+ "phone": "<rect x=\"6\" y=\"2.5\" width=\"12\" height=\"19\" rx=\"2.5\"/><path d=\"M10.5 18.5h3\"/>",
+ "bag": "<path d=\"M5 8h14l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3z\"/><path d=\"M9 8V6.5a3 3 0 0 1 6 0V8\"/>",
+ "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0z\"/><path d=\"M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7\"/>",
+ "tick": "<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>",
  "copy": "<rect x=\"8\" y=\"8\" width=\"11\" height=\"12\" rx=\"2\"/><path d=\"M5 15V6a2 2 0 0 1 2-2h8\"/>"
 };
   function icon(name, size = 24, cls = "") { return `<svg class="ic ${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`; }
@@ -965,7 +999,7 @@ if (typeof module !== "undefined") module.exports = PCEngine;
  * 4) Usage limiter so nobody is surprised by quota use
  */
 const PCCoach = (() => {
-  const PROMPT_VERSION = "analyze-v1.8";
+  const PROMPT_VERSION = "analyze-v1.9";
   const BATCH_PROMPT_VERSION = "batch-v1.5";
   const CHAT_PROMPT_VERSION = "chat-v1.3";
   const COMPARE_PROMPT_VERSION = "compare-v1.4";
@@ -978,8 +1012,33 @@ const PCCoach = (() => {
     technical: "คุณภาพทางเทคนิค",
   };
   const GENRES = {
-    auto: "ให้ระบบเดา", portrait: "ภาพคน", pet: "สัตว์เลี้ยง", landscape: "วิว/ทิวทัศน์",
-    food: "อาหาร", street: "สตรีท/ชีวิตประจำวัน", night: "กลางคืน/แสงน้อย", other: "อื่น ๆ",
+    auto: "ให้ระบบเดา", portrait: "ภาพคน", architecture: "สถานที่/อาคาร", landscape: "วิว/ทิวทัศน์", product: "สินค้า",
+    food: "อาหาร", pet: "สัตว์เลี้ยง", street: "สตรีท/ชีวิตประจำวัน", night: "กลางคืน/แสงน้อย", abstract: "Abstract", other: "อื่น ๆ",
+  };
+  /* Owner 2026-12-10: judge a photo by what it will be used for. Each purpose cites ONE source so verdicts never contradict:
+     social = basic photography principles (relaxed for phones) · sell = Adobe Stock contributor quality guide + Amazon main-image rules
+     contest = PPA "12 Elements of a Merit Image". The criteria must be reviewed by experts (IOC) before research use. */
+  const PURPOSES = {
+    social: { label: "ลงโซเชียล / ทั่วไป", short: "โซเชียล", source: "หลักพื้นฐานการถ่ายภาพ", sub: "ให้ภาพน่าดู สื่อสารรู้เรื่อง",
+      checks: ["มองปุ๊บรู้ว่าถ่ายอะไร", "แสงพอดี ไม่มืดหรือจ้าจนเสียหน้า", "ฉากหลังไม่แย่งความสนใจ"], allow: "ภาพจากมือถือ ไม่ต้องคมระดับมืออาชีพ" },
+    sell: { label: "ขาย / ลงร้านออนไลน์", short: "ขาย", source: "Adobe Stock · ข้อกำหนดภาพสินค้า Amazon", sub: "ชัด สีตรงของจริง เกณฑ์แบบ stock",
+      checks: ["ของชัดทั้งชิ้น ไม่โดนตัดขอบ", "สีตรงกับของจริง", "ฉากหลังเรียบ ไม่มีของอื่นปน", "ไม่มีเม็ดหยาบ ไม่มีแสงสะท้อนบังป้าย"], allow: "พื้นหลังขาวจ้า (ตั้งใจให้เป็นแบบนี้)" },
+    contest: { label: "ส่งประกวด / งานศิลปะ", short: "ประกวด", source: "PPA 12 Elements of a Merit Image", sub: "อารมณ์ เรื่องราว ความคิดสร้างสรรค์",
+      checks: ["ดูแล้วรู้สึกอะไรบางอย่าง", "มีเรื่องเล่า หรือความคิดที่แปลกใหม่", "จุดสนใจชัด จัดองค์ประกอบลงตัว"], allow: "มืด เบลอ เอียง ถ้าดูแล้วตั้งใจ" },
+  };
+  const PURPOSE_COMMON = ["ตัวหลักชัด", "ไม่มีเม็ดหยาบจนตัวหลักเสีย"];
+  // what matters most for each kind of photo (tells the AI where to look; never a reason to ignore the purpose rules)
+  const GENRE_FOCUS = {
+    portrait: "ดวงตาชัด แสงบนหน้านุ่ม สีผิวเป็นธรรมชาติ ฉากหลังไม่แย่งความสนใจ ไม่ตัดเฟรมตรงข้อต่อ · ยอมได้: ฉากหลังเบลอ",
+    architecture: "เส้นตั้งของอาคารตรงไม่ล้มเอียง ขอบฟ้าตรง เห็นรายละเอียดทั้งส่วนสว่างและส่วนมืด ชัดทั่วภาพ",
+    landscape: "ขอบฟ้าตรง มีฉากหน้าเพิ่มมิติ ชัดทั่วภาพ ท้องฟ้าไม่ขาวโพลน",
+    product: "สินค้าชัดทั้งชิ้น สีตรงของจริง ฉากหลังสะอาด ไม่มีแสงสะท้อนบังป้าย · ยอมได้: พื้นหลังขาวจ้า แต่ตัวสินค้าต้องไม่ขาวโพลน",
+    food: "อาหารดูน่ากิน สีอุ่นเป็นธรรมชาติ จุดเด่นของจานชัด โต๊ะไม่รก",
+    pet: "ตาของสัตว์ชัด ถ่ายระดับสายตาสัตว์ ไม่เบลอจากการขยับ",
+    street: "จังหวะและเรื่องราว ตัวแบบชัด · ยอมได้: เม็ดหยาบหรือเอียงเล็กน้อยถ้าได้อารมณ์",
+    night: "จุดสว่างไม่ฟุ้ง ภาพไม่สั่น · ยอมได้: ภาพโดยรวมมืดและมีเม็ดหยาบบ้าง",
+    abstract: "รูปทรง เส้น สี จังหวะ และอารมณ์ · ยอมได้: เบลอ มืด เอียง สีจัด ถ้าดูแล้วตั้งใจ (ถามความตั้งใจแทนการติ)",
+    other: "จุดสนใจหลักชัดและเด่นที่สุดในภาพ ขอบภาพไม่มีสิ่งรบกวน",
   };
 
   /* ---------- formatting helpers ---------- */
@@ -1170,8 +1229,39 @@ const PCCoach = (() => {
     food: ["ใช้แสงธรรมชาติจากหน้าต่างด้านข้างหรือด้านหลังจาน", "เลือกมุมบนลงล่างสำหรับจานแบน มุม 45° สำหรับอาหารที่มีความสูง", "เก็บของรกออกจากโต๊ะ", "ปิดแฟลช"],
     street: ["รอจังหวะให้คนเดินเข้าฉากที่จัดไว้แล้ว", "ใช้เส้นถนน/ตึกนำสายตา", "ใช้ชัตเตอร์เร็วถ้าตัวแบบเคลื่อนไหว", "เคารพความเป็นส่วนตัวของผู้อื่น"],
     night: ["วางโทรศัพท์บนที่มั่นคง หรือใช้โหมดกลางคืน แล้วนิ่งไว้จนถ่ายเสร็จ", "แตะโฟกัสที่จุดสว่างของตัวแบบ แล้วเลื่อนความสว่างลงเล็กน้อยเพื่อเก็บสีไฟ", "หลีกเลี่ยงการซูมดิจิทัล", "เช็ดเลนส์ — คราบนิ้วทำให้ไฟฟุ้ง"],
+    architecture: ["ถือมือถือให้ตรง ไม่เงยหรือก้มมาก เส้นตึกจะไม่ล้ม", "เปิดเส้นกริด แล้วให้เส้นตั้งของตึกขนานกับเส้นกริด", "ถ่ายตอนแดดอ่อน เงาจะไม่ดำจนมองไม่เห็นรายละเอียด", "ถอยออกมาให้เห็นทั้งอาคาร หรือเลือกเก็บรายละเอียดเด่นเพียงจุดเดียว"],
+    product: ["วางของบนพื้นเรียบสีเดียว เช่น กระดาษขาวโค้งต่อขึ้นผนัง", "ใช้แสงจากหน้าต่างด้านข้าง ปิดไฟเหลือง", "ให้ของกินพื้นที่เกือบเต็มภาพ แต่ไม่โดนตัดขอบ", "เช็ดของให้สะอาด และระวังแสงสะท้อนบังป้าย"],
+    abstract: ["ตัดสินใจก่อนว่าอยากให้คนรู้สึกอะไร", "มองหารูปทรง เส้น หรือสีที่ซ้ำกันเป็นจังหวะ", "ลองเข้าใกล้มาก ๆ หรือเปลี่ยนมุมแปลก ๆ", "ถ้าตั้งใจให้เบลอหรือมืด ให้ทำแบบชัดเจนทั้งภาพ ไม่ใช่ครึ่ง ๆ กลาง ๆ"],
     other: ["ตัดสินใจก่อนว่าอะไรคือจุดสนใจหลัก แล้วให้เด่นที่สุดในภาพ", "เดินเข้าใกล้ตัวแบบอีกนิด", "ตรวจขอบภาพว่าไม่มีสิ่งรบกวน"],
   };
+  /* local (no-AI) verdict per purpose from the meter only — composition and story need AI */
+  function localPurposeChecks(m, genre) {
+    const k = m.sharp.index, nz = Math.max(m.noise.viewSigma, (m.detail && m.detail.noiseSigma) || 0), mean = m.exposure.mean;
+    const hi = m.exposure.highlightClipPct, lo = m.exposure.shadowClipPct, cast = m.color.castReliable ? Math.abs(m.color.castWarmth) : 0;
+    const artsy = genre === "abstract" || genre === "night" || genre === "street";
+    const out = {};
+    const mk = (ok, text, fix) => ({ ok, text, fix: ok ? "" : fix });
+    // social: relaxed
+    out.social = [
+      mk(k >= 0.25, k >= 0.45 ? "ตัวหลักชัดดี" : k >= 0.25 ? "ชัดพอสำหรับดูในมือถือ" : "ภาพยังเบลอ", "ถือมือถือให้นิ่ง แตะจอที่ตัวหลักก่อนกดถ่าย"),
+      mk(mean >= 60 && mean <= 200 && hi <= 8, "แสงพอดี", mean < 60 ? "ภาพมืดไป ย้ายไปใกล้หน้าต่างหรือเปิดไฟ" : "มีส่วนที่จ้าจนขาว แตะจอตรงส่วนสว่างแล้วเลื่อนความสว่างลง"),
+      mk(nz <= 5 || artsy, "ภาพไม่มีเม็ดหยาบรบกวน", "เม็ดหยาบเยอะ ถ่ายในที่สว่างขึ้นจะเนียนกว่า"),
+    ];
+    // sell: strict (stock + marketplace)
+    out.sell = [
+      mk(k >= 0.6, "ตัวสินค้าชัด", "ยังไม่คมพอสำหรับขาย วางมือถือบนที่มั่นคงแล้วแตะโฟกัสที่สินค้า"),
+      mk(nz <= 2.5, "ภาพเนียน ไม่มีเม็ดหยาบ", "มีเม็ดหยาบ ถ่ายในที่สว่างขึ้นหรือใช้แสงหน้าต่าง"),
+      mk(cast <= 0.3, "สีไม่เพี้ยน", "สีอมเหลืองหรือฟ้า ปิดไฟสี ใช้แสงธรรมชาติ"),
+      mk(mean >= 90 && lo <= 5, "ตัวสินค้าสว่างพอ", "ภาพมืดไป ลูกค้าจะเห็นรายละเอียดไม่ชัด เพิ่มแสงด้านข้าง"),
+    ];
+    // contest: technique only — mood and story need AI; dark/blur may be intentional
+    out.contest = [
+      mk(k >= 0.45 || artsy, artsy ? "ความชัดไม่ใช่ข้อบังคับของภาพแนวนี้" : "จุดที่ตั้งใจให้ชัด ชัดแล้ว", "ถ้าไม่ได้ตั้งใจให้เบลอ ตัวหลักควรชัดกว่านี้"),
+      mk(hi <= 5 || artsy, "ไม่มีส่วนจ้าจนเสียรายละเอียด", "มีส่วนจ้าจนขาว ถ้าไม่ได้ตั้งใจ ลองลดความสว่างลง"),
+      { ok: null, text: "อารมณ์และเรื่องราว ต้องให้ AI ดูค่ะ", fix: "" },
+    ];
+    return out;
+  }
 
   /* ---------- AI prompt ---------- */
   function compactMetrics(m, ex) {
@@ -1189,7 +1279,10 @@ const PCCoach = (() => {
 บัดดี้เป็นผู้หญิง: แทนตัวเองว่า "บัดดี้" เสมอ ลงท้ายประโยคแบบผู้หญิง (ค่ะ / คะ / นะคะ / น้า) ห้ามใช้ "ครับ" หรือ "ผม" · พูดเหมือนเพื่อนสาวช่วยดูรูป อบอุ่น ไม่สั่งสอน ไม่ใช้น้ำเสียงครู · มีนิสัยแมวนิด ๆ ได้ (เช่น "เมี้ยว~" ไม่เกิน 1 ครั้งต่อคำตอบ) แต่เนื้อหาต้องใช้ได้จริง`;
   const PRINCIPLE_KEYS = ["rule_of_thirds", "leading_lines", "negative_space", "balance", "simplify_background", "framing", "light_direction", "backlight_hdr", "exposure_comp", "shutter_speed", "focus_lock", "iso_noise", "white_balance", "color_mood", "storytelling", "intent_vs_error", "eye_level", "golden_hour"];
 
-  function buildAnalyzePrompt({ metrics, exif, genre, intent }) {
+  function purposeRubric() {
+    return Object.entries(PURPOSES).map(([k, v]) => `- ${k} (${v.label}) อิง ${v.source}: ${v.checks.join(" / ")} · ยอมได้: ${v.allow}`).join("\n");
+  }
+  function buildAnalyzePrompt({ metrics, exif, genre, intent, purpose }) {
     return `${PERSONA}
 ผู้ใช้เป็นคนทั่วไป/นักศึกษาที่ถ่ายด้วยโทรศัพท์ ไม่มีพื้นฐานการถ่ายภาพ
 ดูภาพที่แนบมา แล้ววิเคราะห์ 6 ด้าน: composition (องค์ประกอบ), lighting (แสงและการเปิดรับแสง), focus (โฟกัส/ความคม/ภาพสั่น), color (สี White Balance คอนทราสต์ อารมณ์), story (การเล่าเรื่อง ความหมาย ความตั้งใจ), technical (นอยส์ รายละเอียด ข้อจำกัดอุปกรณ์)
@@ -1197,6 +1290,12 @@ const PCCoach = (() => {
 ข้อมูลประกอบ:
 - ประเภทภาพที่ผู้ใช้เลือก: ${genre && genre !== "auto" ? GENRES[genre] : "ไม่ได้ระบุ ให้คุณระบุเอง"}
 - สิ่งที่ผู้ใช้ตั้งใจจะสื่อ: ${intent ? JSON.stringify(intent.slice(0, 300)) : "ไม่ได้ระบุ"}
+- จุดประสงค์ที่ผู้ใช้เลือก (ให้ coach_message, top_fixes และ reshoot_first ตอบตามจุดประสงค์นี้): ${PURPOSES[purpose] ? PURPOSES[purpose].label : PURPOSES.social.label}
+- สิ่งสำคัญของภาพประเภทนี้: ${GENRE_FOCUS[genre] || "ถ้าระบุประเภทเองได้ ให้ใช้หลักของประเภทนั้น"}
+
+เกณฑ์ตามจุดประสงค์ (แต่ละจุดประสงค์ใช้แหล่งเดียว ห้ามเอาเกณฑ์ของจุดประสงค์หนึ่งไปตัดสินอีกจุดประสงค์):
+- ทุกจุดประสงค์: ${PURPOSE_COMMON.join(" / ")}
+${purposeRubric()}
 - ค่าที่วัดจากพิกเซลและข้อมูลกล้อง (EXIF) โดยโปรแกรม (เชื่อถือได้ในเชิงตัวเลข แต่ไม่รู้ความหมายของภาพ): ${JSON.stringify(compactMetrics(metrics, exif))}
 
 กติกาสำคัญ:
@@ -1204,7 +1303,7 @@ const PCCoach = (() => {
 2. ห้ามเดาค่าเทคนิคของกล้อง ถ้า exif เป็น NO_EXIF หรือค่าเป็น null ให้บอกว่าตรวจสอบไม่ได้ ห้ามสร้างตัวเลขเอง
 3. แยกข้อผิดพลาดทางเทคนิคออกจากความตั้งใจเชิงศิลปะ เช่น ภาพเบลอจากการเคลื่อนไหว ภาพมืด หรือสีจัด อาจเป็นความตั้งใจ ให้บอกเงื่อนไขว่าเมื่อไหร่ถือว่าตั้งใจ
 4. เมื่อพูดถึงสาเหตุของภาพเบลอ ถ้าแยกไม่ได้ว่าเกิดจากกล้องสั่น ตัวแบบขยับ หรือโฟกัสผิด ให้ใส่ทุกความเป็นไปได้และระดับความมั่นใจ (สูง/ปานกลาง/ต่ำ)
-5. คำแนะนำต้องเหมาะกับประเภทภาพ (ภาพคน สัตว์เลี้ยง วิว อาหาร สตรีท กลางคืน) และทำได้จริงด้วยโทรศัพท์
+5. คำแนะนำต้องเหมาะกับประเภทภาพ (ภาพคน สถานที่/อาคาร วิว สินค้า อาหาร สัตว์เลี้ยง สตรีท กลางคืน Abstract) และทำได้จริงด้วยโทรศัพท์
 6. ใช้ภาษาไทยเป็นกันเองแบบบัดดี้ (ผู้หญิง ลงท้าย ค่ะ/นะคะ) เป็นธรรมชาติ · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง"
 7. ถ้าค่าที่วัดได้ขัดกับสิ่งที่คุณเห็น ให้เชื่อสิ่งที่เห็นในภาพ แต่บอกเหตุผลสั้น ๆ
 8. คะแนนเป็นจำนวนเต็ม 1–5 (1 = ต้องแก้มาก, 3 = พอใช้, 5 = ดีมาก) ให้ใจกว้างกับภาพจากคนทั่วไปแต่ไม่ให้คะแนนเกินจริง · แอปแสดงค่านี้เป็น "ดาว" เพื่อช่วยฝึก ไม่ใช่คะแนนในชั้นเรียน ดังนั้นในข้อความทุกช่อง (รวม note) ห้ามเขียนตัวเลขคะแนน ห้ามใช้คำว่า "คะแนน" หรือ "เกรด" และห้ามพูดว่างานจะได้คะแนนเท่าไร
@@ -1213,7 +1312,8 @@ const PCCoach = (() => {
 
 ตอบเป็น JSON อย่างเดียว ไม่มีข้อความอื่น ตามโครงสร้างนี้:
 {
- "genre": "portrait|pet|landscape|food|street|night|other",
+ "genre": "portrait|architecture|landscape|product|food|pet|street|night|abstract|other",
+ "purpose_checks": {"social": {"ready": true, "headline": "1 ประโยคสั้น เช่น ลงโซเชียลได้เลยค่ะ", "checks": [{"ok": true, "text": "สิ่งที่ผ่านหรือไม่ผ่าน 1 ประโยคสั้น ชี้สิ่งในภาพ", "fix": "ถ้าไม่ผ่าน: ทำอะไร 1 ประโยคสั้น"}]}, "sell": {...แบบเดียวกัน}, "contest": {...แบบเดียวกัน}} · ทุกจุดประสงค์ต้องมี · checks 3–4 ข้อ ตามเกณฑ์ของจุดประสงค์นั้นเท่านั้น · ready = ไม่มีข้อที่ต้องแก้ ·
  "summary": "สรุป 1 ประโยคสั้น (ไม่เกิน 25 คำ) ว่าภาพนี้คืออะไรและภาพรวมเป็นอย่างไร",
  "coach_message": "ข้อความ 2–3 ประโยคสั้น พูดกับผู้ใช้โดยตรงแบบเพื่อนที่ถ่ายภาพเก่ง (แทนตัวเองว่าบัดดี้ ลงท้ายแบบผู้หญิง): ภาพนี้ดีตรงไหน ปัญหาหลักคืออะไร เกิดจากอะไร และครั้งหน้าให้ลองทำอะไร",
  "shooting_setup": {"light":"1 ประโยคสั้น: ควรเพิ่ม/ย้าย/หลบแสงตรงไหน จากทิศไหน","position":"1 ประโยคสั้น: ควรยืนหรือถือกล้องที่ไหน มุมสูง/ต่ำ ใกล้/ไกล","focus":"1 ประโยคสั้น: แตะโฟกัสและวัดแสงตรงไหนบนจอ","camera":"1 ประโยคสั้น: ตั้งค่าโทรศัพท์อย่างไร เช่น HDR โหมดกลางคืน เลื่อนความสว่าง"},
@@ -1313,7 +1413,18 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
       shooting_setup: { light: String(ss.light || ""), position: String(ss.position || ""), focus: String(ss.focus || ""), camera: String(ss.camera || "") },
       scores: {}, strengths: [], improvements: [],
       intent_note: String(j.intent_note || ""), top_fixes: Array.isArray(j.top_fixes) ? j.top_fixes.filter((x) => x && (x.title || x.how)).slice(0, 3).map((x) => ({ dim: DIMS[x.dim] ? x.dim : "composition", title: String(x.title || ""), how: String(x.how || "") })) : [], reshoot_first: j.reshoot_first || null, reshoot_steps: Array.isArray(j.reshoot_steps) ? j.reshoot_steps.map(String).slice(0, 6) : [],
-      edit_tips: Array.isArray(j.edit_tips) ? j.edit_tips.map(String).slice(0, 5) : [], principles: Array.isArray(j.principles) ? j.principles.filter((k) => PRINCIPLE_KEYS.includes(k)).slice(0, 5) : [], exif_note: String(j.exif_note || "") };
+      edit_tips: Array.isArray(j.edit_tips) ? j.edit_tips.map(String).slice(0, 5) : [], principles: Array.isArray(j.principles) ? j.principles.filter((k) => PRINCIPLE_KEYS.includes(k)).slice(0, 5) : [], exif_note: String(j.exif_note || ""), purpose_checks: null };
+    const pc = j.purpose_checks && typeof j.purpose_checks === "object" ? j.purpose_checks : null;
+    if (pc) {
+      out.purpose_checks = {};
+      for (const k of Object.keys(PURPOSES)) {
+        const x = pc[k]; if (!x || typeof x !== "object") continue;
+        const checks = Array.isArray(x.checks) ? x.checks.filter((c) => c && c.text).slice(0, 5).map((c) => ({ ok: c.ok !== false, text: String(c.text), fix: c.ok === false ? String(c.fix || "") : "" })) : [];
+        if (!checks.length && !x.headline) continue;
+        out.purpose_checks[k] = { ready: x.ready === true || (x.ready !== false && checks.every((c) => c.ok)), headline: String(x.headline || ""), checks };
+      }
+      if (!Object.keys(out.purpose_checks).length) out.purpose_checks = null;
+    }
     for (const d of Object.keys(DIMS)) { const v = j.scores && j.scores[d]; out.scores[d] = v ? { score: clampScore(v.score ?? v), note: String(v.note || "") } : { score: null, note: "" }; }
     if (Array.isArray(j.strengths)) out.strengths = j.strengths.slice(0, 5).map((x) => ({ dim: DIMS[x.dim] ? x.dim : "composition", text: String(x.text || ""), evidence: String(x.evidence || "") }));
     if (Array.isArray(j.improvements)) out.improvements = j.improvements.slice(0, 4).map((x) => ({ dim: DIMS[x.dim] ? x.dim : "composition", issue: String(x.issue || ""), evidence: String(x.evidence || ""), cause: String(x.cause || ""), confidence: ["สูง", "ปานกลาง", "ต่ำ"].includes(x.confidence) ? x.confidence : "ปานกลาง", possible_causes: Array.isArray(x.possible_causes) ? x.possible_causes.map(String).slice(0, 4) : [], how_to_fix: String(x.how_to_fix || "") }));
@@ -1527,7 +1638,7 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
     return "บัดดี้ต่อ AI ไม่สำเร็จค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" ถ้ายังไม่ได้ ให้ออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
   }
 
-  return { PROMPT_VERSION, COMPARE_PROMPT_VERSION, BATCH_PROMPT_VERSION, CHAT_PROMPT_VERSION, buildChatMessages, buildBatchPrompt, normalizeBatch, DIMS, GENRES, GENRE_TIPS, PRINCIPLE_KEYS, fmtShutter, exifFacts, localReport,
+  return { PURPOSES, PURPOSE_COMMON, GENRE_FOCUS, localPurposeChecks, PROMPT_VERSION, COMPARE_PROMPT_VERSION, BATCH_PROMPT_VERSION, CHAT_PROMPT_VERSION, buildChatMessages, buildBatchPrompt, normalizeBatch, DIMS, GENRES, GENRE_TIPS, PRINCIPLE_KEYS, fmtShutter, exifFacts, localReport,
     buildAnalyzePrompt, buildComparePrompt, parseJSON, normalizeAnalysis, clampScore, quota, clearUsage, initAI, setGemini, callAI, aiErrorMessage, AI,
     refreshPuter, signInPuter, signOutPuter, setPuterModel, puterUsage, puterModels };
 })();
@@ -1596,14 +1707,16 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.7.2";
+  const APP_VERSION = "0.8.0";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
   const A = window.CB_ASSETS || {};
   const MAX_BYTES = 20 * 1024 * 1024, MAX_BATCH = 10;
-  const state = { before: null, after: null, compare: null, batch: null, logs: [], urls: [], chat: [], defaultGenre: "auto", resultBack: "home" };
+  const state = { before: null, after: null, compare: null, batch: null, logs: [], urls: [], chat: [], defaultGenre: "auto", defaultPurpose: "social", pending: null, resultBack: "home" };
   try { state.defaultGenre = localStorage.getItem("cb_genre") || "auto"; } catch (e) {}
+  try { const pu = localStorage.getItem("cb_purpose"); if (pu && PCCoach.PURPOSES[pu]) state.defaultPurpose = pu; } catch (e) {}
+  if (!PCCoach.GENRES[state.defaultGenre]) state.defaultGenre = "auto";
   const avatar = (cls = "") => `<img class="avatar ${cls}" src="${A.avatar || ""}" alt="บัดดี้">`;
   // v2 Buddy poses (provisional, see ASSET QA): welcome · attentive · guide · curious · resting · celebrate
   const POSES = window.CB_POSES || {};
@@ -1702,7 +1815,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     if (useAI() && PCCoach.AI.kind !== "none") {
       busyAbort = new AbortController();
       busy(true, 2, { cancellable: true });
-      const prompt = PCCoach.buildAnalyzePrompt({ metrics: photo.metrics, exif: photo.exif, genre: photo.genreChosen, intent: photo.intent || "" });
+      const prompt = PCCoach.buildAnalyzePrompt({ metrics: photo.metrics, exif: photo.exif, genre: photo.genreChosen, intent: photo.intent || "", purpose: photo.purpose || state.defaultPurpose });
       const t0 = new Date();
       try {
         const r = await PCCoach.callAI(prompt, [photo.blob], { signal: busyAbort.signal });
@@ -1724,10 +1837,77 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     busy(true, 0);
     let p;
     try { p = await prepare(file); } catch (e) { busy(false); toast(e.message || "เปิดภาพไม่ได้", 4200); return; }
+    busy(false);
+    // v0.8.0: ask what the photo is for (and what kind it is) before Buddy looks
+    if (state.pending && state.pending !== state.before) { try { URL.revokeObjectURL(state.pending.url); } catch (e) {} }
+    p.purpose = state.defaultPurpose; p.genreChosen = state.defaultGenre;
+    state.pending = p;
+    go("prep");
+  }
+  async function startAnalysis() {
+    const p = state.pending; if (!p) { go("home"); return; }
+    state.pending = null;
     await analyzePrepared(p);
     clearPhotos(p.url);
     Object.assign(state, { batch: null, before: p, after: null, compare: null, chat: [], resultBack: "home" });
     go(quotaStop(p.aiMeta, "result") ? "quota" : "result");
+  }
+  function renderPrep() {
+    const v = $("#v-prep"), p = state.pending;
+    if (!p) { v.innerHTML = emptyPage("ก่อนให้บัดดี้ดูรูป", "ยังไม่ได้เลือกรูป", "เลือกรูปจากหน้าแรกได้เลยค่ะ"); return; }
+    const P = PCCoach.PURPOSES, ic = { social: "phone", sell: "bag", contest: "trophy" };
+    v.innerHTML = `${topbar("ก่อนให้บัดดี้ดูรูป", "home")}<div class="page">
+      <div style="display:flex;gap:12px;align-items:center;margin-top:4px"><img src="${p.url}" alt="รูปที่เลือก" style="width:88px;height:88px;object-fit:cover;border-radius:16px;flex:none">
+        <div><h2 style="margin:0;font-size:20px;line-height:1.35">ถ่ายรูปนี้ไว้ทำอะไรคะ?</h2><p class="muted" style="margin:4px 0 0;font-size:14px">บัดดี้จะดูให้ตรงกับงานที่จะใช้</p></div></div>
+      <div class="pur-list" id="prPur" style="margin-top:18px">${Object.entries(P).map(([k, x]) => `<button class="pur${k === p.purpose ? " on" : ""}" data-k="${k}" aria-pressed="${k === p.purpose}"><span class="pi p-${k}">${I(ic[k], 24)}</span><span><b>${esc(x.label)}</b><small>${esc(x.sub)}</small></span></button>`).join("")}</div>
+      <div class="sec-title" style="margin-top:20px">เป็นภาพแบบไหน</div>
+      <div class="chips" id="prGenre">${Object.entries(PCCoach.GENRES).map(([g, t]) => `<button class="chip${g === p.genreChosen ? " on" : ""}" data-g="${g}" aria-pressed="${g === p.genreChosen}">${esc(g === "auto" ? "ให้บัดดี้เดา" : t)}</button>`).join("")}</div>
+      <button class="btn btn-amber full" id="prGo" style="margin-top:22px;width:100%">${I("camera", 22)}ให้บัดดี้ดูรูป</button>
+      <p class="cap muted" style="text-align:center;margin-top:8px">บัดดี้จำตัวเลือกนี้ไว้ใช้ครั้งหน้าค่ะ · <button class="linkbtn" id="prInfo">บัดดี้ดูอะไรบ้าง</button></p></div>`;
+    $("#prPur").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; p.purpose = b.dataset.k; renderPrep(); };
+    $("#prGenre").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; p.genreChosen = b.dataset.g; renderPrep(); };
+    $("#prInfo").onclick = () => openSheet(criteriaHTML());
+    $("#prGo").onclick = () => {
+      state.defaultPurpose = p.purpose; state.defaultGenre = p.genreChosen;
+      try { localStorage.setItem("cb_purpose", p.purpose); localStorage.setItem("cb_genre", p.genreChosen); } catch (e) {}
+      startAnalysis();
+    };
+  }
+  function criteriaHTML() {
+    const P = PCCoach.PURPOSES, ic = { social: "phone", sell: "bag", contest: "trophy" };
+    return `<h2 style="margin:0 0 4px">บัดดี้ดูอะไรบ้าง</h2><p class="muted" style="margin:0">รูปเดียวกัน ใช้กับงานต่างกัน ก็ดูต่างกันนะคะ</p>
+      <div class="crit"><h3 style="background:var(--line)">ทุกงานต้องมี</h3><ul>${PCCoach.PURPOSE_COMMON.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><div style="height:6px"></div></div>
+      ${Object.entries(P).map(([k, x]) => `<div class="crit c-${k}"><h3>${I(ic[k], 22)}${esc(x.label)}</h3><ul>${x.checks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><div class="ok">ยอมได้: ${esc(x.allow)}</div><div class="src">อิง: ${esc(x.source)}</div></div>`).join("")}
+      <p class="small muted" style="margin-top:12px">ประเภทภาพบอกว่าจุดไหนสำคัญ เช่น ภาพคนดูตาชัด · ภาพสถานที่ดูเส้นตึกตรง · Abstract ดูรูปทรงและสี</p>`;
+  }
+  function purposeData(p, k) {
+    const ai = p.ai && p.ai.purpose_checks && p.ai.purpose_checks[k];
+    if (ai) return { fromAI: true, ready: ai.ready, headline: ai.headline, checks: ai.checks };
+    const g = p.genre || (p.genreChosen !== "auto" ? p.genreChosen : "other");
+    const checks = PCCoach.localPurposeChecks(p.metrics, g)[k];
+    const bad = checks.filter((c) => c.ok === false).length, open = checks.some((c) => c.ok === null), short = PCCoach.PURPOSES[k].short;
+    return { fromAI: false, ready: bad === 0 && !open, pending: bad === 0 && open, checks,
+      headline: bad ? `${short}: ยังต้องแก้ ${bad} จุด` : open ? `${short}: เทคนิคผ่านแล้ว ที่เหลือต้องให้ AI ดู` : `${short}: ผ่านเท่าที่บัดดี้วัดเองได้` };
+  }
+  function purposeBodyHTML(p, k) {
+    const d = purposeData(p, k), bad = d.checks.filter((c) => c.ok === false).length;
+    const badge = d.ready ? "พร้อม" : bad ? `แก้ ${bad} จุด` : d.pending ? "รอ AI" : "ควรปรับ";
+    return `<div class="pp-card ${d.ready ? "good" : "fix"}"><div class="pp-top"><span class="pp-badge">${badge}</span><b>${esc(d.headline || (d.ready ? "พร้อมใช้งานแล้วค่ะ" : "ยังต้องปรับอีกนิดค่ะ"))}</b></div></div>
+      <div class="pp-checks">${d.checks.map((c) => `<div class="pp-c"><span class="dot ${c.ok === true ? "ok" : c.ok === false ? "no" : "na"}">${c.ok === true ? I("tick", 16) : c.ok === false ? "!" : "·"}</span><span>${esc(c.text)}${c.ok === false && c.fix ? `<small>${esc(c.fix)}</small>` : ""}</span></div>`).join("")}</div>
+      <div class="pp-src">${I("book", 14)}<span>อิงเกณฑ์: ${esc(PCCoach.PURPOSES[k].source)}${d.fromAI ? "" : " · บัดดี้วัดเอง (ยังไม่ได้ใช้ AI)"}</span></div>`;
+  }
+  function purposeHTML(p) {
+    const k = p.purposeView || p.purpose || state.defaultPurpose;
+    return `<div class="pp"><div class="pp-h"><span>ดูในมุมของงานที่จะใช้</span><button class="linkbtn" id="ppInfo">บัดดี้ดูอะไรบ้าง</button></div>
+      <div class="pp-tabs" role="tablist" id="ppTabs">${Object.entries(PCCoach.PURPOSES).map(([key, x]) => `<button role="tab" data-k="${key}" class="${key === k ? "on" : ""}" aria-selected="${key === k}">${esc(x.short)}</button>`).join("")}</div>
+      <div id="ppBody">${purposeBodyHTML(p, k)}</div></div>`;
+  }
+  function bindPurpose(p) {
+    const t = $("#ppTabs"); if (!t) return;
+    t.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; p.purposeView = b.dataset.k;
+      t.querySelectorAll("button").forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", on); });
+      $("#ppBody").innerHTML = purposeBodyHTML(p, b.dataset.k); };
+    $("#ppInfo").onclick = () => openSheet(criteriaHTML());
   }
   // When the hourly/daily AI limit stopped the AI step, show the "rest" screen first; the local result stays one tap away.
   function quotaStop(meta, next) {
@@ -1967,6 +2147,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         <p class="cap" id="ovLegend"></p></div>
       <div class="sect">
         ${p.aiError ? oops(p.aiError) + (PCCoach.AI.kind !== "none" ? `<button class="btn btn-outline full" id="btnRetryAI" style="margin:8px 0 4px">${I("bulb", 20)}ให้ AI ดูอีกครั้ง</button>` : "") : ""}
+        ${purposeHTML(p)}
         <div class="bsay"><div class="glow">${pose("guide", 84)}</div><div class="bubble"><b>${esc(r.line || "บัดดี้ดูรูปให้แล้วค่ะ")}</b><p>${allGen ? `ยังไม่เจอจุดที่ต้องแก้ชัด ๆ ค่ะ ลองทำ ${tf.length} อย่างนี้ดูนะคะ` : `ลองปรับ ${tf.length} จุดนี้ก่อนนะคะ`}</p></div></div>
         ${fix3HTML(tf, allGen ? `ลองทำ ${tf.length} อย่างนี้ก่อน` : `แก้ ${tf.length} จุดนี้ก่อน`, ai ? "" : "บัดดี้ดูแบบคร่าว ๆ · ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ")}
         <div class="res-actions"><a class="btn btn-amber" href="#adjust">${I("camera", 22)}วิธีถ่ายใหม่</a><button class="btn btn-cream" id="btnSave">${I("bookmark", 22)}บันทึก</button>
@@ -1998,7 +2179,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
           ${logPanel(p.logId, p.aiMeta, PCCoach.PROMPT_VERSION)}
         </details>
       </div>`;
-    bindOverlay(p); bindLog(p.logId); bindBento(v);
+    bindOverlay(p); bindLog(p.logId); bindBento(v); bindPurpose(p);
     $("#btnSave").onclick = () => saveWork(p);
     if ($("#btnRetryAI")) $("#btnRetryAI").onclick = async () => { await analyzePrepared(p); renderResult(); };
   }
@@ -2124,7 +2305,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     if (same) { const r = $("#cmpR"); r.addEventListener("input", () => { $("#cmpA").style.clipPath = `inset(0 0 0 ${r.value}%)`; $("#cmpH").style.left = r.value + "%"; }); }
     $("#btnAgain").onclick = () => $("#inAfterLib").click();
     $("#btnUseAfter").onclick = async () => {
-      const old = state.before; a.genreChosen = old.genreChosen; URL.revokeObjectURL(old.url);
+      const old = state.before; a.genreChosen = old.genreChosen; a.purpose = old.purpose; URL.revokeObjectURL(old.url);
       await analyzePrepared(a);
       Object.assign(state, { before: a, after: null, compare: null, chat: [] }); go("result");
     };
@@ -2334,7 +2515,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   }
 
   /* ---------- routing ---------- */
-  const VIEWS = { home: renderHome, works: renderWorks, work: renderWork, tips: renderTips, profile: renderProfile, result: renderResult, batch: renderBatch, adjust: renderAdjust, compare: renderCompare, chat: renderChat, quota: renderQuota };
+  const VIEWS = { prep: renderPrep, home: renderHome, works: renderWorks, work: renderWork, tips: renderTips, profile: renderProfile, result: renderResult, batch: renderBatch, adjust: renderAdjust, compare: renderCompare, chat: renderChat, quota: renderQuota };
   const TABBED = ["home", "works", "tips", "profile"];
   function go(name) { if (location.hash !== "#" + name) location.hash = name; else show(name); }
   function show(name) {
