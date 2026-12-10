@@ -89,14 +89,14 @@ p{margin:0}
 .glow::before{content:"";position:absolute;z-index:-1;left:50%;bottom:4%;width:92%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(245,221,161,.85),rgba(245,221,161,.35) 45%,rgba(217,235,243,0) 70%)}
 
 .pane{position:relative;display:flex;align-items:flex-end;width:100%;max-width:340px;margin:0 auto;padding-top:14px;overflow:hidden;border-radius:var(--r-lg);background:linear-gradient(180deg,var(--sky-light) 0%,var(--sun-light) 100%);border:1px solid var(--line)}
-.pane-l{justify-content:flex-start}.pane-r{justify-content:flex-end}
+.pane-l{justify-content:flex-start}.pane-r{justify-content:flex-end}.pane-c{justify-content:center;padding-top:18px}
 .pane .pose{max-width:78%;filter:drop-shadow(0 4px 8px rgba(39,59,56,.12))}
 #busySticker{width:100%}
 .busy-card .pane{max-width:320px}
-.busy-card .pane .pose{width:230px}
-.quota .pane .pose{width:min(78%,280px)}
+.busy-card .pane .pose{width:170px}
+.quota .pane .pose{width:min(56%,190px)}
 .empty .pane{max-width:300px}
-.empty .pane .pose{width:min(70%,210px)}
+.empty .pane .pose{width:min(56%,170px)}
 /* splash (first launch only) */
 .splash{position:fixed;inset:0;z-index:95;background:linear-gradient(180deg,#E3F0F6 0%,#F3F6EF 42%,var(--bg) 70%);display:flex;justify-content:center;overflow:auto}
 .sp-in{width:100%;max-width:480px;min-height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(36px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))}
@@ -1715,7 +1715,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.8.2";
+  const APP_VERSION = "0.8.3";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -1744,7 +1744,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const b = $("#busy");
     if (!on) { b.classList.remove("on"); clearInterval(busyTimer); return; }
     b.classList.add("on");
-    $("#busySticker").innerHTML = posePane("attentive", 230, "l", "บัดดี้กำลังดูรูป");
+    $("#busySticker").innerHTML = posePane("curious", 170, "c", "บัดดี้กำลังดูรูป");
     $("#busyTitle").textContent = opts.title || "รอแป๊บนึงนะคะ~"; // sticker already says "กำลังดูรูป..." (owner 2026-11-19)
     const names = opts.steps || ["อ่านข้อมูลกล้อง", "วัดแสง ความคม สี และนอยส์", "บัดดี้ใช้ AI ดูภาพ"];
     const si = Math.min(step, names.length - 1), pct = Math.round(((si + 0.5) / names.length) * 100);
@@ -1900,7 +1900,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   }
   function renderPrep() {
     const v = $("#v-prep"), p = state.pending;
-    if (!p) { v.innerHTML = emptyPage("ก่อนให้บัดดี้ดูรูป", "ยังไม่ได้เลือกรูป", "เลือกรูปจากหน้าแรกได้เลยค่ะ"); return; }
+    if (!p) { setTimeout(() => go("home"), 0); return; } // app reopened on this page: nothing picked yet
     const P = PCCoach.PURPOSES, ic = { social: "phone", sell: "bag", contest: "trophy" };
     v.innerHTML = `${topbar("ก่อนให้บัดดี้ดูรูป", "home")}<div class="page">
       <div style="display:flex;gap:12px;align-items:center;margin-top:4px"><img src="${p.url}" alt="รูปที่เลือก" style="width:88px;height:88px;object-fit:cover;border-radius:16px;flex:none">
@@ -2565,7 +2565,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const mins = Math.max(1, Math.ceil((q.freeInSec || 0) / 60));
     const when = mins >= 60 ? `${Math.floor(mins / 60)} ชม. ${mins % 60} นาที` : `${mins} นาที`;
     const full = q.kind === "hour" || q.kind === "day";
-    v.innerHTML = `<div class="quota">${posePane("resting", 280, "l")}
+    v.innerHTML = `<div class="quota">${posePane("welcome", 280, "c")}
       <h2>พักแป๊บ~<span>แล้วมาถ่ายต่อ!</span></h2>
       ${full ? `<p class="muted">${q.kind === "day" ? `วันนี้ใช้ AI ครบ ${q.limits.perDay} ครั้งแล้ว` : `ชั่วโมงนี้ใช้ AI ครบ ${q.limits.perHour} ครั้งแล้ว`}<br>ใช้ AI ได้อีกครั้งในอีกประมาณ</p><div class="big">${when}</div>`
         : `<p class="muted">ตอนนี้ใช้ AI ได้ตามปกติ</p>`}
@@ -2575,7 +2575,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   }
 
   function emptyPage(title, h, sub, back) {
-    return `${topbar(title, back || "home")}<div class="page no-tab"><div class="empty">${posePane("walking", 210, "r")}<h2>${esc(h)}</h2>${sub ? `<p class="muted">${esc(sub)}</p>` : ""}<a class="btn btn-amber" href="#home">${I("image", 22)}ไปเลือกรูป</a></div></div>`;
+    return `${topbar(title, back || "home")}<div class="page no-tab"><div class="empty">${posePane("standing", 170, "c")}<h2>${esc(h)}</h2>${sub ? `<p class="muted">${esc(sub)}</p>` : ""}<a class="btn btn-amber" href="#home">${I("image", 22)}ไปเลือกรูป</a></div></div>`;
   }
 
   /* ---------- routing ---------- */
