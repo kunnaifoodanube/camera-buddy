@@ -965,10 +965,10 @@ if (typeof module !== "undefined") module.exports = PCEngine;
  * 4) Usage limiter so nobody is surprised by quota use
  */
 const PCCoach = (() => {
-  const PROMPT_VERSION = "analyze-v1.7";
-  const BATCH_PROMPT_VERSION = "batch-v1.4";
-  const CHAT_PROMPT_VERSION = "chat-v1.2";
-  const COMPARE_PROMPT_VERSION = "compare-v1.3";
+  const PROMPT_VERSION = "analyze-v1.8";
+  const BATCH_PROMPT_VERSION = "batch-v1.5";
+  const CHAT_PROMPT_VERSION = "chat-v1.3";
+  const COMPARE_PROMPT_VERSION = "compare-v1.4";
   const DIMS = {
     composition: "องค์ประกอบภาพ",
     lighting: "แสงและการเปิดรับแสง",
@@ -1205,7 +1205,7 @@ const PCCoach = (() => {
 3. แยกข้อผิดพลาดทางเทคนิคออกจากความตั้งใจเชิงศิลปะ เช่น ภาพเบลอจากการเคลื่อนไหว ภาพมืด หรือสีจัด อาจเป็นความตั้งใจ ให้บอกเงื่อนไขว่าเมื่อไหร่ถือว่าตั้งใจ
 4. เมื่อพูดถึงสาเหตุของภาพเบลอ ถ้าแยกไม่ได้ว่าเกิดจากกล้องสั่น ตัวแบบขยับ หรือโฟกัสผิด ให้ใส่ทุกความเป็นไปได้และระดับความมั่นใจ (สูง/ปานกลาง/ต่ำ)
 5. คำแนะนำต้องเหมาะกับประเภทภาพ (ภาพคน สัตว์เลี้ยง วิว อาหาร สตรีท กลางคืน) และทำได้จริงด้วยโทรศัพท์
-6. ใช้ภาษาไทยเป็นกันเองแบบบัดดี้ (ผู้หญิง ลงท้าย ค่ะ/นะคะ) เป็นธรรมชาติ ประโยคสั้น ถ้าต้องใช้ศัพท์เทคนิคให้อธิบายในวงเล็บ เช่น ISO (ความไวแสง)
+6. ใช้ภาษาไทยเป็นกันเองแบบบัดดี้ (ผู้หญิง ลงท้าย ค่ะ/นะคะ) เป็นธรรมชาติ · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง"
 7. ถ้าค่าที่วัดได้ขัดกับสิ่งที่คุณเห็น ให้เชื่อสิ่งที่เห็นในภาพ แต่บอกเหตุผลสั้น ๆ
 8. คะแนนเป็นจำนวนเต็ม 1–5 (1 = ต้องแก้มาก, 3 = พอใช้, 5 = ดีมาก) ให้ใจกว้างกับภาพจากคนทั่วไปแต่ไม่ให้คะแนนเกินจริง · แอปแสดงค่านี้เป็น "ดาว" เพื่อช่วยฝึก ไม่ใช่คะแนนในชั้นเรียน ดังนั้นในข้อความทุกช่อง (รวม note) ห้ามเขียนตัวเลขคะแนน ห้ามใช้คำว่า "คะแนน" หรือ "เกรด" และห้ามพูดว่างานจะได้คะแนนเท่าไร
 9. ถ้าในภาพมีบุคคล อย่าระบุตัวตน และอย่าวิจารณ์รูปร่างหน้าตาของบุคคล ให้พูดถึงการถ่ายภาพเท่านั้น
@@ -1215,7 +1215,7 @@ const PCCoach = (() => {
 {
  "genre": "portrait|pet|landscape|food|street|night|other",
  "summary": "สรุป 1 ประโยคสั้น (ไม่เกิน 25 คำ) ว่าภาพนี้คืออะไรและภาพรวมเป็นอย่างไร",
- "coach_message": "ข้อความ 3–6 ประโยค พูดกับผู้ใช้โดยตรงแบบเพื่อนที่ถ่ายภาพเก่ง (แทนตัวเองว่าบัดดี้ ลงท้ายแบบผู้หญิง): ภาพนี้ดีตรงไหน ปัญหาหลักคืออะไร เกิดจากอะไร และครั้งหน้าให้ลองทำอะไร",
+ "coach_message": "ข้อความ 2–3 ประโยคสั้น พูดกับผู้ใช้โดยตรงแบบเพื่อนที่ถ่ายภาพเก่ง (แทนตัวเองว่าบัดดี้ ลงท้ายแบบผู้หญิง): ภาพนี้ดีตรงไหน ปัญหาหลักคืออะไร เกิดจากอะไร และครั้งหน้าให้ลองทำอะไร",
  "shooting_setup": {"light":"1 ประโยคสั้น: ควรเพิ่ม/ย้าย/หลบแสงตรงไหน จากทิศไหน","position":"1 ประโยคสั้น: ควรยืนหรือถือกล้องที่ไหน มุมสูง/ต่ำ ใกล้/ไกล","focus":"1 ประโยคสั้น: แตะโฟกัสและวัดแสงตรงไหนบนจอ","camera":"1 ประโยคสั้น: ตั้งค่าโทรศัพท์อย่างไร เช่น HDR โหมดกลางคืน เลื่อนความสว่าง"},
  "scores": {"composition":{"score":1,"note":"เหตุผลสั้น"},"lighting":{...},"focus":{...},"color":{...},"story":{...},"technical":{...}},
  "strengths": [{"dim":"composition","text":"สิ่งที่ทำได้ดี 1 ประโยคสั้น (ไม่เกิน 15 คำ)","evidence":"สิ่งที่เห็นในภาพ"}],
@@ -1223,12 +1223,12 @@ const PCCoach = (() => {
  "intent_note": "ถ้ามีส่วนที่อาจเป็นความตั้งใจทางศิลปะ อธิบายสั้น ๆ ถ้าไม่มีให้เป็นสตริงว่าง",
  "top_fixes": [{"dim":"lighting","title":"สิ่งที่ต้องแก้ เป็นวลีสั้น (ไม่เกิน 6 คำ)","how":"ทำอย่างไร 1 ประโยคสั้น (ไม่เกิน 18 คำ) ทำได้ทันทีด้วยมือถือ บอกตำแหน่งให้ชัด"}],
  "reshoot_first": {"action":"สิ่งเดียวที่ควรทำเป็นอันดับแรกถ้าถ่ายใหม่ 1 ประโยคสั้น (ไม่เกิน 20 คำ)","why":"เหตุผล 1 ประโยคสั้น"},
- "reshoot_steps": ["ขั้นตอนถ่ายใหม่ 3–5 ข้อ เรียงตามลำดับ"],
- "edit_tips": ["ถ้าแก้ไฟล์เดิม ควรปรับอะไร 2–4 ข้อ ระบุชื่อเครื่องมือแต่งภาพทั่วไป"],
+ "reshoot_steps": ["ขั้นตอนถ่ายใหม่ 3–4 ข้อ ข้อละ 1 ประโยคสั้น เรียงตามลำดับ"],
+ "edit_tips": ["ถ้าแต่งรูปเดิม ควรปรับอะไร 2–3 ข้อ ข้อละ 1 ประโยคสั้น บอกเป็นคำง่ายแล้วใส่ชื่อปุ่มในวงเล็บ"],
  "principles": ["เลือก 2–4 คีย์จาก: ${PRINCIPLE_KEYS.join(", ")}"],
- "exif_note": "สิ่งที่ข้อมูลกล้องบอก หรือบอกว่าไม่มีข้อมูล"
+ "exif_note": "1 ประโยคสั้นเป็นคำง่าย ว่าข้อมูลกล้องบอกอะไรที่มีประโยชน์ หรือบอกว่าไม่มีข้อมูล"
 }
-top_fixes ต้องมี 3 ข้อพอดี เรียงจากเร่งด่วนที่สุด (แอปแสดง 3 ข้อนี้ก่อนรายละเอียดอื่น) ข้อ 1 ต้องตรงกับ reshoot_first ถ้าภาพดีมากแล้ว ให้เป็นสิ่งที่ทำให้ภาพดีขึ้นอีกขั้น · strengths 2–3 ข้อ, improvements 1–2 ข้อ เรียงจากสำคัญที่สุด · แอปแสดงผลเป็นบล็อกเล็ก ๆ บนมือถือ ทุกช่องต้องสั้น อ่านจบในครั้งเดียว`;
+top_fixes ต้องมี 3 ข้อพอดี เรียงจากเร่งด่วนที่สุด (แอปแสดง 3 ข้อนี้ก่อนรายละเอียดอื่น) ข้อ 1 ต้องตรงกับ reshoot_first ถ้าภาพดีมากแล้ว ให้เป็นสิ่งที่ทำให้ภาพดีขึ้นอีกขั้น · strengths 2–3 ข้อ, improvements 1–2 ข้อ เรียงจากสำคัญที่สุด · แอปแสดงผลเป็นบล็อกเล็ก ๆ บนมือถือ ทุกช่องต้องสั้น อ่านจบในครั้งเดียว · ช่องที่เป็นข้อความทุกช่องห้ามมีตัวเลขค่าที่วัดได้`;
   }
 
   function buildComparePrompt({ before, after, genre, firstAdvice }) {
@@ -1238,7 +1238,7 @@ top_fixes ต้องมี 3 ข้อพอดี เรียงจากเ
 คำแนะนำที่ผู้ใช้ได้รับก่อนถ่ายใหม่: ${firstAdvice ? JSON.stringify(firstAdvice.slice(0, 400)) : "ไม่ทราบ"}
 ค่าที่โปรแกรมวัดได้ (ก่อน → หลัง): ${JSON.stringify({ before: compactMetrics(before.metrics, before.exif), after: compactMetrics(after.metrics, after.exif) })}
 
-กติกา: เปรียบเทียบอย่างซื่อตรง ทุกข้อต้องมีหลักฐานจากสิ่งที่เห็นในสองภาพ ถ้าสองภาพเป็นคนละฉาก/คนละตัวแบบให้บอกตรง ๆ และเทียบได้เฉพาะเทคนิค ห้ามเดาค่ากล้องที่ไม่มีข้อมูล ใช้ภาษาไทยสุภาพ อ่านง่าย ให้กำลังใจแต่ไม่ชมเกินจริง · scores_before/scores_after เป็นจำนวนดาว 1–5 ที่แอปแสดงเพื่อช่วยฝึก ไม่ใช่คะแนนในชั้นเรียน ในข้อความห้ามเขียนตัวเลขคะแนน ห้ามใช้คำว่า "คะแนน" หรือ "เกรด"
+กติกา: เปรียบเทียบอย่างซื่อตรง ทุกข้อต้องมีหลักฐานจากสิ่งที่เห็นในสองภาพ ถ้าสองภาพเป็นคนละฉาก/คนละตัวแบบให้บอกตรง ๆ และเทียบได้เฉพาะเทคนิค ห้ามเดาค่ากล้องที่ไม่มีข้อมูล ใช้ภาษาไทยสุภาพ ให้กำลังใจแต่ไม่ชมเกินจริง · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง" · summary 1–2 ประโยคสั้น improved/not_improved อย่างละไม่เกิน 3 ข้อ · scores_before/scores_after เป็นจำนวนดาว 1–5 ที่แอปแสดงเพื่อช่วยฝึก ไม่ใช่คะแนนในชั้นเรียน ในข้อความห้ามเขียนตัวเลขคะแนน ห้ามใช้คำว่า "คะแนน" หรือ "เกรด"
 ตอบเป็น JSON อย่างเดียว:
 {
  "same_scene": true,
@@ -1263,7 +1263,7 @@ top_fixes ต้องมี 3 ข้อพอดี เรียงจากเ
 2. ให้คำแนะนำสั้นรายภาพ บอกตำแหน่งให้เจาะจงทั้งในภาพ (เช่น ใบหน้า มุมขวาล่าง) และในสถานที่จริง (เช่น ให้หน้าต่างอยู่ด้านซ้าย เปิดไฟเพดาน ย่อตัวลงระดับสายตาสัตว์)
 3. แยกข้อผิดพลาดทางเทคนิคออกจากความตั้งใจเชิงศิลปะ ห้ามเดาค่ากล้องที่ไม่มีข้อมูล ห้ามชมหรือติโดยไม่มีหลักฐานในภาพ
 4. ถ้ามีบุคคล อย่าระบุตัวตนและอย่าวิจารณ์รูปร่างหน้าตา พูดถึงการถ่ายภาพเท่านั้น
-5. ภาษาไทยสุภาพ เป็นธรรมชาติ พูดกับผู้ใช้โดยตรง อธิบายศัพท์เทคนิคในวงเล็บ
+5. ภาษาไทยสุภาพ เป็นธรรมชาติ พูดกับผู้ใช้โดยตรง · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง"
 
 ตอบเป็น JSON อย่างเดียว:
 {
@@ -1283,7 +1283,7 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
     } : "ผู้ใช้ยังไม่ได้ส่งภาพ";
     const rules = `${PERSONA}
 ตอนนี้กำลังแชตกับผู้ใช้ที่เป็นคนทั่วไป/นักศึกษาที่ถ่ายด้วยโทรศัพท์ ให้รู้สึกเหมือนคุยกับบัดดี้จริง ๆ ในแอปแชต
-กติกา: ตอบภาษาไทย สั้นแบบพิมพ์แชต แบ่งเป็น 1–3 ข้อความสั้น คั่นแต่ละข้อความด้วยบรรทัดว่าง แต่ละข้อความไม่เกิน 2 ประโยค ตอบตรงคำถามก่อน ไม่ร่ายยาว · ถ้าเรื่องต้องอธิบายหลายขั้น ให้บอกขั้นที่สำคัญที่สุดก่อน แล้วถามว่าอยากรู้ต่อไหม · คุยเฉพาะเรื่องการถ่ายภาพ/แต่งภาพ ถ้าถามเรื่องอื่นให้ชวนกลับมาเรื่องภาพอย่างสุภาพ · บอกตำแหน่งให้เจาะจงทั้งในภาพและในสถานที่จริง (แสงมาจากทางไหน ยืนตรงไหน แตะโฟกัสตรงไหน) · ห้ามเดาค่ากล้องที่ไม่มีข้อมูล · ห้ามชมหรือติโดยไม่มีหลักฐานในภาพ · ถ้ามีบุคคลในภาพ อย่าระบุตัวตนหรือวิจารณ์รูปร่างหน้าตา · ไม่ใช้อีโมจิ · ตอบเป็นข้อความธรรมดา ไม่ใช้ markdown หัวข้อ · ห้ามบอกว่างานจะได้คะแนนหรือเกรดเท่าไร ถ้าผู้ใช้ถามเรื่องคะแนน ให้บอกว่าดาวในแอปเป็นแค่ตัวช่วยฝึก เทียบกับคะแนนในชั้นเรียนไม่ได้ เพราะการให้คะแนนงานมีปัจจัยอื่น และอาจารย์อาจเห็นต่างได้
+กติกา: ตอบภาษาไทย สั้นแบบพิมพ์แชต · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง" · แบ่งเป็น 1–3 ข้อความสั้น คั่นแต่ละข้อความด้วยบรรทัดว่าง แต่ละข้อความไม่เกิน 2 ประโยค ตอบตรงคำถามก่อน ไม่ร่ายยาว · ถ้าเรื่องต้องอธิบายหลายขั้น ให้บอกขั้นที่สำคัญที่สุดก่อน แล้วถามว่าอยากรู้ต่อไหม · คุยเฉพาะเรื่องการถ่ายภาพ/แต่งภาพ ถ้าถามเรื่องอื่นให้ชวนกลับมาเรื่องภาพอย่างสุภาพ · บอกตำแหน่งให้เจาะจงทั้งในภาพและในสถานที่จริง (แสงมาจากทางไหน ยืนตรงไหน แตะโฟกัสตรงไหน) · ห้ามเดาค่ากล้องที่ไม่มีข้อมูล · ห้ามชมหรือติโดยไม่มีหลักฐานในภาพ · ถ้ามีบุคคลในภาพ อย่าระบุตัวตนหรือวิจารณ์รูปร่างหน้าตา · ไม่ใช้อีโมจิ · ตอบเป็นข้อความธรรมดา ไม่ใช้ markdown หัวข้อ · ห้ามบอกว่างานจะได้คะแนนหรือเกรดเท่าไร ถ้าผู้ใช้ถามเรื่องคะแนน ให้บอกว่าดาวในแอปเป็นแค่ตัวช่วยฝึก เทียบกับคะแนนในชั้นเรียนไม่ได้ เพราะการให้คะแนนงานมีปัจจัยอื่น และอาจารย์อาจเห็นต่างได้
 ข้อมูลภาพปัจจุบัน (ภาพแนบมาด้วยถ้ามี): ${JSON.stringify(ctx)}`;
     const msgs = [];
     (history || []).forEach((m, i) => msgs.push({ role: m.role, content: i === 0 && m.role === "user" ? rules + "\n\nข้อความจากผู้ใช้: " + m.content : m.content }));
@@ -1376,6 +1376,25 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
     });
   }
   function blobToDataURL(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(b); }); }
+  // Puter rejects with an Error, a string, or an object like {success:false, error:{code, message}} — read them all
+  function puterError(e) {
+    let raw = "";
+    try {
+      if (typeof e === "string") raw = e;
+      else if (e && e.code === "empty") raw = "empty reply";
+      else if (e) {
+        const inner = e.error && typeof e.error === "object" ? e.error : null;
+        raw = [e.message, e.code, inner && inner.message, inner && inner.code, typeof e.error === "string" ? e.error : "", e.status]
+          .filter(Boolean).join(" | ") || JSON.stringify(e);
+      }
+    } catch (x) { raw = String(e); }
+    raw = String(raw || "unknown").slice(0, 300);
+    const err = new Error(raw); err.raw = raw;
+    err.code = /insufficient|funds|credit|balance|upgrade|402|usage.?limit|limit.?exceeded|allowance/i.test(raw) ? "puter_credit"
+      : /429|rate/i.test(raw) ? "rate_limited"
+      : /not.?signed|sign.?in|unauthori[sz]ed|auth|401|token/i.test(raw) ? "not_granted" : "ai_error";
+    return err;
+  }
   function puterText(r) {
     if (!r) return "";
     if (typeof r === "string") return r;
@@ -1432,33 +1451,50 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
       }
     }
     if (AI.kind === "puter") {
+      // v0.7.2 (tester feedback 2026-12-04: "AI ตอบกลับไม่สำเร็จตลอด"):
+      // check the sign-in first, read every error shape Puter uses, and retry with other ways of sending the photo
+      // (and the default model) before giving up. Credit / sign-in / rate errors are not retried.
+      let signed = false;
+      try { signed = window.puter.auth.isSignedIn(); } catch (e) { signed = false; }
+      if (!signed) { AI.kind = "none"; AI.puterUser = ""; const err = new Error("not signed in"); err.code = "no_ai"; throw err; }
       recordUse(weight);
-      const opts = AI.puterModel ? { model: AI.puterModel } : {};
-      let r;
-      try {
-        if (!Array.isArray(prompt) && blobs.length === 1) {
-          // single photo: passed as a File (the path tested on a real phone in step 1)
-          const f = blobs[0] instanceof File ? blobs[0] : new File([blobs[0]], "photo.jpg", { type: blobs[0].type || "image/jpeg" });
-          r = await raceAbort(window.puter.ai.chat(prompt, f, false, opts), signal);
-        } else {
-          // several photos or a chat history: OpenAI-style messages with images as data URLs on the last user turn
-          const imgs = [];
-          for (const b of blobs) imgs.push({ type: "image_url", image_url: { url: await blobToDataURL(b) } });
-          const msgs = Array.isArray(prompt) ? prompt.map((m) => ({ role: m.role, content: m.content })) : [{ role: "user", content: prompt }];
-          const last = msgs[msgs.length - 1];
-          if (imgs.length) last.content = [{ type: "text", text: String(last.content) }].concat(imgs);
-          r = await raceAbort(window.puter.ai.chat(msgs, false, opts), signal);
+      const single = !Array.isArray(prompt) && blobs.length === 1;
+      const asFile = () => window.puter.ai.chat(prompt, blobs[0] instanceof File ? blobs[0] : new File([blobs[0]], "photo.jpg", { type: blobs[0].type || "image/jpeg" }), false, attemptOpts);
+      const asMsgs = async () => {
+        // OpenAI-style messages with images as data URLs on the last user turn
+        const imgs = [];
+        for (const b of blobs) imgs.push({ type: "image_url", image_url: { url: await blobToDataURL(b) } });
+        const msgs = Array.isArray(prompt) ? prompt.map((m) => ({ role: m.role, content: m.content })) : [{ role: "user", content: prompt }];
+        const last = msgs[msgs.length - 1];
+        if (imgs.length) last.content = [{ type: "text", text: String(last.content) }].concat(imgs);
+        return window.puter.ai.chat(msgs, false, attemptOpts);
+      };
+      const chosen = AI.puterModel ? { model: AI.puterModel } : {};
+      const attempts = [[single ? asFile : asMsgs, chosen], [asMsgs, chosen]];
+      if (AI.puterModel) attempts.push([asMsgs, {}]); // a picked model may not accept photos → try Puter's default
+      let attemptOpts = chosen, lastErr = null;
+      for (let i = 0; i < attempts.length; i++) {
+        const [send, o] = attempts[i];
+        attemptOpts = o;
+        if (i > 0) {
+          if (onProgress) onProgress("ลองเชื่อมต่ออีกครั้งนะคะ...");
+          await new Promise((res) => setTimeout(res, 1200));
+          if (signal && signal.aborted) { const e = new Error("aborted"); e.name = "AbortError"; throw e; }
         }
-      } catch (e) {
-        if (e && e.name === "AbortError") throw e;
-        const msg = (e && (e.message || (e.error && e.error.message) || e.error)) || (typeof e === "string" ? e : JSON.stringify(e));
-        const err = new Error(String(msg)); err.raw = msg;
-        err.code = /insufficient|funds|credit|balance|upgrade|402/i.test(msg) ? "puter_credit" : /429|rate/i.test(msg) ? "rate_limited" : /sign|auth|401/i.test(msg) ? "not_granted" : "ai_error";
-        throw err;
+        try {
+          const r = await raceAbort(send(), signal);
+          if (r && (r.success === false || (r.error && !r.message))) throw r;
+          const text = puterText(r);
+          if (!text) { const e = new Error("AI ตอบกลับมาว่างเปล่า"); e.code = "empty"; throw e; }
+          return { text, truncated: false, engine: "Puter (บัญชีของผู้ใช้)", model: (r && r.message && r.message.model) || o.model || "ค่าเริ่มต้นของ Puter" };
+        } catch (e) {
+          if (e && e.name === "AbortError") throw e;
+          lastErr = puterError(e);
+          if (lastErr.code !== "ai_error") throw lastErr; // credit, sign-in or rate limit: retrying will not help
+          try { console.warn("[Camera Buddy] AI attempt", i + 1, "failed:", lastErr.raw); } catch (x) {}
+        }
       }
-      const text = puterText(r);
-      if (!text) { const err = new Error("AI ตอบกลับมาว่างเปล่า"); err.code = "ai_error"; throw err; }
-      return { text, truncated: false, engine: "Puter (บัญชีของผู้ใช้)", model: (r && r.message && r.message.model) || AI.puterModel || "ค่าเริ่มต้นของ Puter" };
+      throw lastErr;
     }
     if (AI.kind === "gemini") {
       recordUse(weight);
@@ -1483,11 +1519,12 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
   function aiErrorMessage(e) {
     const code = e && e.code;
     if (code === "local_quota") return e.message;
-    if (code === "not_granted") return "ยังไม่ได้อนุญาตให้หน้านี้ใช้ AI — แสดงผลจากเครื่องวัดในเครื่องแทน";
-    if (code === "rate_limited") return "โควตา AI ของบัญชีถูกใช้ครบชั่วคราว ระบบหยุดเรียก AI ไว้ก่อน — แสดงผลจากเครื่องวัดในเครื่องแทน ลองใหม่ภายหลัง";
-    if (code === "puter_credit") return "เครดิต AI ฟรีของบัญชี Puter นี้หมดแล้ว — แสดงผลจากเครื่องวัดในเครื่องแทน";
-    if (code === "no_ai") return "ยังไม่ได้เข้าสู่ระบบ Puter — แสดงผลจากเครื่องวัดในเครื่อง (เข้าสู่ระบบได้ที่หน้าแรกหรือหน้าโปรไฟล์)";
-    return "AI ตอบกลับไม่สำเร็จ — แสดงผลจากเครื่องวัดในเครื่องแทน";
+    // plain words: say what happened and what to do (tester feedback 2026-12-04)
+    if (code === "not_granted") return "การเข้าสู่ระบบ Puter หมดอายุค่ะ ไปที่หน้าโปรไฟล์ กดออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
+    if (code === "rate_limited") return "ตอนนี้มีคนใช้ AI เยอะค่ะ รอสัก 1–2 นาทีแล้วกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
+    if (code === "puter_credit") return "AI ฟรีของบัญชี Puter นี้ใช้ครบแล้วในเดือนนี้ค่ะ — บัดดี้ยังดูให้แบบคร่าว ๆ ได้นะคะ";
+    if (code === "no_ai") return "ยังไม่ได้เข้าสู่ระบบ Puter ค่ะ เข้าสู่ระบบได้ที่หน้าแรกหรือหน้าโปรไฟล์ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
+    return "บัดดี้ต่อ AI ไม่สำเร็จค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" ถ้ายังไม่ได้ ให้ออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
   }
 
   return { PROMPT_VERSION, COMPARE_PROMPT_VERSION, BATCH_PROMPT_VERSION, CHAT_PROMPT_VERSION, buildChatMessages, buildBatchPrompt, normalizeBatch, DIMS, GENRES, GENRE_TIPS, PRINCIPLE_KEYS, fmtShutter, exifFacts, localReport,
@@ -1559,7 +1596,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.7.1";
+  const APP_VERSION = "0.7.2";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -1672,7 +1709,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         photo.ai = PCCoach.normalizeAnalysis(PCCoach.parseJSON(r.text));
         photo.aiMeta = { engine: r.engine, model: r.model, promptVersion: PCCoach.PROMPT_VERSION, date: t0.toISOString(), seconds: Math.round((Date.now() - t0) / 1000), raw: r.text };
       } catch (e) {
-        photo.aiError = e && e.name === "AbortError" ? "ข้าม AI ตามที่เลือก — แสดงผลจากเครื่องวัดในเครื่อง" : (e instanceof SyntaxError || /JSON/.test(e && e.message)) ? "AI ตอบกลับในรูปแบบที่อ่านไม่ได้ — แสดงผลจากเครื่องวัดแทน" : PCCoach.aiErrorMessage(e);
+        photo.aiError = e && e.name === "AbortError" ? "ข้าม AI ตามที่เลือก — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : (e instanceof SyntaxError || /JSON/.test(e && e.message)) ? "AI ตอบกลับมาแบบอ่านไม่ออกค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ" : PCCoach.aiErrorMessage(e);
         photo.aiMeta = { engine: PCCoach.AI.kind, model: null, promptVersion: PCCoach.PROMPT_VERSION, date: t0.toISOString(), error: (e && (e.code || e.message)) || "error" };
       }
       busyAbort = null;
@@ -1717,7 +1754,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         batch.ai = PCCoach.normalizeBatch(PCCoach.parseJSON(r.text), items.length);
         batch.aiMeta = { engine: r.engine, model: r.model, promptVersion: PCCoach.BATCH_PROMPT_VERSION, date: t0.toISOString(), seconds: Math.round((Date.now() - t0) / 1000), weight, raw: r.text };
       } catch (e) {
-        batch.aiError = e && e.name === "AbortError" ? "ข้าม AI — แสดงผลจากเครื่องวัดในเครื่อง" : PCCoach.aiErrorMessage(e);
+        batch.aiError = e && e.name === "AbortError" ? "ข้าม AI — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : PCCoach.aiErrorMessage(e);
         batch.aiMeta = { engine: PCCoach.AI.kind, promptVersion: PCCoach.BATCH_PROMPT_VERSION, date: t0.toISOString(), weight, error: (e && (e.code || e.message)) || "error" };
       }
       busyAbort = null;
@@ -1834,7 +1871,19 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const mx = Math.max(...h, 1), pts = h.map((v, i) => `${(i / 63) * 100},${56 - (v / mx) * 52}`).join(" ");
     return `<svg class="hist" viewBox="0 0 100 56" preserveAspectRatio="none" aria-label="กราฟความสว่าง"><polygon points="0,56 ${pts} 100,56" fill="#F5DDA1" opacity=".8"/><polyline points="${pts}" fill="none" stroke="#273B38" stroke-width=".8" vector-effect="non-scaling-stroke"/></svg>`;
   }
-  const findHTML = (f) => `<div class="find"><div class="t">${esc(f.title)}</div>${f.evidence ? `<div class="small muted">หลักฐาน: ${esc(f.evidence)}</div>` : ""}${f.cause ? `<div class="small">สาเหตุที่น่าจะเป็น: ${esc(f.cause)}${f.confidence ? `<span class="conf">มั่นใจ${esc(f.confidence)}</span>` : ""}</div>` : ""}${f.possible && f.possible.length ? `<div class="small muted">ความเป็นไปได้อื่น: ${f.possible.map(esc).join(" · ")}</div>` : ""}</div>`;
+  /* plain-language readings of the meter (tester feedback 2026-12-04: raw numbers meant nothing to beginners) */
+  const nzOf = (m) => Math.max(m.noise.viewSigma, (m.detail && m.detail.noiseSigma) || 0);
+  const PLAIN = {
+    light: (m) => { const v = m.exposure.mean; return v < 60 ? "มืดมาก" : v < 90 ? "ค่อนข้างมืด" : v < 170 ? "พอดี" : v < 200 ? "ค่อนข้างสว่าง" : "สว่างมาก"; },
+    clip: (m) => { const h = m.exposure.highlightClipPct, d = m.exposure.shadowClipPct;
+      const a = h > 5 ? "มีส่วนที่สว่างจนขาวโพลน มองไม่เห็นรายละเอียด" : h > 1.5 ? "มีจุดขาวจ้าเล็กน้อย" : "";
+      const b = d > 10 ? "มีส่วนที่มืดจนดำมิด" : "";
+      return [a, b].filter(Boolean).join(" · ") || "ไม่มีส่วนที่ขาวโพลนหรือดำมิด"; },
+    sharp: (m) => { const k = m.sharp.index; return k >= 0.8 ? "ชัดดี" : k >= 0.45 ? "ค่อนข้างชัด" : k >= 0.25 ? "ยังไม่ค่อยชัด" : "เบลอ"; },
+    noise: (m) => { const n = nzOf(m); return n <= 1.8 ? "เนียน ไม่มีเม็ดหยาบ" : n <= 3 ? "มีเม็ดหยาบเล็กน้อย" : n <= 5 ? "มีเม็ดหยาบพอสังเกต (มักเกิดตอนแสงน้อย)" : "มีเม็ดหยาบมาก (แสงน้อยเกินไป)"; },
+    size: (p) => Math.max(p.origW || 0, p.origH || 0) < 1200 ? "รูปเล็ก (อาจถูกย่อมาจากแอปแชต)" : "รูปใหญ่พอ",
+  };
+  const findHTML = (f) => `<div class="find"><div class="t">${esc(f.title)}</div>${f.cause ? `<div class="small">สาเหตุที่น่าจะเป็น: ${esc(f.cause)}${f.confidence ? `<span class="conf">มั่นใจ${esc(f.confidence)}</span>` : ""}</div>` : ""}${f.possible && f.possible.length ? `<div class="small muted">ความเป็นไปได้อื่น: ${f.possible.map(esc).join(" · ")}</div>` : ""}</div>`;
 
   /* ---------- HOME ---------- */
   /* ---------- install as an app (PWA) ---------- */
@@ -1917,9 +1966,9 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="ovbar"><div class="ovseg" id="ovSeg" aria-label="เครื่องมือดูบนภาพ"><button class="chip on" data-o="none" aria-pressed="true">${I("image", 20)}<span>ภาพปกติ</span></button><button class="chip" data-o="grid">${I("grid", 20)}<span>เส้นสามส่วน</span></button><button class="chip" data-o="clip">${I("sun", 20)}<span>สว่าง-มืด</span></button><button class="chip" data-o="focus">${I("target", 20)}<span>จุดที่คม</span></button></div>
         <p class="cap" id="ovLegend"></p></div>
       <div class="sect">
-        ${p.aiError ? oops(p.aiError) : ""}
+        ${p.aiError ? oops(p.aiError) + (PCCoach.AI.kind !== "none" ? `<button class="btn btn-outline full" id="btnRetryAI" style="margin:8px 0 4px">${I("bulb", 20)}ให้ AI ดูอีกครั้ง</button>` : "") : ""}
         <div class="bsay"><div class="glow">${pose("guide", 84)}</div><div class="bubble"><b>${esc(r.line || "บัดดี้ดูรูปให้แล้วค่ะ")}</b><p>${allGen ? `ยังไม่เจอจุดที่ต้องแก้ชัด ๆ ค่ะ ลองทำ ${tf.length} อย่างนี้ดูนะคะ` : `ลองปรับ ${tf.length} จุดนี้ก่อนนะคะ`}</p></div></div>
-        ${fix3HTML(tf, allGen ? `ลองทำ ${tf.length} อย่างนี้ก่อน` : `แก้ ${tf.length} จุดนี้ก่อน`, ai ? "" : "จากเครื่องวัดในเครื่อง · ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ")}
+        ${fix3HTML(tf, allGen ? `ลองทำ ${tf.length} อย่างนี้ก่อน` : `แก้ ${tf.length} จุดนี้ก่อน`, ai ? "" : "บัดดี้ดูแบบคร่าว ๆ · ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ")}
         <div class="res-actions"><a class="btn btn-amber" href="#adjust">${I("camera", 22)}วิธีถ่ายใหม่</a><button class="btn btn-cream" id="btnSave">${I("bookmark", 22)}บันทึก</button>
           <a class="btn btn-outline full" href="#chat">${I("chat", 22)}ถามบัดดี้ต่อ</a></div>
       </div>
@@ -1935,11 +1984,14 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         ${ai && ai.intent_note ? bx({ cls: "lav", icon: "info", title: "อาจตั้งใจให้เป็นแบบนี้", span: true, body: clampTxt(ai.intent_note) }) : ""}
       </div>
       <div class="panel">
-        <details class="more"><summary>ค่าที่วัดได้ และข้อมูลกล้อง (EXIF) ${I("chevron", 20)}</summary>
-          <div class="sec-title" style="margin-top:8px">ค่าที่เครื่องวัดได้</div>${histSVG(m.hist64)}
-          <dl class="kv" style="margin-top:10px"><dt>ความสว่างเฉลี่ย</dt><dd>${Math.round(m.exposure.mean)} / 255</dd><dt>ขาวสนิท / ดำสนิท</dt><dd>${m.exposure.highlightClipPct}% / ${m.exposure.shadowClipPct}%</dd>
-          <dt>ความคมส่วนที่คมที่สุด</dt><dd>${m.sharp.index} <span class="cap muted">(&gt;0.8 คม)</span></dd><dt>ระดับนอยส์</dt><dd>${Math.max(m.noise.viewSigma, (m.detail && m.detail.noiseSigma) || 0).toFixed(1)} <span class="cap muted">(&lt;1.8 สะอาด)</span></dd><dt>ขนาดภาพ</dt><dd>${p.origW}×${p.origH} px</dd></dl>
-          ${p.local.findings.length ? `<div class="sec-title">สิ่งที่เครื่องวัดพบ</div>${p.local.findings.map(findHTML).join("")}` : ""}
+        <details class="more"><summary>บัดดี้วัดอะไรได้บ้าง ${I("chevron", 20)}</summary>
+          <dl class="kv" style="margin-top:10px"><dt>ความสว่าง</dt><dd>${PLAIN.light(m)}</dd><dt>ส่วนสว่างจ้า/มืดมิด</dt><dd>${PLAIN.clip(m)}</dd>
+          <dt>ความชัด (จุดที่ชัดที่สุด)</dt><dd>${PLAIN.sharp(m)}</dd><dt>เม็ดหยาบในภาพ</dt><dd>${PLAIN.noise(m)}</dd><dt>ขนาดรูป</dt><dd>${PLAIN.size(p)}</dd></dl>
+          ${p.local.findings.length ? `<div class="sec-title">สิ่งที่บัดดี้สังเกตเห็น</div>${p.local.findings.map(findHTML).join("")}` : ""}
+          <details class="more"><summary>ดูตัวเลขที่วัดได้ (สำหรับคนที่อยากรู้ลึก) ${I("chevron", 18)}</summary>${histSVG(m.hist64)}
+          <dl class="kv" style="margin-top:10px"><dt>ความสว่างเฉลี่ย</dt><dd>${Math.round(m.exposure.mean)} จาก 255</dd><dt>ขาวสนิท / ดำสนิท</dt><dd>${m.exposure.highlightClipPct}% / ${m.exposure.shadowClipPct}% ของภาพ</dd>
+          <dt>ค่าความชัด</dt><dd>${m.sharp.index} <span class="cap muted">(เกิน 0.8 = ชัด)</span></dd><dt>ค่าเม็ดหยาบ (นอยส์)</dt><dd>${nzOf(m).toFixed(1)} <span class="cap muted">(ต่ำกว่า 1.8 = เนียน)</span></dd><dt>ขนาดภาพ</dt><dd>${p.origW}×${p.origH} พิกเซล</dd></dl>
+          ${p.local.findings.some((f) => f.evidence) ? `<ul class="small muted" style="margin:6px 0 0 18px">${p.local.findings.filter((f) => f.evidence).map((f) => `<li>${esc(f.title)}: ${esc(f.evidence)}</li>`).join("")}</ul>` : ""}</details>
           <div class="sec-title">ข้อมูลกล้อง (EXIF)</div>
           ${facts.length ? `<dl class="kv">${facts.map(([k, x]) => `<dt>${esc(k)}</dt><dd>${esc(x)}</dd>`).join("")}</dl>` : `<p class="small muted">ไฟล์นี้ไม่มีข้อมูลกล้อง จึงตรวจสอบ ISO ความเร็วชัตเตอร์ และรูรับแสงไม่ได้</p>`}
           ${ai && ai.exif_note ? `<p class="small" style="margin-top:6px">${esc(ai.exif_note)}</p>` : ""}
@@ -1948,6 +2000,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       </div>`;
     bindOverlay(p); bindLog(p.logId); bindBento(v);
     $("#btnSave").onclick = () => saveWork(p);
+    if ($("#btnRetryAI")) $("#btnRetryAI").onclick = async () => { await analyzePrepared(p); renderResult(); };
   }
   function bindOverlay(p) {
     const cv = $("#ov"); if (!cv) return;
@@ -1995,7 +2048,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="sect">
         ${b.aiError ? oops(b.aiError) : ""}
         <div class="bsay"><div class="glow">${pose("guide", 84)}</div><div class="bubble"><b>บัดดี้ดูครบ ${n} ภาพแล้วค่ะ</b><p>${esc(ai && ai.overall_message ? ai.overall_message : "เช็กแสง ความคม และสีให้แล้วค่ะ")}</p></div></div>
-        ${btf.length ? fix3HTML(btf, `แก้ ${btf.length} จุดนี้ก่อน`, ai ? "" : "จากเครื่องวัดในเครื่อง · ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ") : ""}
+        ${btf.length ? fix3HTML(btf, `แก้ ${btf.length} จุดนี้ก่อน`, ai ? "" : "บัดดี้ดูแบบคร่าว ๆ · ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ") : ""}
       </div>
       <h2 class="more-h">รายละเอียดเพิ่มเติม</h2>
       <div class="bento">
@@ -2047,7 +2100,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const improvedDims = rows.filter((r) => r.x != null && r.y != null && r.y > r.x).length;
     const better = (j && Array.isArray(j.improved) && j.improved.length > 0) || (!j && improvedDims > 0);
     const nz = (m) => Math.max(m.noise.viewSigma, (m.detail && m.detail.noiseSigma) || 0);
-    const meas = [["ความสว่างเฉลี่ย", Math.round(b.metrics.exposure.mean), Math.round(a.metrics.exposure.mean)], ["ขาวสนิท", b.metrics.exposure.highlightClipPct + "%", a.metrics.exposure.highlightClipPct + "%"], ["ความคมสูงสุด", b.metrics.sharp.index, a.metrics.sharp.index], ["นอยส์", nz(b.metrics).toFixed(1), nz(a.metrics).toFixed(1)]];
+    const meas = [["ความสว่าง", PLAIN.light(b.metrics), PLAIN.light(a.metrics)], ["ส่วนที่ขาวโพลน", b.metrics.exposure.highlightClipPct > 5 ? "มี" : b.metrics.exposure.highlightClipPct > 1.5 ? "เล็กน้อย" : "ไม่มี", a.metrics.exposure.highlightClipPct > 5 ? "มี" : a.metrics.exposure.highlightClipPct > 1.5 ? "เล็กน้อย" : "ไม่มี"], ["ความชัด", PLAIN.sharp(b.metrics), PLAIN.sharp(a.metrics)], ["เม็ดหยาบ", PLAIN.noise(b.metrics).replace(/ \(.*\)$/, ""), PLAIN.noise(a.metrics).replace(/ \(.*\)$/, "")]];
     v.className = "view dark" + (v.classList.contains("on") ? " on" : "");
     v.innerHTML = `${topbar("ก่อน–หลัง", "adjust")}<div class="frame-wrap">
       ${same ? `<div class="cmp"><img src="${b.url}" alt="ภาพก่อน"><div class="after" id="cmpA" style="clip-path:inset(0 0 0 50%)"><img src="${a.url}" alt="ภาพหลัง"></div><div class="handle" id="cmpH" style="left:50%"></div><span class="lbl b" style="left:10px">ก่อน</span><span class="lbl a" style="right:10px">หลัง</span></div><input type="range" id="cmpR" min="0" max="100" value="50" aria-label="เลื่อนเทียบภาพ" style="margin-top:10px"><p class="cap muted" style="text-align:center">เลื่อนเพื่อเทียบสองภาพ</p>`
@@ -2109,7 +2162,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       state.logs.push({ id: "C" + Date.now().toString(36), kind: "chat", date: t0.toISOString(), app: APP_VERSION, ai: { engine: r.engine, model: r.model, promptVersion: PCCoach.CHAT_PROMPT_VERSION, seconds: Math.round((Date.now() - t0) / 1000) }, question: q, answer: r.text, reviewer: { verdict: "", note: "" } });
     } catch (e) {
       const t = $("#typing"); if (t) t.remove();
-      msgs.insertAdjacentHTML("beforeend", `<div class="m">${avatar()}<div class="bubble">${esc(PCCoach.aiErrorMessage(e).replace(/ — แสดงผลจากเครื่องวัดในเครื่อง(แทน)?/, ""))}</div></div>`);
+      msgs.insertAdjacentHTML("beforeend", `<div class="m">${avatar()}<div class="bubble">${esc(PCCoach.aiErrorMessage(e).replace(/ — (แสดงผลจากเครื่องวัดในเครื่อง(แทน)?|(ตอนนี้)?บัดดี้(ยัง)?ดูให้แบบคร่าว ๆ.*)$/, "").replace(/กด "ให้ AI ดูอีกครั้ง"/, "ส่งข้อความอีกครั้ง"))}</div></div>`);
       chatBusy = false; return;
     }
     chatBusy = false; renderChat();
