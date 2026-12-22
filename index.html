@@ -1000,6 +1000,9 @@ const CBReactions = (() => {
   function sticker(key, size = 96) {
     const r = R[key];
     if (!r || !r.file) return "";
+    // v0.9.8: no die-cut banner stickers; Buddy's own photo in a soft round frame instead
+    const CP = window.CB_POSES || {}, calm = CP.curious || CP.welcome || CP.standing;
+    if (calm) return `<span class="fpose" style="width:${size}px;height:${size}px" role="img" aria-label="บัดดี้"><img class="pose" src="${calm}" alt="" draggable="false"></span>`;
     if (APPROVED[r.file]) return `<img class="sticker" src="${APPROVED[r.file]}" style="width:${size}px;height:${size}px;object-fit:contain" alt="${r.text}">`;
     const ph = PHOTOS[key] || [];
     if (ph.length) return `<figure class="sticker buddy-photo" style="width:${size}px"><img src="${ph[Math.floor(Math.random() * ph.length)]}" style="width:${size}px;height:${size}px" alt="บัดดี้ ${r.text}"><figcaption>${r.text}</figcaption></figure>`;
@@ -2081,7 +2084,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.9.7";
+  const APP_VERSION = "0.9.8";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])).replace(/ ([ๆฯ])/g, "\u00a0$1"); // v0.9.5: never start a line with ๆ
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2094,6 +2097,9 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   const avatar = (cls = "") => `<img class="avatar ${cls}" src="${A.avatar || ""}" alt="บัดดี้">`;
   // v2 Buddy poses (provisional, see ASSET QA): welcome · attentive · guide · curious · resting · celebrate
   const POSES = window.CB_POSES || {};
+  // v0.9.8: owner asked for no raised-paw Buddy (2026-12-22)
+  if (POSES.curious) POSES.guide = POSES.curious;
+  if (POSES.welcome) POSES.celebrate = POSES.welcome;
   const pose = (k, w, alt = "บัดดี้") => POSES[k] ? `<img class="pose" src="${POSES[k]}" width="${w}" alt="${esc(alt)}" draggable="false">` : RX.sticker(k === "resting" ? "rest" : "hello", w);
   // a pose whose source has one flat-cut edge sits flush against that edge of a soft panel, so the cut reads as the frame edge
   const posePane = (k, w, side, alt) => `<div class="pane pane-${side}">${pose(k, w, alt)}</div>`;
