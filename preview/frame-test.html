@@ -15,8 +15,10 @@ f.onload = () => {
   if (v === "result") {
     const demo = (W.PC_DEMOS || [])[+(q.get("d") || 2)], bin = atob(demo.src.split(",")[1]), u8 = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-    W.PCApp.runMain(new W.File([u8], demo.file, { type: "image/jpeg" })).then(() => setTimeout(() => { const b = d.getElementById("prGo"); if (b) b.click();
+    const go = (file) => W.PCApp.runMain(file).then(() => setTimeout(() => { const b = d.getElementById("prGo"); if (b) b.click();
       const sel = q.get("scroll"); if (sel) setTimeout(() => { const el = d.querySelector(sel); if (el) W.scrollTo(0, el.getBoundingClientRect().top + W.scrollY - 70); }, 2500); }, 400));
+    if (q.get("blur")) { const im = new Image(); im.onload = () => { const c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.filter = "blur(8px) brightness(0.35)"; x.drawImage(im, 0, 0); c.toBlob((bl) => go(new W.File([bl], "blur.jpg", { type: "image/jpeg" })), "image/jpeg", 0.9); }; im.src = demo.src; }
+    else go(new W.File([u8], demo.file, { type: "image/jpeg" }));
   }
 };
 </script>
