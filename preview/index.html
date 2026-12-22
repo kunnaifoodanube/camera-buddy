@@ -950,7 +950,7 @@ const CBReactions = (() => {
     hello:      { text: "สวัสดีค่ะ!",               file: "buddy_hello.png",       line: "" },
     rest:       { text: "พักแป๊บ~ แล้วมาถ่ายต่อ!", file: "buddy_rest.png",        line: "" },
     tips:       { text: "ทริคถ่ายรูป",           file: "buddy_tips.png",        line: "" },
-    measured:   { text: "",                     file: "",                      line: "บัดดี้เช็กแสง ความคม และสีให้แล้วค่ะ" },
+    measured:   { text: "",                     file: "",                      line: "บัดดี้เช็กแสง ความ⁠คม และสีให้แล้วค่ะ" },
   };
   // Approved sticker images (data URIs) are registered here by the build once files are approved in Drive.
   const APPROVED = (typeof window !== "undefined" && window.CB_STICKERS) || {};
@@ -2099,7 +2099,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     b.classList.add("on");
     $("#busySticker").innerHTML = posePane("curious", 170, "c", "บัดดี้กำลังดูรูป");
     $("#busyTitle").textContent = opts.title || "รอแป๊บนึงนะคะ~"; // sticker already says "กำลังดูรูป..." (owner 2026-11-19)
-    const names = opts.steps || ["อ่านข้อมูลกล้อง", "วัดแสง ความคม สี และนอยส์", "บัดดี้ใช้ AI ดูภาพ"];
+    const names = opts.steps || ["อ่านข้อมูลกล้อง", "วัดแสง ความ⁠คม สี และนอยส์", "บัดดี้ใช้ AI ดูภาพ"];
     const si = Math.min(step, names.length - 1), pct = Math.round(((si + 0.5) / names.length) * 100);
     $("#busySub").textContent = names[si] + "...";
     $("#busyBar").style.width = pct + "%"; $("#busyPct").textContent = `${si + 1}/${names.length}`;
@@ -2371,7 +2371,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   }
   async function runBatch(files) {
     files = files.slice(0, MAX_BATCH);
-    const steps = [`เตรียมภาพ ${files.length} ภาพ`, "วัดแสง ความคม สี และนอยส์", "บัดดี้ใช้ AI ดูภาพทั้งชุด"];
+    const steps = [`เตรียมภาพ ${files.length} ภาพ`, "วัดแสง ความ⁠คม สี และนอยส์", "บัดดี้ใช้ AI ดูภาพทั้งชุด"];
     const items = [];
     for (let i = 0; i < files.length; i++) {
       busy(true, 0, { steps, note: `ภาพที่ ${i + 1}/${files.length}` });
@@ -2573,7 +2573,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         <a class="tl qt s3" href="#chat"><span class="e" aria-hidden="true">💬</span><b>คุยกับบัดดี้</b><span>ถามเรื่องถ่ายภาพ</span></a>
         <a class="tl qt s3" href="#tips"><span class="e" aria-hidden="true">💡</span><b>เทคนิคถ่ายภาพ</b><span>${nTips ? nTips + " หัวข้อสั้น ๆ" : "อ่านง่าย ใช้ได้จริง"}</span></a>
         <a class="tl qt s3" href="#works"><span class="e" aria-hidden="true">📚</span><b>ผลงานของฉัน</b><span>รูปที่บันทึกไว้</span></a>
-        ${ai.puter && ai.kind === "none" ? `<div class="tl tint k-lav s6"><b style="font-size:18px">✨ ให้บัดดี้ใช้ AI ช่วยดูรูป</b><p class="small" style="margin:4px 0 10px">เข้าสู่ระบบด้วยบัญชี Puter ของคุณเอง สมัครฟรี บัดดี้จะดูได้ละเอียดขึ้นค่ะ ถ้ายังไม่เข้า บัดดี้ก็วัดแสง ความคม และสีให้ได้นะคะ</p>
+        ${ai.puter && ai.kind === "none" ? `<div class="tl tint k-lav s6"><b style="font-size:18px">✨ ให้บัดดี้ใช้ AI ช่วยดูรูป</b><p class="small" style="margin:4px 0 10px">เข้าสู่ระบบด้วยบัญชี Puter ของคุณเอง สมัครฟรี บัดดี้จะดูได้ละเอียดขึ้นค่ะ ถ้ายังไม่เข้า บัดดี้ก็วัดแสง ความ⁠คม และสีให้ได้นะคะ</p>
           <div class="qrow"><button class="btn btn-amber btn-block" id="btnPuter">${I("user", 22)}เข้าสู่ระบบ / สมัคร Puter</button>${qBtn()}</div><p class="cap muted" style="margin-top:8px">รูปที่ส่งให้ AI จะผ่าน Puter ไปยังผู้ให้บริการ AI · แอปไม่เก็บรูปไว้บนเซิร์ฟเวอร์</p></div>` : ""}
         ${ai.kind === "puter" ? `<div class="s6 qrow" style="justify-content:center"><p class="h-status" style="margin:0"><i></i>เชื่อม AI แล้ว · ${esc(ai.puterUser)}</p>${qBtn()}</div>` : ""}
         ${canOfferInstall() ? `<button class="tl s6 prow" id="btnInstall"><span style="font-size:24px" aria-hidden="true">📲</span><span class="t"><b>ติดตั้งเป็นแอปบนมือถือ</b><span class="s">เปิดจากหน้าจอโฮมได้เหมือนแอปทั่วไป</span></span></button>` : ""}
@@ -2718,7 +2718,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         <p class="cap muted batch-cap">แตะรูปเพื่อดูผลละเอียดของรูปนั้น${ai ? ` · ดาวจาก AI (${STAR_TAG}) — ${STAR_NOTE}` : ""}</p></div>
       <div class="sect">
         ${b.aiError ? oops(b.aiError) : ""}
-        <div class="bsay"><div class="glow">${pose("welcome", 84)}</div><div class="bubble"><b>บัดดี้ดูครบ ${n} ภาพแล้วค่ะ</b><p>${esc(ai && ai.overall_message ? ai.overall_message : "เช็กแสง ความคม และสีให้แล้วค่ะ")}</p></div></div>
+        <div class="bsay"><div class="glow">${pose("welcome", 84)}</div><div class="bubble"><b>บัดดี้ดูครบ ${n} ภาพแล้วค่ะ</b><p>${esc(ai && ai.overall_message ? ai.overall_message : "เช็กแสง ความ⁠คม และสีให้แล้วค่ะ")}</p></div></div>
         ${btf.length ? fix3HTML(btf, `แก้ ${btf.length} จุดนี้ก่อน`, ai ? "" : "บัดดี้ดูแบบคร่าว ๆ · ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ") : ""}
       </div>
       <h2 class="more-h">รายละเอียดเพิ่มเติม</h2>
@@ -2911,7 +2911,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     v.innerHTML = `${topbar("ตั้งค่า", null)}<div class="page">
       <div class="prof"><div class="av-wrap">${avatar("lg")}<span class="dot ${on ? "" : "off"}"></span></div><div><h2>บัดดี้</h2><div class="muted" style="font-size:15px">Camera Buddy</div>
         <span class="status ${on ? "" : "off"}">${on ? "ออนไลน์" : "ใช้เครื่องวัดในเครื่อง"}</span></div></div>
-      <p class="small muted" style="margin:8px 2px 14px">${k === "puter" ? `ใช้ AI ผ่านบัญชี Puter ของคุณ (${esc(PCCoach.AI.puterUser)})` : k === "claude" ? "ใช้ AI ผ่านบัญชี claude.ai ของคุณ" : k === "gemini" ? "ใช้ Gemini ด้วย API Key ของคุณ" : "ยังไม่ได้เข้าสู่ระบบ Puter — ยังวัดแสง ความคม สี และนอยส์ได้ตามปกติ"}</p>
+      <p class="small muted" style="margin:8px 2px 14px">${k === "puter" ? `ใช้ AI ผ่านบัญชี Puter ของคุณ (${esc(PCCoach.AI.puterUser)})` : k === "claude" ? "ใช้ AI ผ่านบัญชี claude.ai ของคุณ" : k === "gemini" ? "ใช้ Gemini ด้วย API Key ของคุณ" : "ยังไม่ได้เข้าสู่ระบบ Puter — ยังวัดแสง ความ⁠คม สี และนอยส์ได้ตามปกติ"}</p>
       <div class="set"><button type="button" class="li prow" data-theme-open style="width:100%;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit"><span style="font-size:26px" aria-hidden="true">🎨</span><span class="t"><b>Theme</b><span class="s">สี พื้นหลัง และตัวหนังสือ · ตอนนี้ใช้ ${esc(themeName())}</span></span>${I("chevron", 20)}</button></div>
       <div class="set"><div class="li qrow"><label class="switch" style="flex:1"><span>ใช้ AI วิเคราะห์</span><input type="checkbox" id="pAI" ${useAI() ? "checked" : ""}></label>${qBtn()}</div></div>
       <div class="set"><div class="li"><div class="lh" style="margin-bottom:10px">ประเภทภาพที่ถ่ายบ่อย</div><div class="chips" id="pGenre">${Object.entries(PCCoach.GENRES).map(([g, t]) => `<button class="chip ${g === state.defaultGenre ? "on" : ""}" data-g="${g}">${esc(t)}</button>`).join("")}</div></div></div>
