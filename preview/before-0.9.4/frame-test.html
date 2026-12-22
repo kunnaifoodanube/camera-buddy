@@ -1,0 +1,22 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Camera Buddy test frame</title>
+<style>body{margin:0;background:#DAD7D0;font:12px sans-serif}iframe{border:0;display:block;margin:0 auto;background:#fff}#lab{position:fixed;left:4px;top:2px;color:#333;z-index:2}</style>
+<div id="lab"></div><iframe id="f" title="app"></iframe>
+<script>
+/* Test harness only: shows the app at a given phone width (w), height (h), text zoom (z) and screen (view=home|result). */
+const q = new URLSearchParams(location.search), w = +q.get("w") || 390, h = +q.get("h") || 844, src = q.get("src") || "./", z = +q.get("z") || 1, v = q.get("view") || "home";
+try { localStorage.removeItem("cbTheme"); localStorage.setItem("cb_splash", "1"); } catch (e) {}
+const f = document.getElementById("f"); f.style.width = w + "px"; f.style.height = h + "px";
+document.getElementById("lab").textContent = "";
+f.src = src + "?t=" + Date.now() + "#home";
+f.onload = () => {
+  const d = f.contentDocument, W = f.contentWindow;
+  if (z !== 1) { const s = d.createElement("style"); s.textContent = "html{zoom:" + z + "}"; d.head.appendChild(s); }
+  if (v === "result") {
+    const demo = (W.PC_DEMOS || [])[+(q.get("d") || 2)], bin = atob(demo.src.split(",")[1]), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    W.PCApp.runMain(new W.File([u8], demo.file, { type: "image/jpeg" })).then(() => setTimeout(() => { const b = d.getElementById("prGo"); if (b) b.click();
+      const sel = q.get("scroll"); if (sel) setTimeout(() => { const el = d.querySelector(sel); if (el) W.scrollTo(0, el.getBoundingClientRect().top + W.scrollY - 70); }, 2500); }, 400));
+  }
+};
+</script>
