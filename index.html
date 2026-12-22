@@ -795,8 +795,9 @@ body[data-bg=note] .app{background-image:linear-gradient(90deg,transparent 30px,
 .bigbtn{min-height:54px;font-size:17px;font-weight:600;border-radius:16px;white-space:nowrap;gap:var(--sp2);padding:0 var(--sp4)}
 .bigbtn .ic{width:22px;height:22px}
 .cnote{margin-top:-4px;opacity:1;color:var(--muted)}
-.qt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:var(--sp3);row-gap:2px;align-items:center;min-height:0;padding:var(--sp4)}
-.qt .e{grid-row:1/3;font-size:28px;margin:0;line-height:1}
+.qt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:118px;padding:var(--sp4)}
+.qt .e{font-size:28px;margin:0 0 var(--sp2);line-height:1}
+.qt b{white-space:nowrap}
 .qt b{font-size:var(--fs-card);font-weight:600;line-height:1.35}
 .qt span:not(.e){line-height:1.4}
 .k-lav b{font-size:var(--fs-card)!important;font-weight:600}
@@ -829,7 +830,7 @@ ul.ok{font-size:var(--fs-body)}
 /* tab bar */
 .tabbar a{font-size:var(--fs-tab)}
 /* small screens */
-@media (max-width:359px){body{--fs-h1:23px;--fs-card:17px}.bg6{gap:10px;padding:var(--sp3) var(--sp3) 0}.hero{padding:var(--sp3) 0 0 var(--sp3)}.qt{padding:var(--sp3)}.qt .e{font-size:24px}}
+@media (max-width:359px){body{--fs-h1:23px;--fs-card:17px}.bg6{gap:10px;padding:var(--sp3) var(--sp3) 0}.hero{padding:var(--sp3) 0 0 var(--sp3)}.qt{padding:var(--sp3)}.qt .e{font-size:24px}.qt b{font-size:16px}}
 </style>
 </head>
 <body data-th="tea" data-bg="grid" data-font="classic">
