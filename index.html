@@ -508,7 +508,7 @@ body[data-th=pink]{--bg:#FF9EC6;--dot:#FFBAD7;--on-bg:#4A1230;--ink:#3B2030;--mu
 body[data-th=lemon]{--bg:#FFD84D;--dot:#FFE57F;--on-bg:#3A2A00;--ink:#33281A;--muted:#6E604A;--pri:#2B2B2B;--pri-ink:#FFD84D;--sage:#B08A00;--sage-ink:#7A5A00;--sage-deep:#5A4200;--sage-light:#FFF3B8;--frame-bg:#FFF8D6}
 body[data-th=mint]{--bg:#7FE3C6;--dot:#A8EDD9;--on-bg:#0D3B30;--ink:#1D332D;--muted:#506660;--pri:#FF7A59;--pri-ink:#2A140B;--sage:#2BA67F;--sage-ink:#0F7A5C;--sage-deep:#0A5A44;--sage-light:#DDF6EC;--tape1:#FFB3C9;--tape2:#FFD9E5;--frame-bg:#EFFBF7}
 body[data-th=candy]{--bg:#FFF3F8;--dot:#FFD3E5;--ink:#3B2A3F;--muted:#6F5E73;--pri:#E84D8A;--pri-ink:#FFFFFF;--sage:#E06A9A;--sage-ink:#B8336A;--sage-deep:#8E2450;--sage-light:#FFE1EE;--tape1:#FFE07A;--tape2:#FFF1B8;--frame-bg:#FFF7FA}
-body[data-th=tea]{--bg:#FAF9F5;--dot:#E7ECE9;--ink:#273B38;--muted:#5E6E69;--pri:#4E7264;--pri-ink:#FFFFFF;--sage:#789889;--sage-ink:#4E7264;--sage-deep:#3F5F52;--sage-light:#E5EFE8;--sky:#D9EBF3;--sky-light:#EAF4F8;--sky-ink:#2F5D73;--sun:#F5DDA1;--sun-light:#FBF1D6;--sun-ink:#7A5A12;--danger:#B6544A;--danger-light:#F8E9E6;--tape1:#F5DDA1;--tape2:#FBF1D6;--frame-bg:#EEF1EE}
+body[data-th=tea]{--bg:#FAF9F5;--dot:#E7ECE9;--ink:#273B38;--muted:#5E6E69;--pri:#5FAA8E;--pri-ink:#FFFFFF;--sage:#5FAA8E;--sage-ink:#4E7264;--sage-deep:#3F5F52;--sage-light:#E5EFE8;--sky:#D9EBF3;--sky-light:#EAF4F8;--sky-ink:#2F5D73;--sun:#F5DDA1;--sun-light:#FBF1D6;--sun-ink:#7A5A12;--danger:#B6544A;--danger-light:#F8E9E6;--tape1:#F5DDA1;--tape2:#FBF1D6;--frame-bg:#EEF1EE}
 body[data-th=white]{--bg:#FFFFFF;--dot:#EDEDED;--ink:#1F1F1F;--muted:#626262;--pri:#1F1F1F;--pri-ink:#FFFFFF;--sage:#777;--sage-ink:#333333;--sage-deep:#111;--sage-light:#F2F2F2;--sky:#EDEDED;--sky-light:#F5F5F5;--sky-ink:#333;--sun:#EDEDED;--sun-light:#F5F5F5;--sun-ink:#333;--tape1:#E6E6E6;--tape2:#F4F4F4;--frame-bg:#F4F4F4}
 body[data-th=dark]{color-scheme:dark;--bg:#17181A;--dot:#24262A;--on-bg:#F1F1F1;--surface:#222427;--ink:#F1F1F1;--muted:#A7ABB1;--pri:#FFC845;--pri-ink:#2A2200;--sage:#C9A13C;--sage-ink:#FFD36B;--sage-deep:#FFE29A;--sage-light:#2E3034;
   --sky:#1E3440;--sky-light:#1B2C35;--sky-ink:#8FD0F2;--sun:#5A4A1E;--sun-light:#33301F;--sun-ink:#FFD36B;--danger:#FF8A80;--danger-light:#3A2422;--good:#7FE0B5;--good-l:#1E3229;
@@ -1973,7 +1973,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.9.1";
+  const APP_VERSION = "0.9.2";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2019,7 +2019,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   function closeSheet() { $("#sheet").classList.remove("on"); }
   $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet" || e.target.closest("[data-close]")) closeSheet(); });
   /* ---------- THEME (v0.9.0, owner 2026-12-22): the student picks colour, background and font; saved on this phone only ---------- */
-  const THEMES = [["tea", "ใบชา", "#FAF9F5", "#4E7264"], ["sunny", "แดดอุ่น", "#FFF8E6", "#FFC845"], ["sky", "ท้องฟ้า", "#7FD3FF", "#FFD23F"], ["pink", "สตรอว์เบอร์รี", "#FF9EC6", "#6E44FF"], ["lemon", "เลมอน", "#FFD84D", "#2B2B2B"], ["mint", "มิ้นต์", "#7FE3C6", "#FF7A59"], ["candy", "มาร์ชเมลโล่", "#FFF3F8", "#E84D8A"], ["white", "ขาวล้วน", "#FFFFFF", "#1F1F1F"], ["dark", "ดำเทา", "#17181A", "#FFC845"]];
+  const THEMES = [["tea", "ใบชา", "#FAF9F5", "#5FAA8E"], ["sunny", "แดดอุ่น", "#FFF8E6", "#FFC845"], ["sky", "ท้องฟ้า", "#7FD3FF", "#FFD23F"], ["pink", "สตรอว์เบอร์รี", "#FF9EC6", "#6E44FF"], ["lemon", "เลมอน", "#FFD84D", "#2B2B2B"], ["mint", "มิ้นต์", "#7FE3C6", "#FF7A59"], ["candy", "มาร์ชเมลโล่", "#FFF3F8", "#E84D8A"], ["white", "ขาวล้วน", "#FFFFFF", "#1F1F1F"], ["dark", "ดำเทา", "#17181A", "#FFC845"]];
   const BGS = [["grid", "ตาราง"], ["note", "สมุดจด"], ["dot", "จุด"], ["plain", "เรียบ"]];
   const FONTS = [["classic", "คลาสสิค", '"Noto Sans Thai"'], ["itim", "น่ารัก", '"Itim"'], ["mali", "ลายมือ", '"Mali"']];
   const TH = { th: "tea", bg: "grid", font: "classic" }; // owner 2026-12-22: default ใบชา + ตาราง + คลาสสิค
