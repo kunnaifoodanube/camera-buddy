@@ -799,7 +799,7 @@ body[data-bg=note] .app{background-image:linear-gradient(90deg,transparent 30px,
 .cnote{margin-top:-4px;opacity:1;color:var(--muted)}
 .qt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:118px;padding:var(--sp4)}
 .qt .e{font-size:28px;margin:0 0 var(--sp2);line-height:1}
-.qt b{white-space:nowrap}
+.qt b{white-space:normal;word-break:keep-all}
 .qt b{font-size:var(--fs-card);font-weight:600;line-height:1.35}
 .qt span:not(.e){line-height:1.4}
 .k-lav b{font-size:var(--fs-card)!important;font-weight:600}
@@ -834,6 +834,14 @@ ul.ok{font-size:var(--fs-body)}
 .tabbar a{font-size:var(--fs-tab)}
 /* small screens */
 @media (max-width:359px){body{--fs-h1:23px;--fs-card:17px;--fs-app:18px}.hb-top{padding:var(--sp2) var(--sp3);gap:6px}.hb-top .iconbtn,.hb-top .thbtn,.topbar .iconbtn,.topbar .thbtn{width:40px;height:40px;min-height:40px}.hb-top .logo{width:28px;height:28px}.hb-top .brand{gap:6px}.bg6{gap:10px;padding:var(--sp3) var(--sp3) 0}.hero{padding:var(--sp3) 0 0 var(--sp3)}.qt{padding:var(--sp3)}.qt .e{font-size:24px}.qt b{font-size:16px}}
+
+/* v0.9.5: fit by real width, so zoom and large text never clip */
+.hb-top{container-type:inline-size;container-name:hbtop}
+.hb-top .brand{flex:1 1 auto;min-width:0}
+@container hbtop (max-width:340px){.hb-top .brand{font-size:17px;gap:6px}.hb-top .logo{width:28px;height:28px}.hb-top .iconbtn,.hb-top .thbtn{width:40px;height:40px;min-height:40px}}
+@container hbtop (max-width:290px){.hb-top .brand{font-size:15.5px}}
+.qt{container-type:inline-size;container-name:qt}
+@container qt (max-width:140px){.qt b{font-size:15.5px}.qt .e{font-size:24px}}
 </style>
 </head>
 <body data-th="tea" data-bg="grid" data-font="classic">
