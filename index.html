@@ -1973,7 +1973,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.9.3";
+  const APP_VERSION = "0.9.4";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2019,7 +2019,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   function closeSheet() { $("#sheet").classList.remove("on"); }
   $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet" || e.target.closest("[data-close]")) closeSheet(); });
   /* ---------- THEME (v0.9.0, owner 2026-12-22): the student picks colour, background and font; saved on this phone only ---------- */
-  const THEMES = [["tea", "มัทฉะลาเต้", "#FAF9F5", "#5FAA8E"], ["sunny", "แดดอุ่น", "#FFF8E6", "#FFC845"], ["sky", "ท้องฟ้า", "#7FD3FF", "#FFD23F"], ["pink", "สตรอว์เบอร์รี", "#FF9EC6", "#6E44FF"], ["lemon", "เลมอน", "#FFD84D", "#2B2B2B"], ["mint", "มิ้นต์", "#7FE3C6", "#FF7A59"], ["candy", "มาร์ชเมลโล่", "#FFF3F8", "#E84D8A"], ["white", "ขาวล้วน", "#FFFFFF", "#1F1F1F"], ["dark", "ดำเทา", "#17181A", "#FFC845"]];
+  const THEMES = [["tea", "มัทฉะลาเต้", "#FAF9F5", "#5FAA8E"], ["sunny", "ฮันนี่โทสต์", "#FFF8E6", "#FFC845"], ["sky", "บลูฮาวาย", "#7FD3FF", "#FFD23F"], ["pink", "บิงซูสตรอว์เบอร์รี", "#FF9EC6", "#6E44FF"], ["lemon", "เลมอนโซดา", "#FFD84D", "#2B2B2B"], ["mint", "มิ้นต์ช็อกชิป", "#7FE3C6", "#FF7A59"], ["candy", "มาร์ชเมลโล่", "#FFF3F8", "#E84D8A"], ["white", "นมสด", "#FFFFFF", "#1F1F1F"], ["dark", "ไข่มุกดำ", "#17181A", "#FFC845"]];
   const BGS = [["grid", "ตาราง"], ["note", "สมุดจด"], ["dot", "จุด"], ["plain", "เรียบ"]];
   const FONTS = [["classic", "คลาสสิค", '"Noto Sans Thai"'], ["itim", "น่ารัก", '"Itim"'], ["mali", "ลายมือ", '"Mali"']];
   const TH = { th: "tea", bg: "grid", font: "classic" }; // owner 2026-12-22: default ใบชา + ตาราง + คลาสสิค
