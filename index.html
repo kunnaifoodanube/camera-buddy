@@ -747,6 +747,89 @@ ul.ok li{display:flex;gap:8px;align-items:flex-start;padding:2px 0}
 .doo.d{left:-8px;top:-10px}
 .hero>.hcat{padding-bottom:0;flex:none}
 .hero>.hh{flex:none}
+
+/* ===== v0.9.5 · professional pass (owner brief 2026-12-22): one type scale, 4/8/12/16/24/32 spacing, 16px screen edge, calmer lines ===== */
+body{--fs-app:20px;--fs-h1:25px;--fs-sect:20px;--fs-card:17.5px;--fs-body:16px;--fs-sub:13.5px;--fs-btn:16px;--fs-tab:12.5px;
+  --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--line:color-mix(in srgb,var(--ink) 12%,transparent)}
+html,body{font-size:var(--fs-body);line-height:1.5}
+.app{font-size:var(--fs-body);line-height:1.5}
+/* Thai: break only between words, never inside one; enough line height for tone marks */
+body,button,a{word-break:normal;overflow-wrap:normal;line-break:auto}
+h1,h2,h3{line-height:1.35}
+/* fainter notebook paper */
+body[data-bg=grid] .app{background-image:linear-gradient(color-mix(in srgb,var(--dot) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--dot) 55%,transparent) 1px,transparent 1px)}
+body[data-bg=dot] .app{background-image:radial-gradient(color-mix(in srgb,var(--dot) 60%,transparent) 1.5px,transparent 1.7px)}
+body[data-bg=note] .app{background-image:linear-gradient(90deg,transparent 30px,#FF8FA840 30px,#FF8FA840 32px,transparent 32px),repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,var(--dot) 60%,transparent) 29px 30px)}
+/* calmer outlines: solid hairline on cards, dashes kept only for the hero and the photo (notebook feel) */
+.tl,.h-tile,.fix3,.panel,.card,.wk,.th,.tipcard,.set,.pcard,.demo button,.bx,.pur,.login-card,.bubble,.note,.infobox,.qbtn{border:1.5px solid var(--line)!important}
+.tl.hero,.tl.ph{border:2px dashed color-mix(in srgb,var(--ink) 18%,transparent)!important}
+.tl.tint{border-color:color-mix(in srgb,var(--c) 35%,transparent)!important}
+.chip,.ttabs button,.btn-cream,.btn-outline,.topbar .iconbtn,.hb-top .iconbtn,.thbtn,.ovseg .chip{border-style:solid!important;border-width:1.5px!important;border-color:var(--line)!important}
+.chip.on,.ttabs button[aria-pressed=true]{border-color:var(--ink)!important}
+/* grid + edges */
+.bg6{gap:var(--sp3);padding:var(--sp4) var(--sp4) 0}
+.tl{padding:var(--sp3) var(--sp4);border-radius:20px}
+.sct{font-size:var(--fs-sect);font-weight:600;margin:var(--sp3) 0 0;line-height:1.35}
+.lab,.cap,.small,.cnote,.qt span,.prow .s,.mrow{font-size:var(--fs-sub)}
+.btn{font-size:var(--fs-btn);font-weight:600;white-space:nowrap}
+/* compact Theme button: icon only */
+.thbtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;flex:none}
+.thbtn i{width:22px;height:22px}
+/* header */
+.hb-top{padding:var(--sp2) var(--sp4);gap:var(--sp2);min-height:60px}
+.hb-top .brand{font-size:var(--fs-app);font-weight:600;gap:var(--sp2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-top .logo{width:32px;height:32px;border-radius:9px}
+.topbar{padding:var(--sp2) var(--sp3);min-height:60px}
+.topbar h1{font-size:var(--fs-app);font-weight:600}
+/* home hero */
+.hero{grid-template-columns:minmax(0,1fr) clamp(92px,30%,132px);gap:var(--sp3);padding:var(--sp4) 0 0 var(--sp4);align-items:end}
+.hero .hh{padding-bottom:var(--sp4);gap:var(--sp2);align-self:center}
+.hero h1{font-size:var(--fs-h1);font-weight:700;line-height:1.3;margin:0}
+.hero .hi{justify-self:start;background:none;color:var(--muted);padding:0;font:400 var(--fs-sub)/1.4 "Noto Sans Thai",system-ui,sans-serif;margin:-4px 0 var(--sp1)}
+.h3s{gap:var(--sp2);margin:0;font-size:15px;line-height:1.45}
+.h3s li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--sp2);align-items:start}
+.h3s i{margin-top:1px}
+.hcat{align-self:end}
+.hero .hcat .pose{width:100%;max-width:132px}
+.hero .doo.a{width:24px;height:24px;right:-6px;top:-8px}
+.bigbtn{min-height:54px;font-size:17px;font-weight:600;border-radius:16px;white-space:nowrap;gap:var(--sp2);padding:0 var(--sp4)}
+.bigbtn .ic{width:22px;height:22px}
+.cnote{margin-top:-4px;opacity:1;color:var(--muted)}
+.qt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:var(--sp3);row-gap:2px;align-items:center;min-height:0;padding:var(--sp4)}
+.qt .e{grid-row:1/3;font-size:28px;margin:0;line-height:1}
+.qt b{font-size:var(--fs-card);font-weight:600;line-height:1.35}
+.qt span:not(.e){line-height:1.4}
+.k-lav b{font-size:var(--fs-card)!important;font-weight:600}
+.prow b{font-size:var(--fs-card)}
+/* result */
+.v-res{padding-bottom:calc(var(--botbar-h,96px) + var(--sp4))}
+.bsay1 b{font-size:19px;font-weight:600;line-height:1.35}
+.bsay1 p{font-size:15px;margin-top:2px}
+.bsay1 .avatar{width:48px;height:48px}
+.gh{font-size:var(--fs-card);font-weight:600}
+ul.ok{font-size:var(--fs-body)}
+.tip2{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:var(--sp3);align-items:start;text-align:left;border-color:var(--line)!important}
+.tip2 .n{margin-top:1px}
+.tip2 .tx{display:grid;gap:var(--sp1)}
+.tip2 b{font-size:var(--fs-card);font-weight:600;line-height:1.4}
+.tip2 .why{font-size:15px;font-weight:400;line-height:1.55;color:var(--ink);font-family:inherit}
+.tip2 .more2{margin-top:var(--sp1);justify-self:start}
+.tip2[aria-expanded=true]{grid-column:span 6}
+.meter{padding:var(--sp3) var(--sp4);gap:6px}
+.mrow{grid-template-columns:6.5em minmax(0,1fr);gap:var(--sp3);line-height:1.3}
+.mrow>span:first-child{white-space:nowrap}
+.mbar{height:8px}
+.tryt b{font-size:var(--fs-card);font-weight:600}
+.alld>summary{font-size:var(--fs-card)}
+.botbar{gap:var(--sp2);padding:var(--sp3) var(--sp4) calc(var(--sp3) + env(safe-area-inset-bottom));background:var(--bg);border-top:1.5px solid var(--line)}
+.botbar .btn{min-height:52px;padding:0 var(--sp3);gap:6px;flex:1 1 0;min-width:0}
+.botbar .btn .ic{width:20px;height:20px}
+.botbar .btn.sq{flex:0 0 52px;width:52px;padding:0}
+@media (max-width:359px){.botbar .btn:not(.sq) .ic{display:none}.botbar .btn{font-size:15px}}
+/* tab bar */
+.tabbar a{font-size:var(--fs-tab)}
+/* small screens */
+@media (max-width:359px){body{--fs-h1:23px;--fs-card:17px}.bg6{gap:10px;padding:var(--sp3) var(--sp3) 0}.hero{padding:var(--sp3) 0 0 var(--sp3)}.qt{padding:var(--sp3)}.qt .e{font-size:24px}}
 </style>
 </head>
 <body data-th="tea" data-bg="grid" data-font="classic">
@@ -1279,7 +1362,7 @@ const PCCoach = (() => {
   };
   const GENRES = {
     auto: "ให้ระบบเดา", portrait: "ภาพคน", architecture: "สถานที่/อาคาร", landscape: "วิว/ทิวทัศน์", product: "สินค้า",
-    food: "อาหาร", pet: "สัตว์เลี้ยง", street: "สตรีท/ชีวิตประจำวัน", night: "กลางคืน/แสงน้อย", abstract: "Abstract", other: "อื่น ๆ",
+    food: "อาหาร", pet: "สัตว์เลี้ยง", street: "สตรีท/ชีวิตประจำวัน", night: "กลางคืน/แสงน้อย", abstract: "Abstract", other: "อื่น ๆ",
   };
   /* Owner 2026-12-10: judge a photo by what it will be used for. Each purpose cites ONE source so verdicts never contradict:
      social = basic photography principles (relaxed for phones) · sell = Adobe Stock contributor quality guide + Amazon main-image rules
@@ -1385,7 +1468,7 @@ const PCCoach = (() => {
     if (range < 50 && e.mean >= 75) { // dark images are compressed by nature; handled by the 'too dark' finding
       L = Math.min(L, 3);
       push({ dim: "lighting", kind: "issue", title: "ภาพดูจืด แบน (คอนทราสต์ต่ำ)",
-        evidence: `ช่วงความสว่างส่วนใหญ่อยู่แคบ ๆ ระหว่างระดับ ${e.p5}–${e.p95} จาก 255`,
+        evidence: `ช่วงความสว่างส่วนใหญ่อยู่แคบ ๆ ระหว่างระดับ ${e.p5}–${e.p95} จาก 255`,
         cause: "แสงนุ่มมาก หมอก/ฝ้าบนเลนส์ หรือถ่ายผ่านกระจก", confidence: "ปานกลาง",
         fix: "เช็ดเลนส์ก่อนถ่าย หาแสงที่มีทิศทางมากขึ้น หรือหลีกเลี่ยงถ่ายผ่านกระจก", edit: "เพิ่ม Contrast และ Dehaze เล็กน้อย", principles: ["light_direction"] });
     }
@@ -1497,7 +1580,7 @@ const PCCoach = (() => {
     night: ["วางโทรศัพท์บนที่มั่นคง หรือใช้โหมดกลางคืน แล้วนิ่งไว้จนถ่ายเสร็จ", "แตะโฟกัสที่จุดสว่างของตัวแบบ แล้วเลื่อนความสว่างลงเล็กน้อยเพื่อเก็บสีไฟ", "หลีกเลี่ยงการซูมดิจิทัล", "เช็ดเลนส์ — คราบนิ้วทำให้ไฟฟุ้ง"],
     architecture: ["ถือมือถือให้ตรง ไม่เงยหรือก้มมาก เส้นตึกจะไม่ล้ม", "เปิดเส้นกริด แล้วให้เส้นตั้งของตึกขนานกับเส้นกริด", "ถ่ายตอนแดดอ่อน เงาจะไม่ดำจนมองไม่เห็นรายละเอียด", "ถอยออกมาให้เห็นทั้งอาคาร หรือเลือกเก็บรายละเอียดเด่นเพียงจุดเดียว"],
     product: ["วางของบนพื้นเรียบสีเดียว เช่น กระดาษขาวโค้งต่อขึ้นผนัง", "ใช้แสงจากหน้าต่างด้านข้าง ปิดไฟเหลือง", "ให้ของกินพื้นที่เกือบเต็มภาพ แต่ไม่โดนตัดขอบ", "เช็ดของให้สะอาด และระวังแสงสะท้อนบังป้าย"],
-    abstract: ["ตัดสินใจก่อนว่าอยากให้คนรู้สึกอะไร", "มองหารูปทรง เส้น หรือสีที่ซ้ำกันเป็นจังหวะ", "ลองเข้าใกล้มาก ๆ หรือเปลี่ยนมุมแปลก ๆ", "ถ้าตั้งใจให้เบลอหรือมืด ให้ทำแบบชัดเจนทั้งภาพ ไม่ใช่ครึ่ง ๆ กลาง ๆ"],
+    abstract: ["ตัดสินใจก่อนว่าอยากให้คนรู้สึกอะไร", "มองหารูปทรง เส้น หรือสีที่ซ้ำกันเป็นจังหวะ", "ลองเข้าใกล้มาก ๆ หรือเปลี่ยนมุมแปลก ๆ", "ถ้าตั้งใจให้เบลอหรือมืด ให้ทำแบบชัดเจนทั้งภาพ ไม่ใช่ครึ่ง ๆ กลาง ๆ"],
     other: ["ตัดสินใจก่อนว่าอะไรคือจุดสนใจหลัก แล้วให้เด่นที่สุดในภาพ", "เดินเข้าใกล้ตัวแบบอีกนิด", "ตรวจขอบภาพว่าไม่มีสิ่งรบกวน"],
   };
   /* local (no-AI) verdict per purpose from the meter only — composition and story need AI */
@@ -1542,7 +1625,7 @@ const PCCoach = (() => {
 
   // Owner (2026-11-19): Buddy is a girl. Same persona in every prompt.
   const PERSONA = `คุณคือ "บัดดี้" แมวสาวตัวจริงของอาจารย์ ขนขาวแต้มส้ม ตาสีฟ้า อ้วนกลม ใส่ปลอกคอสีชมพูมีกระดิ่ง เป็นเพื่อนที่ถ่ายภาพเก่ง ใจดี ขี้เล่น แต่ซื่อตรง
-บัดดี้เป็นผู้หญิง: แทนตัวเองว่า "บัดดี้" เสมอ ลงท้ายประโยคแบบผู้หญิง (ค่ะ / คะ / นะคะ / น้า) ห้ามใช้ "ครับ" หรือ "ผม" · พูดเหมือนเพื่อนสาวช่วยดูรูป อบอุ่น ไม่สั่งสอน ไม่ใช้น้ำเสียงครู · มีนิสัยแมวนิด ๆ ได้ (เช่น "เมี้ยว~" ไม่เกิน 1 ครั้งต่อคำตอบ) แต่เนื้อหาต้องใช้ได้จริง`;
+บัดดี้เป็นผู้หญิง: แทนตัวเองว่า "บัดดี้" เสมอ ลงท้ายประโยคแบบผู้หญิง (ค่ะ / คะ / นะคะ / น้า) ห้ามใช้ "ครับ" หรือ "ผม" · พูดเหมือนเพื่อนสาวช่วยดูรูป อบอุ่น ไม่สั่งสอน ไม่ใช้น้ำเสียงครู · มีนิสัยแมวนิด ๆ ได้ (เช่น "เมี้ยว~" ไม่เกิน 1 ครั้งต่อคำตอบ) แต่เนื้อหาต้องใช้ได้จริง`;
   const PRINCIPLE_KEYS = ["rule_of_thirds", "leading_lines", "negative_space", "balance", "simplify_background", "framing", "light_direction", "backlight_hdr", "exposure_comp", "shutter_speed", "focus_lock", "iso_noise", "white_balance", "color_mood", "storytelling", "intent_vs_error", "eye_level", "golden_hour"];
 
   function purposeRubric() {
@@ -1565,16 +1648,16 @@ ${purposeRubric()}
 - ค่าที่วัดจากพิกเซลและข้อมูลกล้อง (EXIF) โดยโปรแกรม (เชื่อถือได้ในเชิงตัวเลข แต่ไม่รู้ความหมายของภาพ): ${JSON.stringify(compactMetrics(metrics, exif))}
 
 กติกาสำคัญ:
-1. ทุกคำชมและคำติต้องมี "หลักฐาน" ที่ชี้ไปยังสิ่งที่มองเห็นในภาพได้จริง (ตำแหน่ง วัตถุ สี แสง) ห้ามชมลอย ๆ
+1. ทุกคำชมและคำติต้องมี "หลักฐาน" ที่ชี้ไปยังสิ่งที่มองเห็นในภาพได้จริง (ตำแหน่ง วัตถุ สี แสง) ห้ามชมลอย ๆ
 2. ห้ามเดาค่าเทคนิคของกล้อง ถ้า exif เป็น NO_EXIF หรือค่าเป็น null ให้บอกว่าตรวจสอบไม่ได้ ห้ามสร้างตัวเลขเอง
 3. แยกข้อผิดพลาดทางเทคนิคออกจากความตั้งใจเชิงศิลปะ เช่น ภาพเบลอจากการเคลื่อนไหว ภาพมืด หรือสีจัด อาจเป็นความตั้งใจ ให้บอกเงื่อนไขว่าเมื่อไหร่ถือว่าตั้งใจ
 4. เมื่อพูดถึงสาเหตุของภาพเบลอ ถ้าแยกไม่ได้ว่าเกิดจากกล้องสั่น ตัวแบบขยับ หรือโฟกัสผิด ให้ใส่ทุกความเป็นไปได้และระดับความมั่นใจ (สูง/ปานกลาง/ต่ำ)
 5. คำแนะนำต้องเหมาะกับประเภทภาพ (ภาพคน สถานที่/อาคาร วิว สินค้า อาหาร สัตว์เลี้ยง สตรีท กลางคืน Abstract) และทำได้จริงด้วยโทรศัพท์
-6. ใช้ภาษาไทยเป็นกันเองแบบบัดดี้ (ผู้หญิง ลงท้าย ค่ะ/นะคะ) เป็นธรรมชาติ · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง"
-7. ถ้าค่าที่วัดได้ขัดกับสิ่งที่คุณเห็น ให้เชื่อสิ่งที่เห็นในภาพ แต่บอกเหตุผลสั้น ๆ
+6. ใช้ภาษาไทยเป็นกันเองแบบบัดดี้ (ผู้หญิง ลงท้าย ค่ะ/นะคะ) เป็นธรรมชาติ · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง"
+7. ถ้าค่าที่วัดได้ขัดกับสิ่งที่คุณเห็น ให้เชื่อสิ่งที่เห็นในภาพ แต่บอกเหตุผลสั้น ๆ
 8. คะแนนเป็นจำนวนเต็ม 1–5 (1 = ต้องแก้มาก, 3 = พอใช้, 5 = ดีมาก) ให้ใจกว้างกับภาพจากคนทั่วไปแต่ไม่ให้คะแนนเกินจริง · แอปแสดงค่านี้เป็น "ดาว" เพื่อช่วยฝึก ไม่ใช่คะแนนในชั้นเรียน ดังนั้นในข้อความทุกช่อง (รวม note) ห้ามเขียนตัวเลขคะแนน ห้ามใช้คำว่า "คะแนน" หรือ "เกรด" และห้ามพูดว่างานจะได้คะแนนเท่าไร
 9. ถ้าในภาพมีบุคคล อย่าระบุตัวตน และอย่าวิจารณ์รูปร่างหน้าตาของบุคคล ให้พูดถึงการถ่ายภาพเท่านั้น
-10. บอกตำแหน่งให้เจาะจง ทั้ง "ในภาพ" (เช่น มุมซ้ายบน ใบหน้า ดวงตา ฉากหลังด้านขวา) และ "ในสถานที่จริง" (เช่น ให้หน้าต่างอยู่ด้านซ้ายของตัวแบบ เปิดไฟเพดานเพิ่ม หันตัวแบบเข้าหาแสง ย่อตัวลงระดับสายตาสัตว์ ถอยหลังหนึ่งก้าว) ห้ามแนะนำกว้าง ๆ เช่น "เพิ่มแสง" โดยไม่บอกว่าเพิ่มจากทางไหนและทำอย่างไรด้วยของที่มีอยู่
+10. บอกตำแหน่งให้เจาะจง ทั้ง "ในภาพ" (เช่น มุมซ้ายบน ใบหน้า ดวงตา ฉากหลังด้านขวา) และ "ในสถานที่จริง" (เช่น ให้หน้าต่างอยู่ด้านซ้ายของตัวแบบ เปิดไฟเพดานเพิ่ม หันตัวแบบเข้าหาแสง ย่อตัวลงระดับสายตาสัตว์ ถอยหลังหนึ่งก้าว) ห้ามแนะนำกว้าง ๆ เช่น "เพิ่มแสง" โดยไม่บอกว่าเพิ่มจากทางไหนและทำอย่างไรด้วยของที่มีอยู่
 
 ตอบเป็น JSON อย่างเดียว ไม่มีข้อความอื่น ตามโครงสร้างนี้:
 {
@@ -1586,7 +1669,7 @@ ${purposeRubric()}
  "scores": {"composition":{"score":1,"note":"เหตุผลสั้น"},"lighting":{...},"focus":{...},"color":{...},"story":{...},"technical":{...}},
  "strengths": [{"dim":"composition","text":"สิ่งที่ทำได้ดี 1 ประโยคสั้น (ไม่เกิน 15 คำ)","evidence":"สิ่งที่เห็นในภาพ"}],
  "improvements": [{"dim":"lighting","issue":"จุดที่ควรปรับ เป็นวลีสั้น (ไม่เกิน 8 คำ)","evidence":"สิ่งที่เห็นในภาพ/ค่าที่วัดได้","cause":"สาเหตุที่น่าจะเป็นที่สุด","confidence":"สูง|ปานกลาง|ต่ำ","possible_causes":["สาเหตุอื่นที่เป็นไปได้"],"how_to_fix":"วิธีถ่ายให้ดีขึ้น 1 ประโยคสั้น"}],
- "intent_note": "ถ้ามีส่วนที่อาจเป็นความตั้งใจทางศิลปะ อธิบายสั้น ๆ ถ้าไม่มีให้เป็นสตริงว่าง",
+ "intent_note": "ถ้ามีส่วนที่อาจเป็นความตั้งใจทางศิลปะ อธิบายสั้น ๆ ถ้าไม่มีให้เป็นสตริงว่าง",
  "top_fixes": [{"dim":"lighting","title":"สิ่งที่ต้องแก้ เป็นวลีสั้น (ไม่เกิน 6 คำ)","how":"ทำอย่างไร 1 ประโยคสั้น (ไม่เกิน 18 คำ) ทำได้ทันทีด้วยมือถือ บอกตำแหน่งให้ชัด"}],
  "reshoot_first": {"action":"สิ่งเดียวที่ควรทำเป็นอันดับแรกถ้าถ่ายใหม่ 1 ประโยคสั้น (ไม่เกิน 20 คำ)","why":"เหตุผล 1 ประโยคสั้น"},
  "reshoot_steps": ["ขั้นตอนถ่ายใหม่ 3–4 ข้อ ข้อละ 1 ประโยคสั้น เรียงตามลำดับ"],
@@ -1594,7 +1677,7 @@ ${purposeRubric()}
  "principles": ["เลือก 2–4 คีย์จาก: ${PRINCIPLE_KEYS.join(", ")}"],
  "exif_note": "1 ประโยคสั้นเป็นคำง่าย ว่าข้อมูลกล้องบอกอะไรที่มีประโยชน์ หรือบอกว่าไม่มีข้อมูล"
 }
-top_fixes ต้องมี 3 ข้อพอดี เรียงจากเร่งด่วนที่สุด (แอปแสดง 3 ข้อนี้ก่อนรายละเอียดอื่น) ข้อ 1 ต้องตรงกับ reshoot_first ถ้าภาพดีมากแล้ว ให้เป็นสิ่งที่ทำให้ภาพดีขึ้นอีกขั้น · strengths 2–3 ข้อ, improvements 1–2 ข้อ เรียงจากสำคัญที่สุด · แอปแสดงผลเป็นบล็อกเล็ก ๆ บนมือถือ ทุกช่องต้องสั้น อ่านจบในครั้งเดียว · ช่องที่เป็นข้อความทุกช่องห้ามมีตัวเลขค่าที่วัดได้`;
+top_fixes ต้องมี 3 ข้อพอดี เรียงจากเร่งด่วนที่สุด (แอปแสดง 3 ข้อนี้ก่อนรายละเอียดอื่น) ข้อ 1 ต้องตรงกับ reshoot_first ถ้าภาพดีมากแล้ว ให้เป็นสิ่งที่ทำให้ภาพดีขึ้นอีกขั้น · strengths 2–3 ข้อ, improvements 1–2 ข้อ เรียงจากสำคัญที่สุด · แอปแสดงผลเป็นบล็อกเล็ก ๆ บนมือถือ ทุกช่องต้องสั้น อ่านจบในครั้งเดียว · ช่องที่เป็นข้อความทุกช่องห้ามมีตัวเลขค่าที่วัดได้`;
   }
 
   function buildComparePrompt({ before, after, genre, firstAdvice }) {
@@ -1604,7 +1687,7 @@ top_fixes ต้องมี 3 ข้อพอดี เรียงจากเ
 คำแนะนำที่ผู้ใช้ได้รับก่อนถ่ายใหม่: ${firstAdvice ? JSON.stringify(firstAdvice.slice(0, 400)) : "ไม่ทราบ"}
 ค่าที่โปรแกรมวัดได้ (ก่อน → หลัง): ${JSON.stringify({ before: compactMetrics(before.metrics, before.exif), after: compactMetrics(after.metrics, after.exif) })}
 
-กติกา: เปรียบเทียบอย่างซื่อตรง ทุกข้อต้องมีหลักฐานจากสิ่งที่เห็นในสองภาพ ถ้าสองภาพเป็นคนละฉาก/คนละตัวแบบให้บอกตรง ๆ และเทียบได้เฉพาะเทคนิค ห้ามเดาค่ากล้องที่ไม่มีข้อมูล ใช้ภาษาไทยสุภาพ ให้กำลังใจแต่ไม่ชมเกินจริง · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง" · summary 1–2 ประโยคสั้น improved/not_improved อย่างละไม่เกิน 3 ข้อ · scores_before/scores_after เป็นจำนวนดาว 1–5 ที่แอปแสดงเพื่อช่วยฝึก ไม่ใช่คะแนนในชั้นเรียน ในข้อความห้ามเขียนตัวเลขคะแนน ห้ามใช้คำว่า "คะแนน" หรือ "เกรด"
+กติกา: เปรียบเทียบอย่างซื่อตรง ทุกข้อต้องมีหลักฐานจากสิ่งที่เห็นในสองภาพ ถ้าสองภาพเป็นคนละฉาก/คนละตัวแบบให้บอกตรง ๆ และเทียบได้เฉพาะเทคนิค ห้ามเดาค่ากล้องที่ไม่มีข้อมูล ใช้ภาษาไทยสุภาพ ให้กำลังใจแต่ไม่ชมเกินจริง · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง" · summary 1–2 ประโยคสั้น improved/not_improved อย่างละไม่เกิน 3 ข้อ · scores_before/scores_after เป็นจำนวนดาว 1–5 ที่แอปแสดงเพื่อช่วยฝึก ไม่ใช่คะแนนในชั้นเรียน ในข้อความห้ามเขียนตัวเลขคะแนน ห้ามใช้คำว่า "คะแนน" หรือ "เกรด"
 ตอบเป็น JSON อย่างเดียว:
 {
  "same_scene": true,
@@ -1629,7 +1712,7 @@ top_fixes ต้องมี 3 ข้อพอดี เรียงจากเ
 2. ให้คำแนะนำสั้นรายภาพ บอกตำแหน่งให้เจาะจงทั้งในภาพ (เช่น ใบหน้า มุมขวาล่าง) และในสถานที่จริง (เช่น ให้หน้าต่างอยู่ด้านซ้าย เปิดไฟเพดาน ย่อตัวลงระดับสายตาสัตว์)
 3. แยกข้อผิดพลาดทางเทคนิคออกจากความตั้งใจเชิงศิลปะ ห้ามเดาค่ากล้องที่ไม่มีข้อมูล ห้ามชมหรือติโดยไม่มีหลักฐานในภาพ
 4. ถ้ามีบุคคล อย่าระบุตัวตนและอย่าวิจารณ์รูปร่างหน้าตา พูดถึงการถ่ายภาพเท่านั้น
-5. ภาษาไทยสุภาพ เป็นธรรมชาติ พูดกับผู้ใช้โดยตรง · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง"
+5. ภาษาไทยสุภาพ เป็นธรรมชาติ พูดกับผู้ใช้โดยตรง · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง"
 
 ตอบเป็น JSON อย่างเดียว:
 {
@@ -1637,7 +1720,7 @@ top_fixes ต้องมี 3 ข้อพอดี เรียงจากเ
  "strong_when": ["วลีสั้นไม่เกิน 12 คำ: ถ่ายได้ดีเมื่อ ... (อ้างภาพ)"],
  "recurring_issues": [{"issue":"ปัญหาที่เกิดซ้ำ วลีสั้น","images":[1,3],"why":"สาเหตุ 1 ประโยคสั้น","fix":"วิธีแก้ 1 ประโยคสั้น ทำได้ด้วยโทรศัพท์ บอกตำแหน่งให้เจาะจง"}],
  "practice_plan": ["สิ่งที่ควรฝึก 3 ข้อ ข้อละ 1 ประโยคสั้น เรียงจากสำคัญที่สุด"],
- "photos": [{"n":1,"genre":"portrait|pet|landscape|food|street|night|other","title":"ชื่อเรียกภาพสั้น ๆ","score":3,"good":"สิ่งที่ดี 1 ประโยค","fix":"สิ่งที่ควรปรับ 1 ประโยคสั้น พร้อมตำแหน่ง","first_action":"ถ้าถ่ายใหม่ ทำสิ่งนี้ก่อน"}]
+ "photos": [{"n":1,"genre":"portrait|pet|landscape|food|street|night|other","title":"ชื่อเรียกภาพสั้น ๆ","score":3,"good":"สิ่งที่ดี 1 ประโยค","fix":"สิ่งที่ควรปรับ 1 ประโยคสั้น พร้อมตำแหน่ง","first_action":"ถ้าถ่ายใหม่ ทำสิ่งนี้ก่อน"}]
 }
 score คือจำนวนดาวรวม 1–5 (แอปแสดงเป็นดาวเพื่อช่วยฝึก ไม่ใช่คะแนนในชั้นเรียน) ต้องมีครบทุกภาพ ${items.length} รายการ, recurring_issues 1–3 ข้อ, strong_when 1–3 ข้อ · ในข้อความทุกช่องห้ามเขียนตัวเลขคะแนน ห้ามใช้คำว่า "คะแนน" หรือ "เกรด"`;
   }
@@ -1648,8 +1731,8 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
       analysis: photo.ai ? { summary: photo.ai.summary, scores: Object.fromEntries(Object.entries(photo.ai.scores).map(([k, v]) => [k, v.score])), strengths: photo.ai.strengths.map((s) => s.text), improvements: photo.ai.improvements.map((x) => x.issue + " — " + x.how_to_fix), shooting_setup: photo.ai.shooting_setup } : "ยังไม่มีผลจาก AI มีแต่ค่าที่เครื่องวัด",
     } : "ผู้ใช้ยังไม่ได้ส่งภาพ";
     const rules = `${PERSONA}
-ตอนนี้กำลังแชตกับผู้ใช้ที่เป็นคนทั่วไป/นักศึกษาที่ถ่ายด้วยโทรศัพท์ ให้รู้สึกเหมือนคุยกับบัดดี้จริง ๆ ในแอปแชต
-กติกา: ตอบภาษาไทย สั้นแบบพิมพ์แชต · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง" · แบ่งเป็น 1–3 ข้อความสั้น คั่นแต่ละข้อความด้วยบรรทัดว่าง แต่ละข้อความไม่เกิน 2 ประโยค ตอบตรงคำถามก่อน ไม่ร่ายยาว · ถ้าเรื่องต้องอธิบายหลายขั้น ให้บอกขั้นที่สำคัญที่สุดก่อน แล้วถามว่าอยากรู้ต่อไหม · คุยเฉพาะเรื่องการถ่ายภาพ/แต่งภาพ ถ้าถามเรื่องอื่นให้ชวนกลับมาเรื่องภาพอย่างสุภาพ · บอกตำแหน่งให้เจาะจงทั้งในภาพและในสถานที่จริง (แสงมาจากทางไหน ยืนตรงไหน แตะโฟกัสตรงไหน) · ห้ามเดาค่ากล้องที่ไม่มีข้อมูล · ห้ามชมหรือติโดยไม่มีหลักฐานในภาพ · ถ้ามีบุคคลในภาพ อย่าระบุตัวตนหรือวิจารณ์รูปร่างหน้าตา · ไม่ใช้อีโมจิ · ตอบเป็นข้อความธรรมดา ไม่ใช้ markdown หัวข้อ · ห้ามบอกว่างานจะได้คะแนนหรือเกรดเท่าไร ถ้าผู้ใช้ถามเรื่องคะแนน ให้บอกว่าดาวในแอปเป็นแค่ตัวช่วยฝึก เทียบกับคะแนนในชั้นเรียนไม่ได้ เพราะการให้คะแนนงานมีปัจจัยอื่น และอาจารย์อาจเห็นต่างได้
+ตอนนี้กำลังแชตกับผู้ใช้ที่เป็นคนทั่วไป/นักศึกษาที่ถ่ายด้วยโทรศัพท์ ให้รู้สึกเหมือนคุยกับบัดดี้จริง ๆ ในแอปแชต
+กติกา: ตอบภาษาไทย สั้นแบบพิมพ์แชต · ภาษาง่าย (ผลทดสอบกับนักศึกษา 2026-12: ข้อความยาวและเป็นเทคนิคเกินไป): เขียนให้คนที่ไม่รู้เรื่องกล้องเข้าใจทันที ประโยคสั้น ไม่เกินประมาณ 15 คำ · ห้ามใส่ตัวเลขจากค่าที่วัดได้ (เช่น 104/255, 0.67, 1.6, %, จำนวนพิกเซล) ในข้อความ ให้แปลเป็นคำพูดธรรมดา เช่น "ภาพค่อนข้างมืด" "ตรงหน้ายังไม่ค่อยชัด" "มีเม็ดหยาบ ๆ ในภาพ" · เลี่ยงศัพท์เทคนิค ถ้าจำเป็นให้พูดคำง่ายก่อนแล้วใส่ศัพท์ในวงเล็บ เช่น ปรับให้สว่างขึ้น (Exposure) · บอกเป็นการกระทำที่ทำได้เลย เช่น "เดินไปใกล้หน้าต่าง" ไม่ใช่ "เพิ่มปริมาณแสง" · แบ่งเป็น 1–3 ข้อความสั้น คั่นแต่ละข้อความด้วยบรรทัดว่าง แต่ละข้อความไม่เกิน 2 ประโยค ตอบตรงคำถามก่อน ไม่ร่ายยาว · ถ้าเรื่องต้องอธิบายหลายขั้น ให้บอกขั้นที่สำคัญที่สุดก่อน แล้วถามว่าอยากรู้ต่อไหม · คุยเฉพาะเรื่องการถ่ายภาพ/แต่งภาพ ถ้าถามเรื่องอื่นให้ชวนกลับมาเรื่องภาพอย่างสุภาพ · บอกตำแหน่งให้เจาะจงทั้งในภาพและในสถานที่จริง (แสงมาจากทางไหน ยืนตรงไหน แตะโฟกัสตรงไหน) · ห้ามเดาค่ากล้องที่ไม่มีข้อมูล · ห้ามชมหรือติโดยไม่มีหลักฐานในภาพ · ถ้ามีบุคคลในภาพ อย่าระบุตัวตนหรือวิจารณ์รูปร่างหน้าตา · ไม่ใช้อีโมจิ · ตอบเป็นข้อความธรรมดา ไม่ใช้ markdown หัวข้อ · ห้ามบอกว่างานจะได้คะแนนหรือเกรดเท่าไร ถ้าผู้ใช้ถามเรื่องคะแนน ให้บอกว่าดาวในแอปเป็นแค่ตัวช่วยฝึก เทียบกับคะแนนในชั้นเรียนไม่ได้ เพราะการให้คะแนนงานมีปัจจัยอื่น และอาจารย์อาจเห็นต่างได้
 ข้อมูลภาพปัจจุบัน (ภาพแนบมาด้วยถ้ามี): ${JSON.stringify(ctx)}`;
     const msgs = [];
     (history || []).forEach((m, i) => msgs.push({ role: m.role, content: i === 0 && m.role === "user" ? rules + "\n\nข้อความจากผู้ใช้: " + m.content : m.content }));
@@ -1897,11 +1980,11 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
     const code = e && e.code;
     if (code === "local_quota") return e.message;
     // plain words: say what happened and what to do (tester feedback 2026-12-04)
-    if (code === "not_granted") return "การเข้าสู่ระบบ Puter หมดอายุค่ะ ไปที่หน้าโปรไฟล์ กดออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
-    if (code === "rate_limited") return "ตอนนี้มีคนใช้ AI เยอะค่ะ รอสัก 1–2 นาทีแล้วกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
-    if (code === "puter_credit") return "AI ฟรีของบัญชี Puter นี้ใช้ครบแล้วในเดือนนี้ค่ะ — บัดดี้ยังดูให้แบบคร่าว ๆ ได้นะคะ";
-    if (code === "no_ai") return "ยังไม่ได้เข้าสู่ระบบ Puter ค่ะ เข้าสู่ระบบได้ที่หน้าแรกหรือหน้าโปรไฟล์ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
-    return "บัดดี้ต่อ AI ไม่สำเร็จค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" ถ้ายังไม่ได้ ให้ออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
+    if (code === "not_granted") return "การเข้าสู่ระบบ Puter หมดอายุค่ะ ไปที่หน้าโปรไฟล์ กดออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
+    if (code === "rate_limited") return "ตอนนี้มีคนใช้ AI เยอะค่ะ รอสัก 1–2 นาทีแล้วกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
+    if (code === "puter_credit") return "AI ฟรีของบัญชี Puter นี้ใช้ครบแล้วในเดือนนี้ค่ะ — บัดดี้ยังดูให้แบบคร่าว ๆ ได้นะคะ";
+    if (code === "no_ai") return "ยังไม่ได้เข้าสู่ระบบ Puter ค่ะ เข้าสู่ระบบได้ที่หน้าแรกหรือหน้าโปรไฟล์ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
+    return "บัดดี้ต่อ AI ไม่สำเร็จค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" ถ้ายังไม่ได้ ให้ออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
   }
 
   return { PURPOSES, PURPOSE_COMMON, GENRE_FOCUS, localPurposeChecks, PROMPT_VERSION, COMPARE_PROMPT_VERSION, BATCH_PROMPT_VERSION, CHAT_PROMPT_VERSION, buildChatMessages, buildBatchPrompt, normalizeBatch, DIMS, GENRES, GENRE_TIPS, PRINCIPLE_KEYS, fmtShutter, exifFacts, localReport,
@@ -1914,8 +1997,8 @@ if (typeof module !== "undefined") module.exports = PCCoach;
 /* Photo Coach — Learn library (Thai). Keys match PCCoach.PRINCIPLE_KEYS */
 const PCPrinciples = [
   { key: "rule_of_thirds", dim: "composition", icon: "#", title: "กฎสามส่วน", short: "วางจุดสนใจที่เส้นแบ่ง 1/3 แทนกลางภาพ",
-    body: "ลองนึกถึงเส้นแบ่งภาพเป็น 3 ส่วนเท่า ๆ กันทั้งแนวตั้งและแนวนอน จุดที่เส้นตัดกันคือที่ที่สายตาคนดูมักไปหยุด การวางตา ตัวแบบ หรือเส้นขอบฟ้าไว้ตรงนั้นทำให้ภาพดูมีชีวิตกว่าวางไว้กลางภาพ",
-    try: "เปิด 'เส้นกริด' ในการตั้งค่ากล้องโทรศัพท์ แล้ววางตาของตัวแบบบนเส้นแนวนอนเส้นบน", note: "ภาพที่สมมาตรมาก ๆ (อาคาร ภาพสะท้อน) วางกลางภาพกลับดูดีกว่า" },
+    body: "ลองนึกถึงเส้นแบ่งภาพเป็น 3 ส่วนเท่า ๆ กันทั้งแนวตั้งและแนวนอน จุดที่เส้นตัดกันคือที่ที่สายตาคนดูมักไปหยุด การวางตา ตัวแบบ หรือเส้นขอบฟ้าไว้ตรงนั้นทำให้ภาพดูมีชีวิตกว่าวางไว้กลางภาพ",
+    try: "เปิด 'เส้นกริด' ในการตั้งค่ากล้องโทรศัพท์ แล้ววางตาของตัวแบบบนเส้นแนวนอนเส้นบน", note: "ภาพที่สมมาตรมาก ๆ (อาคาร ภาพสะท้อน) วางกลางภาพกลับดูดีกว่า" },
   { key: "leading_lines", dim: "composition", icon: "↗", title: "เส้นนำสายตา", short: "ใช้ถนน รั้ว แนวโต๊ะ พาสายตาไปที่ตัวแบบ",
     body: "เส้นในภาพ เช่น ถนน ทางเดิน ราวบันได หรือขอบโต๊ะ ทำหน้าที่เหมือนลูกศรที่พาสายตาของคนดูเดินทางเข้าไปหาจุดสนใจ",
     try: "หาเส้นที่วิ่งจากมุมภาพเข้าหาตัวแบบ แล้วย่อตัวลงให้เส้นนั้นยาวขึ้นในเฟรม" },
@@ -1923,7 +2006,7 @@ const PCPrinciples = [
     body: "พื้นที่ว่างรอบตัวแบบทำให้ตัวแบบเด่นและภาพดูสงบ โดยเฉพาะพื้นที่ด้านที่ตัวแบบหันหน้าหรือกำลังเคลื่อนที่ไป",
     try: "ถ้าตัวแบบหันไปทางขวา ให้วางตัวแบบชิดซ้าย เว้นที่ว่างทางขวา" },
   { key: "balance", dim: "composition", icon: "⚖", title: "ความสมดุล", short: "น้ำหนักทางสายตาสองฝั่งไม่ควรเอียงจนอึดอัด",
-    body: "สิ่งที่ใหญ่ สว่าง หรือสีสด มี 'น้ำหนัก' ทางสายตามาก ถ้าทุกอย่างกองอยู่ฝั่งเดียว ภาพจะดูเอียง ลองให้มีสิ่งเล็ก ๆ อีกฝั่งช่วยถ่วง",
+    body: "สิ่งที่ใหญ่ สว่าง หรือสีสด มี 'น้ำหนัก' ทางสายตามาก ถ้าทุกอย่างกองอยู่ฝั่งเดียว ภาพจะดูเอียง ลองให้มีสิ่งเล็ก ๆ อีกฝั่งช่วยถ่วง",
     try: "ก่อนกดถ่าย มองว่าฝั่งไหนของภาพ 'หนัก' กว่า แล้วขยับกล้องเล็กน้อยให้สมดุล" },
   { key: "simplify_background", dim: "composition", icon: "◎", title: "ฉากหลังเรียบง่าย", short: "ฉากหลังรกทำให้ตัวแบบไม่เด่น",
     body: "สายไฟ ถังขยะ คนเดินผ่าน หรือของบนโต๊ะ ดึงความสนใจไปจากตัวแบบ การเปลี่ยนมุมเพียงเล็กน้อยมักทำให้ฉากหลังสะอาดขึ้นมาก",
@@ -1933,7 +2016,7 @@ const PCPrinciples = [
     try: "หาช่องหรือซุ้มที่ตัวแบบอยู่ข้างใน แล้วถอยหลังให้กรอบเข้ามาในภาพ" },
   { key: "light_direction", dim: "lighting", icon: "☀", title: "ทิศทางแสง", short: "แสงข้างให้มิติ แสงหน้าให้ความเรียบ แสงหลังให้ขอบเรืองแสง",
     body: "แสงที่ส่องจากด้านข้างทำให้เห็นรูปทรงและผิวสัมผัส แสงตรงหน้าให้ภาพเรียบสว่าง ส่วนแสงจากด้านหลังให้ขอบของตัวแบบสว่างสวย แต่ตัวแบบอาจมืด",
-    try: "หมุนตัวแบบหรือเดินรอบตัวแบบช้า ๆ แล้วสังเกตเงาบนหน้า/ตัวแบบเปลี่ยนไป" },
+    try: "หมุนตัวแบบหรือเดินรอบตัวแบบช้า ๆ แล้วสังเกตเงาบนหน้า/ตัวแบบเปลี่ยนไป" },
   { key: "backlight_hdr", dim: "lighting", icon: "◐", title: "ย้อนแสงและ HDR", short: "เมื่อฉากหลังสว่างกว่าตัวแบบมาก",
     body: "กล้องเก็บช่วงความสว่างได้จำกัด (เรียกว่า Dynamic Range) ถ้าฉากหลังสว่างจัด ตัวแบบมักมืด โหมด HDR จะถ่ายหลายภาพที่ความสว่างต่างกันแล้วรวมให้เห็นทั้งสองส่วน",
     try: "แตะหน้าจอที่ตัวแบบเพื่อวัดแสงที่ตัวแบบ หรือเปิด HDR หรือย้ายมุมให้แสงอยู่ด้านข้าง" },
@@ -1948,7 +2031,7 @@ const PCPrinciples = [
     try: "แตะค้างที่ตาของตัวแบบจนขึ้นคำว่า AE/AF Lock แล้วค่อยจัดองค์ประกอบ" },
   { key: "iso_noise", dim: "technical", icon: "▦", title: "ISO และนอยส์", short: "ที่มืด กล้องเร่งความไวแสง ภาพจึงหยาบ",
     body: "ISO คือความไวแสงของเซนเซอร์ ยิ่งสูงยิ่งถ่ายในที่มืดได้ แต่จะเกิดเม็ดหยาบที่เรียกว่านอยส์ วิธีแก้ที่ดีที่สุดคือเพิ่มแสง ไม่ใช่แต่งภาพทีหลัง",
-    try: "เปิดไฟเพิ่มหรือย้ายไปใกล้หน้าต่าง หรือวางโทรศัพท์นิ่ง ๆ ให้กล้องใช้ ISO ต่ำลงได้" },
+    try: "เปิดไฟเพิ่มหรือย้ายไปใกล้หน้าต่าง หรือวางโทรศัพท์นิ่ง ๆ ให้กล้องใช้ ISO ต่ำลงได้" },
   { key: "white_balance", dim: "color", icon: "K", title: "สมดุลแสงขาว (White Balance)", short: "ทำให้สีขาวเป็นสีขาวจริง",
     body: "แสงแต่ละแบบมีสีต่างกัน หลอดไส้สีส้ม ร่มเงาสีฟ้า กล้องพยายามแก้ให้อัตโนมัติแต่พลาดได้ ถ้าของที่ควรเป็นสีขาวดูส้มหรือฟ้า แปลว่าสมดุลแสงขาวคลาดเคลื่อน",
     try: "ดูสิ่งที่เป็นสีขาวในฉาก ถ้าสีเพี้ยนให้ปรับ Temperature ในแอปแต่งภาพ หรือเปลี่ยนแหล่งแสง" },
@@ -1956,7 +2039,7 @@ const PCPrinciples = [
     body: "สีมีผลกับความรู้สึก โทนส้มทองให้ความอบอุ่น โทนฟ้าเทาให้ความเหงาหรือสงบ สีสดจัดดึงดูดแต่ถ้ามากเกินจะดูไม่เป็นธรรมชาติ",
     try: "ก่อนแต่งภาพ ถามตัวเองว่าอยากให้คนดูรู้สึกอย่างไร แล้วเลือกโทนให้ตรงกับความรู้สึกนั้น" },
   { key: "storytelling", dim: "story", icon: "✎", title: "การเล่าเรื่องด้วยภาพ", short: "ภาพที่ดีตอบคำถาม 'ใคร ทำอะไร รู้สึกอย่างไร'",
-    body: "ภาพที่น่าจดจำมักมีเรื่องราว เช่น ช่วงเวลาที่มีการกระทำ อารมณ์ หรือความสัมพันธ์ระหว่างสิ่งในภาพ รายละเอียดเล็ก ๆ เช่น มือ แววตา หรือของประกอบ ช่วยเล่าเรื่องได้มาก",
+    body: "ภาพที่น่าจดจำมักมีเรื่องราว เช่น ช่วงเวลาที่มีการกระทำ อารมณ์ หรือความสัมพันธ์ระหว่างสิ่งในภาพ รายละเอียดเล็ก ๆ เช่น มือ แววตา หรือของประกอบ ช่วยเล่าเรื่องได้มาก",
     try: "ก่อนถ่าย พูดประโยคเดียวว่าภาพนี้เล่าอะไร แล้วตัดสิ่งที่ไม่เกี่ยวกับประโยคนั้นออกจากเฟรม" },
   { key: "intent_vs_error", dim: "story", icon: "?", title: "ความตั้งใจ vs ความผิดพลาด", short: "เบลอ มืด หรือสีเพี้ยน อาจเป็นศิลปะได้ ถ้าตั้งใจ",
     body: "ภาพเบลอจากการเคลื่อนไหว (Motion Blur) อาจบอกความเร็ว ภาพมืดอาจสร้างความลึกลับ ข้อสำคัญคือ 'ตั้งใจหรือไม่' — ถ้าตั้งใจ ส่วนสำคัญควรยังชัดและผลลัพธ์ควรสื่ออารมณ์ที่ต้องการ",
@@ -1973,9 +2056,9 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.9.4";
+  const APP_VERSION = "0.9.5";
   const $ = (s, el = document) => el.querySelector(s);
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])).replace(/ ([ๆฯ])/g, "\u00a0$1"); // v0.9.5: never start a line with ๆ
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
   const A = window.CB_ASSETS || {};
   const MAX_BYTES = 20 * 1024 * 1024, MAX_BATCH = 10;
@@ -2031,7 +2114,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t[2]);
   }
   applyTheme();
-  const thBtn = () => `<button class="thbtn" type="button" data-theme-open aria-haspopup="dialog"><i aria-hidden="true"></i>Theme</button>`;
+  const thBtn = () => `<button class="thbtn" type="button" data-theme-open aria-haspopup="dialog" aria-label="Theme" title="Theme"><i aria-hidden="true"></i></button>`;
   const themeName = () => (THEMES.find((x) => x[0] === TH.th) || THEMES[0])[1];
   function themeSheet() {
     return `<h2>Theme</h2><p class="cap muted" style="margin-top:4px">เลือกสี พื้นหลัง และตัวหนังสือที่ชอบ บัดดี้จำไว้ในเครื่องนี้ให้ค่ะ</p>
@@ -2127,7 +2210,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         photo.ai = PCCoach.normalizeAnalysis(PCCoach.parseJSON(r.text));
         photo.aiMeta = { engine: r.engine, model: r.model, promptVersion: PCCoach.PROMPT_VERSION, date: t0.toISOString(), seconds: Math.round((Date.now() - t0) / 1000), raw: r.text };
       } catch (e) {
-        photo.aiError = e && e.name === "AbortError" ? "ข้าม AI ตามที่เลือก — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : (e instanceof SyntaxError || /JSON/.test(e && e.message)) ? "AI ตอบกลับมาแบบอ่านไม่ออกค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ" : PCCoach.aiErrorMessage(e);
+        photo.aiError = e && e.name === "AbortError" ? "ข้าม AI ตามที่เลือก — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : (e instanceof SyntaxError || /JSON/.test(e && e.message)) ? "AI ตอบกลับมาแบบอ่านไม่ออกค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ" : PCCoach.aiErrorMessage(e);
         photo.aiMeta = { engine: PCCoach.AI.kind, model: null, promptVersion: PCCoach.PROMPT_VERSION, date: t0.toISOString(), error: (e && (e.code || e.message)) || "error" };
       }
       busyAbort = null;
@@ -2171,7 +2254,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       p.ai = PCCoach.normalizeAnalysis(PCCoach.parseJSON(r.text));
       p.aiMeta = { engine: r.engine, model: r.model, promptVersion: PCCoach.PROMPT_VERSION, date: t0.toISOString(), seconds: Math.round((Date.now() - t0) / 1000), raw: r.text };
     } catch (e) {
-      p.aiError = e && e.name === "AbortError" ? "ข้าม AI ตามที่เลือก — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : (e instanceof SyntaxError || /JSON/.test(e && e.message)) ? "AI ตอบกลับมาแบบอ่านไม่ออกค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ" : PCCoach.aiErrorMessage(e);
+      p.aiError = e && e.name === "AbortError" ? "ข้าม AI ตามที่เลือก — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : (e instanceof SyntaxError || /JSON/.test(e && e.message)) ? "AI ตอบกลับมาแบบอ่านไม่ออกค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ" : PCCoach.aiErrorMessage(e);
       p.aiMeta = { engine: PCCoach.AI.kind, model: null, promptVersion: PCCoach.PROMPT_VERSION, date: t0.toISOString(), error: (e && (e.code || e.message)) || "error" };
     }
     p.aiPending = false; p.aiAbort = null; p.aiNote = "";
@@ -2223,12 +2306,12 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         <li>เร็ว ผลขึ้นทันที · ไม่ต้องเข้าสู่ระบบ · ใช้ได้ไม่จำกัด</li>
         <li>ดูได้: ภาพมืดหรือสว่างไป ชัดไหม มีเม็ดหยาบไหม สีเพี้ยนไหม</li>
         <li>ดูไม่ได้: ในภาพมีอะไร จัดองค์ประกอบดีไหม มีอารมณ์หรือเรื่องเล่าไหม</li>
-        <li><b>เหมาะกับ</b> เช็กเร็ว ๆ ระหว่างถ่าย ถ่ายหลายรูปติดกัน หรือตอนใช้ AI ครบโควตา</li></ul></div>
+        <li><b>เหมาะกับ</b> เช็กเร็ว ๆ ระหว่างถ่าย ถ่ายหลายรูปติดกัน หรือตอนใช้ AI ครบโควตา</li></ul></div>
       <div class="ah ai"><h3>บัดดี้ + AI</h3><ul>
         <li>รอประมาณ 10–30 วินาที · ต้องเข้าสู่ระบบ Puter (ฟรี) · ใช้ได้ชั่วโมงละ 10 รูป วันละ 30 รูป</li>
         <li>ดูได้ทุกอย่างข้างบน และรู้ว่าในภาพมีอะไร ดูองค์ประกอบ อารมณ์ เรื่องราว แล้วแนะนำเจาะจงกับภาพนั้น</li>
         <li><b>เหมาะกับ</b> ภาพที่จะใช้จริง เช่น ส่งงาน ลงขาย หรือส่งประกวด</li></ul></div>
-      <div class="ah-tip">จำง่าย ๆ: เช็กเร็วใช้บัดดี้ · ภาพจริงจังใช้ AI</div>
+      <div class="ah-tip">จำง่าย ๆ: เช็กเร็วใช้บัดดี้ · ภาพจริงจังใช้ AI</div>
       <p class="small muted" style="margin-top:10px">ปิด–เปิดการใช้ AI ได้ที่หน้าโปรไฟล์ ปุ่ม "ใช้ AI วิเคราะห์"</p>`;
   }
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest('[data-help="ai"]'); if (b) { e.preventDefault(); openSheet(aiHelpHTML()); } });
@@ -2293,7 +2376,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         batch.ai = PCCoach.normalizeBatch(PCCoach.parseJSON(r.text), items.length);
         batch.aiMeta = { engine: r.engine, model: r.model, promptVersion: PCCoach.BATCH_PROMPT_VERSION, date: t0.toISOString(), seconds: Math.round((Date.now() - t0) / 1000), weight, raw: r.text };
       } catch (e) {
-        batch.aiError = e && e.name === "AbortError" ? "ข้าม AI — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : PCCoach.aiErrorMessage(e);
+        batch.aiError = e && e.name === "AbortError" ? "ข้าม AI — บัดดี้ดูให้แบบคร่าว ๆ แทนนะคะ" : PCCoach.aiErrorMessage(e);
         batch.aiMeta = { engine: PCCoach.AI.kind, promptVersion: PCCoach.BATCH_PROMPT_VERSION, date: t0.toISOString(), weight, error: (e && (e.code || e.message)) || "error" };
       }
       busyAbort = null;
@@ -2469,14 +2552,14 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     $("#v-home").innerHTML = `<div class="home3">
       <header class="hb-top"><span class="brand"><img class="logo" src="icon-192.png" alt="" width="34" height="34">Camera Buddy</span>${A.draft ? `<span class="draft-tag">ภาพร่าง</span>` : ""}${thBtn()}<a class="iconbtn" href="#profile" aria-label="ตั้งค่า">${I("gear", 22)}</a></header>
       <div class="bg6">
-        <div class="tl s6 hero">${DOO.star("a")}${DOO.heart("d")}<div class="hh"><span class="hi">สวัสดีค่ะ บัดดี้เองค่ะ 👋</span><h1>เพื่อนช่วยดูรูป<br>ที่คุณถ่าย</h1>
-          <ol class="h3s"><li><i>1</i>เลือกรูปที่ถ่ายไว้</li><li><i>2</i>บัดดี้บอกจุดดีและจุดที่ลองปรับ</li><li><i>3</i>ลองถ่ายใหม่ แล้วเทียบกัน</li></ol></div>
-          <div class="hcat">${pose("curious", 150)}<span class="spark" aria-hidden="true">✨</span><span class="cam" aria-hidden="true">📷</span></div></div>
+        <div class="tl s6 hero">${DOO.star("a")}<div class="hh"><h1>เพื่อนช่วยดูรูป<br>ที่คุณถ่าย</h1><p class="hi">สวัสดีค่ะ บัดดี้เองค่ะ 👋</p>
+          <ol class="h3s"><li><i>1</i><span>เลือกรูปที่ถ่ายไว้</span></li><li><i>2</i><span>บัดดี้บอกจุดดีและจุดที่ลองปรับ</span></li><li><i>3</i><span>ลองถ่ายใหม่ แล้วเทียบกัน</span></li></ol></div>
+          <div class="hcat">${pose("curious", 132)}</div></div>
         <button class="bigbtn" id="btnLib">${I("image", 26)}เลือกรูปให้บัดดี้ดู</button>
-        <p class="cnote">เลือกทีละรูป หรือหลายรูปพร้อมกันสูงสุด ${MAX_BATCH} รูป</p>
+        <p class="cnote">เลือกได้สูงสุด ${MAX_BATCH} รูป</p>
         <button class="tl qt s3" id="btnDemo"><span class="e" aria-hidden="true">🖼️</span><b>ลองภาพตัวอย่าง</b><span>ยังไม่มีรูปก็ลองได้</span></button>
         <a class="tl qt s3" href="#chat"><span class="e" aria-hidden="true">💬</span><b>คุยกับบัดดี้</b><span>ถามเรื่องถ่ายภาพ</span></a>
-        <a class="tl qt s3" href="#tips"><span class="e" aria-hidden="true">💡</span><b>เทคนิคถ่ายภาพ</b><span>${nTips ? nTips + " หัวข้อสั้น ๆ" : "อ่านง่าย ใช้ได้จริง"}</span></a>
+        <a class="tl qt s3" href="#tips"><span class="e" aria-hidden="true">💡</span><b>เทคนิคถ่ายภาพ</b><span>${nTips ? nTips + " หัวข้อสั้น ๆ" : "อ่านง่าย ใช้ได้จริง"}</span></a>
         <a class="tl qt s3" href="#works"><span class="e" aria-hidden="true">📚</span><b>ผลงานของฉัน</b><span>รูปที่บันทึกไว้</span></a>
         ${ai.puter && ai.kind === "none" ? `<div class="tl tint k-lav s6"><b style="font-size:18px">✨ ให้บัดดี้ใช้ AI ช่วยดูรูป</b><p class="small" style="margin:4px 0 10px">เข้าสู่ระบบด้วยบัญชี Puter ของคุณเอง สมัครฟรี บัดดี้จะดูได้ละเอียดขึ้นค่ะ ถ้ายังไม่เข้า บัดดี้ก็วัดแสง ความคม และสีให้ได้นะคะ</p>
           <div class="qrow"><button class="btn btn-amber btn-block" id="btnPuter">${I("user", 22)}เข้าสู่ระบบ / สมัคร Puter</button>${qBtn()}</div><p class="cap muted" style="margin-top:8px">รูปที่ส่งให้ AI จะผ่าน Puter ไปยังผู้ให้บริการ AI · แอปไม่เก็บรูปไว้บนเซิร์ฟเวอร์</p></div>` : ""}
@@ -2522,10 +2605,10 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const g = goods(p), f = fixes(p), tf = topFixes(p), allGen = tf.every((x) => x.gen), ss = ai && ai.shooting_setup && Object.values(ai.shooting_setup).some(Boolean) ? ai.shooting_setup : null;
     v.className = "view v-res" + (v.classList.contains("on") ? " on" : "");
     const n = tf.length;
-    const tipTile = (x, i) => { const cls = `tl tip2 ${n % 2 && i === n - 1 ? "s6" : "s3"}`, head = `<span class="n" aria-hidden="true">${i + 1}</span><b>${esc(x.title)}</b>`;
-      return x.how ? `<button class="${cls}" type="button" aria-expanded="false" data-tog>${head}<span class="why">${esc(x.how)}</span><span class="more2"><span class="mt">อ่านเพิ่ม</span>${I("chevron", 16)}</span></button>` : `<div class="${cls}">${head}</div>`; };
+    const tipTile = (x, i) => { const head = `<span class="n" aria-hidden="true">${i + 1}</span>`;
+      return x.how ? `<button class="tl tip2 s6" type="button" aria-expanded="false" data-tog>${head}<span class="tx"><b>${esc(x.title)}</b><span class="why">${esc(x.how)}</span><span class="more2"><span class="mt">อ่านเพิ่ม</span>${I("chevron", 16)}</span></span></button>` : `<div class="tl tip2 s6">${head}<span class="tx"><b>${esc(x.title)}</b></span></div>`; };
     const meterRows = Object.keys(D).map((d) => { const s = sc[d]; return `<div class="mrow${s.v ? "" : " na"}"><span>${esc(DSHORT[d] || D[d])}</span><span class="mbar"><i style="width:${(s.v || 0) * 20}%"></i></span></div>`; }).join("");
-    const sub = allGen ? "ยังไม่เจอจุดที่ต้องแก้ชัด ๆ ค่ะ ลองเล่นตามนี้ดูนะคะ" : (g.length ? "มีหลายอย่างที่ทำได้ดีแล้ว ลองปรับอีกนิดนะคะ" : "ลองปรับตามนี้ทีละอย่างนะคะ");
+    const sub = allGen ? "ยังไม่เจอจุดที่ต้องแก้ชัด ๆ ค่ะ ลองเล่นตามนี้ดูนะคะ" : (g.length ? "มีหลายอย่างที่ทำได้ดีแล้ว ลองปรับอีกนิดนะคะ" : "ลองปรับตามนี้ทีละอย่างนะคะ");
     v.innerHTML = `${topbar("บัดดี้ดูให้แล้ว", state.resultBack)}
       <div class="bg6">
         <div class="tl ph s6"><div class="frame"><img src="${p.url}" alt="ภาพของคุณ"><canvas id="ov" width="${p.view.width}" height="${p.view.height}"></canvas></div>${r.text && rk !== "measured" ? reactTop(rk) : ""}</div>
@@ -2537,9 +2620,8 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         ${g.length ? `<div class="tl tint k-good s6">${DOO.heart("a")}<h2 class="gh">ดีแล้ว ✨</h2><ul class="ok">${g.slice(0, 3).map((t) => `<li><span aria-hidden="true">✅</span><span>${esc(t)}</span></li>`).join("")}</ul></div>` : ""}
         <h2 class="sct">${allGen ? "ลองเล่นแบบนี้ดู" : "ลองปรับอีกนิด"}</h2>
         ${tf.map(tipTile).join("")}
-        ${ai ? "" : `<p class="cnote">บัดดี้ดูแบบคร่าว ๆ ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ</p>`}
-        <div class="tl meter s4" role="img" aria-label="ดาว 6 ด้าน ${STAR_TAG}">${meterRows}</div>
-        <div class="tl stkt s2">${DOO.paw("b")}${pose("welcome", 118, "บัดดี้นั่งมอง")}</div>
+        ${ai ? "" : `<p class="cnote">บัดดี้ดูแบบคร่าว ๆ ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ</p>`}
+        <div class="tl meter s6" role="img" aria-label="ดาว 6 ด้าน ${STAR_TAG}"><span class="lab">ดาว 6 ด้าน · ${STAR_TAG}</span>${meterRows}</div>
         <button class="tl s6 tryt" type="button" id="btnTry"><span class="e" aria-hidden="true">🖼️</span><span style="flex:1"><b>ลองใส่รูปนี้</b><span>ดูในโพสต์ สตอรี่ รูปโปรไฟล์ หน้าเว็บ และกรอบรูป</span></span>${I("chevron", 22)}</button>
         <div class="s6">${purposeHTML(p)}</div>
         <details class="tl s6 alld"><summary>ดูรายละเอียดทั้งหมด ${I("chevron", 20)}</summary>
@@ -2574,6 +2656,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     bindOverlay(p); bindLog(p.logId); bindBento(v); bindPurpose(p);
     v.querySelectorAll("[data-tog]").forEach((b) => (b.onclick = () => { const o = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", String(!o)); b.querySelector(".mt").textContent = o ? "อ่านเพิ่ม" : "ย่อ"; }));
     $("#btnTry").onclick = () => go("tryon");
+    fitBotbar(v);
     $("#btnSave").onclick = () => saveWork(p);
     if ($("#btnRetryAI")) $("#btnRetryAI").onclick = () => { p.aiError = null; p.aiPending = true; renderResult(); aiInBackground(p); };
     if ($("#btnSkipAI")) $("#btnSkipAI").onclick = () => { if (p.aiAbort) p.aiAbort.abort(); };
@@ -2624,7 +2707,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="sect">
         ${b.aiError ? oops(b.aiError) : ""}
         <div class="bsay"><div class="glow">${pose("welcome", 84)}</div><div class="bubble"><b>บัดดี้ดูครบ ${n} ภาพแล้วค่ะ</b><p>${esc(ai && ai.overall_message ? ai.overall_message : "เช็กแสง ความคม และสีให้แล้วค่ะ")}</p></div></div>
-        ${btf.length ? fix3HTML(btf, `แก้ ${btf.length} จุดนี้ก่อน`, ai ? "" : "บัดดี้ดูแบบคร่าว ๆ · ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ") : ""}
+        ${btf.length ? fix3HTML(btf, `แก้ ${btf.length} จุดนี้ก่อน`, ai ? "" : "บัดดี้ดูแบบคร่าว ๆ · ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ") : ""}
       </div>
       <h2 class="more-h">รายละเอียดเพิ่มเติม</h2>
       <div class="bento">
@@ -2738,7 +2821,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       state.logs.push({ id: "C" + Date.now().toString(36), kind: "chat", date: t0.toISOString(), app: APP_VERSION, ai: { engine: r.engine, model: r.model, promptVersion: PCCoach.CHAT_PROMPT_VERSION, seconds: Math.round((Date.now() - t0) / 1000) }, question: q, answer: r.text, reviewer: { verdict: "", note: "" } });
     } catch (e) {
       const t = $("#typing"); if (t) t.remove();
-      msgs.insertAdjacentHTML("beforeend", `<div class="m">${avatar()}<div class="bubble">${esc(PCCoach.aiErrorMessage(e).replace(/ — (แสดงผลจากเครื่องวัดในเครื่อง(แทน)?|(ตอนนี้)?บัดดี้(ยัง)?ดูให้แบบคร่าว ๆ.*)$/, "").replace(/กด "ให้ AI ดูอีกครั้ง"/, "ส่งข้อความอีกครั้ง"))}</div></div>`);
+      msgs.insertAdjacentHTML("beforeend", `<div class="m">${avatar()}<div class="bubble">${esc(PCCoach.aiErrorMessage(e).replace(/ — (แสดงผลจากเครื่องวัดในเครื่อง(แทน)?|(ตอนนี้)?บัดดี้(ยัง)?ดูให้แบบคร่าว ๆ.*)$/, "").replace(/กด "ให้ AI ดูอีกครั้ง"/, "ส่งข้อความอีกครั้ง"))}</div></div>`);
       chatBusy = false; return;
     }
     chatBusy = false; renderChat();
@@ -2910,6 +2993,12 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     return `${topbar(title, back || "home")}<div class="page no-tab"><div class="empty">${posePane("standing", 170, "c")}<h2>${esc(h)}</h2>${sub ? `<p class="muted">${esc(sub)}</p>` : ""}<a class="btn btn-amber" href="#home">${I("image", 22)}ไปเลือกรูป</a></div></div>`;
   }
 
+  // v0.9.5: reserve exactly the bottom bar's height (safe area included) under the result page
+  function fitBotbar(v) {
+    const bar = v.querySelector(".botbar"); if (!bar) return;
+    const set = () => v.style.setProperty("--botbar-h", Math.ceil(bar.getBoundingClientRect().height) + "px");
+    set(); if (window.ResizeObserver) { if (v._ro) v._ro.disconnect(); v._ro = new ResizeObserver(set); v._ro.observe(bar); }
+  }
   /* ---------- TRY-ON "ลองใส่" (v0.9.0, owner 2026-12-22): see the photo in a post, story, profile picture, website and frames.
      Generic mock-ups only (no real platform logos). Everything is drawn with CSS on this phone; the photo is never uploaded. ---------- */
   const TRY_TABS = [["social", "📱 โซเชียล"], ["profile", "🙂 รูปโปรไฟล์"], ["web", "💻 เว็บไซต์"], ["frame", "🖼️ กรอบรูป"]];
@@ -2942,7 +3031,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="tl s6">${lab("ภาพประกอบบทความ")}<div class="mk blog"><h3>5 มุมโปรดของฉันในเมืองนี้</h3><div class="meta">โดย ชื่อของคุณ · อ่าน 3 นาที</div><div class="bimg">${img}</div><div class="ln"></div><div class="ln"></div><div class="ln s"></div></div></div>`;
     else body = `
       <div class="tl s6"><div class="ttabs" id="frSel" aria-label="เลือกกรอบ">${FRAMES.map(([k, nm]) => `<button type="button" data-fr="${k}" aria-pressed="${fr === k}">${nm}</button>`).join("")}</div>
-        <div class="wall" style="background:${wall};margin-top:10px"><div class="fr ${fr}"><div class="in">${img}</div>${fr === "pola" ? `<div class="cap2">ความทรงจำดี ๆ</div>` : ""}</div></div>
+        <div class="wall" style="background:${wall};margin-top:10px"><div class="fr ${fr}"><div class="in">${img}</div>${fr === "pola" ? `<div class="cap2">ความทรงจำดี ๆ</div>` : ""}</div></div>
         <span class="lab" style="margin-top:10px">สีผนัง</span><div class="wsw" id="wallSel">${WALLS.map(([c, nm]) => `<button type="button" data-wall="${c}" style="background:${c}" aria-label="${nm}" aria-pressed="${wall === c}"></button>`).join("")}</div></div>`;
     v.innerHTML = `${topbar("ลองใส่รูปนี้", "result")}
       <div class="bg6 try" id="tryRoot" style="--ox:${P.x}%;--oy:${P.y}%;--oz:${P.z / 100}">
