@@ -855,6 +855,12 @@ ul.ok{font-size:var(--fs-body)}
 .fpose{flex:none;width:88px;height:88px;border-radius:50%;overflow:hidden;display:grid;place-items:end center;background:var(--sage-light);border:2px solid var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .fpose .pose{width:96%;height:auto;display:block}
 .tryt{margin-top:0}
+
+/* v0.9.9: clear try-on icon; straight photo frame (no tilted tape, no dashed edge) */
+.tryic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--pri);color:var(--pri-ink)}
+.ph::before,.ph::after{display:none!important}
+.tl.ph{border:1.5px solid var(--line)!important;padding:8px!important}
+.ph .frame{border-radius:12px}
 </style>
 </head>
 <body data-th="tea" data-bg="grid" data-font="classic">
@@ -2084,7 +2090,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.9.8";
+  const APP_VERSION = "0.9.9";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])).replace(/ ([ๆฯ])/g, "\u00a0$1"); // v0.9.5: never start a line with ๆ
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2645,7 +2651,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         <div class="tl ph s6"><div class="frame"><img src="${p.url}" alt="ภาพของคุณ"><canvas id="ov" width="${p.view.width}" height="${p.view.height}"></canvas></div></div>
         <div class="ovbar s6"><div class="ovseg" id="ovSeg" aria-label="เครื่องมือดูบนภาพ"><button class="chip on" data-o="none" aria-pressed="true">${I("image", 20)}<span>ภาพปกติ</span></button><button class="chip" data-o="grid">${I("grid", 20)}<span>เส้นสามส่วน</span></button><button class="chip" data-o="clip">${I("sun", 20)}<span>สว่าง-มืด</span></button><button class="chip" data-o="focus">${I("target", 20)}<span>จุดที่คม</span></button></div>
           <p class="cap" id="ovLegend"></p></div>
-        <button class="tl s6 tryt" type="button" id="btnTry"><span class="e" aria-hidden="true">🖼️</span><span style="flex:1"><b>ลองใส่รูปนี้</b><span>ดูในโพสต์ สตอรี่ รูปโปรไฟล์ หน้าเว็บ และกรอบรูป</span></span>${I("chevron", 22)}</button>
+        <button class="tl s6 tryt" type="button" id="btnTry"><span class="tryic" aria-hidden="true"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="14" height="26" rx="3"/><rect x="12" y="8" width="8" height="10" rx="1.5"/><path d="M12 16l2.5-2.5 2 2 1.5-1.5 2 2"/><path d="M14 24h4"/></svg></span><span style="flex:1"><b>ดูรูปนี้ตอนใช้งานจริง</b><span>ในโพสต์ สตอรี่ รูปโปรไฟล์ หน้า⁠เว็บ และกรอบรูป</span></span>${I("chevron", 22)}</button>
         ${p.aiPending ? `<div class="s6 note" role="status" aria-live="polite" style="align-items:center">${I("bulb", 20)}<span><b>บัดดี้กำลังดูละเอียดด้วย AI...</b><br><span id="aiWaitNote">${esc(p.aiNote || "ระหว่างนี้ดูผลเบื้องต้นด้านล่างได้เลยค่ะ หน้านี้จะอัปเดตเองเมื่อเสร็จ")}</span></span><button class="linkbtn" id="btnSkipAI">ข้าม</button></div>` : ""}
         ${p.aiError ? `<div class="s6">${oops(p.aiError)}${PCCoach.AI.kind !== "none" ? `<button class="btn btn-outline btn-block" id="btnRetryAI" style="margin:8px 0 4px">${I("bulb", 20)}ให้ AI ดูอีกครั้ง</button>` : ""}</div>` : ""}
         <div class="tl s6 bsay1">${DOO.star("c")}${avatar()}<div><b>${esc(r.line || "บัดดี้ดูรูปให้แล้วค่ะ")}</b><p>${sub}</p></div></div>
@@ -3037,7 +3043,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   const WALLS = [["#F4F1EA", "ครีม"], ["#FFFFFF", "ขาว"], ["#2B2D31", "เทาเข้ม"], ["#C9D6C3", "เขียวหม่น"], ["#F6D5D9", "ชมพู"], ["#BFD8EA", "ฟ้า"]];
   function renderTryon() {
     const v = $("#v-tryon"), p = state.before;
-    if (!p) { v.innerHTML = emptyPage("ลองใส่รูป", "ยังไม่มีรูปให้ลอง", "เลือกรูปให้บัดดี้ดูก่อน แล้วค่อยมาลองใส่นะคะ"); return; }
+    if (!p) { v.innerHTML = emptyPage("ดูตอนใช้งานจริง", "ยังไม่มีรูปให้ดู", "เลือกรูปให้บัดดี้ดูก่อน แล้วค่อยมาดูนะคะ"); return; }
     if (state.tryFor !== p) { state.tryFor = p; state.tryPos = { x: 50, y: 50, z: 100 }; }
     const T = state.tryTab || "social", fr = state.tryFrame || "wood", wall = state.tryWall || WALLS[0][0], P = state.tryPos, u = p.url;
     const img = `<img class="cv" src="${u}" alt="รูปของคุณ" draggable="false">`;
@@ -3064,7 +3070,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       <div class="tl s6"><div class="ttabs" id="frSel" aria-label="เลือกกรอบ">${FRAMES.map(([k, nm]) => `<button type="button" data-fr="${k}" aria-pressed="${fr === k}">${nm}</button>`).join("")}</div>
         <div class="wall" style="background:${wall};margin-top:10px"><div class="fr ${fr}"><div class="in">${img}</div>${fr === "pola" ? `<div class="cap2">ความทรงจำดี ๆ</div>` : ""}</div></div>
         <span class="lab" style="margin-top:10px">สีผนัง</span><div class="wsw" id="wallSel">${WALLS.map(([c, nm]) => `<button type="button" data-wall="${c}" style="background:${c}" aria-label="${nm}" aria-pressed="${wall === c}"></button>`).join("")}</div></div>`;
-    v.innerHTML = `${topbar("ลองใส่รูปนี้", "result")}
+    v.innerHTML = `${topbar("ดูตอนใช้งานจริง", "result")}
       <div class="bg6 try" id="tryRoot" style="--ox:${P.x}%;--oy:${P.y}%;--oz:${P.z / 100}">
         <div class="tl s6 bsay1">${DOO.star("c")}${avatar()}<div><b>รูปนี้ไปอยู่ตรงไหนแล้วสวยสุดนะ</b><p>ลองเล่นได้เลย รูปอยู่ในเครื่องคุณเท่านั้น ไม่ได้โพสต์จริงค่ะ</p></div></div>
         <div class="s6 ttabs" id="trySel">${TRY_TABS.map(([k, nm]) => `<button type="button" data-t="${k}" aria-pressed="${T === k}">${nm}</button>`).join("")}</div>
