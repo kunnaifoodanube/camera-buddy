@@ -5,7 +5,7 @@
 <script>
 /* Test harness only: shows the app at a given phone width (w), height (h), text zoom (z) and screen (view=home|result). */
 const q = new URLSearchParams(location.search), w = +q.get("w") || 390, h = +q.get("h") || 844, src = q.get("src") || "./", z = +q.get("z") || 1, v = q.get("view") || "home";
-try { localStorage.removeItem("cbTheme"); localStorage.setItem("cb_splash", "1"); } catch (e) {}
+try { localStorage.removeItem("cbTheme"); localStorage.setItem("cb_splash", "1"); if (q.get("th")) localStorage.setItem("cbTheme", JSON.stringify({ th: q.get("th"), bg: q.get("bg") || "grid", font: "classic" })); } catch (e) {}
 const f = document.getElementById("f"); f.style.width = w + "px"; f.style.height = h + "px";
 document.getElementById("lab").textContent = "";
 f.src = src + "?t=" + Date.now() + "#home";
