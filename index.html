@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#FFF8E6">
+<meta name="theme-color" content="#FAF9F5">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@500;600;700&display=swap" rel="stylesheet">
 <title>Camera Buddy — เพื่อนคู่ใจเรื่องถ่ายภาพ</title>
@@ -729,9 +729,27 @@ ul.ok li{display:flex;gap:8px;align-items:flex-start;padding:2px 0}
 .sp-say{background:var(--surface)}
 .h-status{color:var(--on-bg)}
 .pp-tabs button.on{background:var(--surface);color:var(--ink)}
+
+/* home hero v0.9.1: logo + what the app does (owner 2026-12-22) */
+.hb-top .brand{white-space:nowrap;font-size:19px;min-width:0}
+.hb-top .logo{width:34px;height:34px;border-radius:10px;flex:none;object-fit:cover}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 38%;align-items:end;gap:4px;padding:14px 0 0 16px;min-height:0}
+.hero .hh{padding-bottom:16px;display:grid;gap:6px;align-content:start;align-self:center}
+.hero .hi{justify-self:start;font:600 13.5px "Noto Sans Thai",system-ui,sans-serif;background:var(--sage-light);color:var(--sage-ink);border-radius:999px;padding:3px 12px}
+.hero h1{font-size:24px;line-height:1.25;margin:0}
+.h3s{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px;font:14.5px/1.4 "Noto Sans Thai",system-ui,sans-serif;color:var(--ink)}
+.h3s li{display:flex;gap:8px;align-items:flex-start}
+.h3s i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--pri);color:var(--pri-ink);font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
+.hcat{position:relative;align-self:end;display:flex;justify-content:flex-end}
+.hero .hcat .pose{width:100%;max-width:150px}
+.hcat .spark{position:absolute;left:2px;top:4px;font-size:22px;transform:rotate(-12deg)}
+.hcat .cam{position:absolute;left:0;bottom:10px;font-size:24px;transform:rotate(-10deg)}
+.doo.d{left:-8px;top:-10px}
+.hero>.hcat{padding-bottom:0;flex:none}
+.hero>.hh{flex:none}
 </style>
 </head>
-<body data-th="sunny" data-bg="grid" data-font="itim">
+<body data-th="tea" data-bg="grid" data-font="classic">
 <div class="app" id="app">
   <section class="view" id="v-home"></section>
   <section class="view" id="v-works"></section>
@@ -1955,7 +1973,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.9.0";
+  const APP_VERSION = "0.9.1";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2001,10 +2019,10 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   function closeSheet() { $("#sheet").classList.remove("on"); }
   $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet" || e.target.closest("[data-close]")) closeSheet(); });
   /* ---------- THEME (v0.9.0, owner 2026-12-22): the student picks colour, background and font; saved on this phone only ---------- */
-  const THEMES = [["sunny", "แดดอุ่น", "#FFF8E6", "#FFC845"], ["sky", "ท้องฟ้า", "#7FD3FF", "#FFD23F"], ["pink", "สตรอว์เบอร์รี", "#FF9EC6", "#6E44FF"], ["lemon", "เลมอน", "#FFD84D", "#2B2B2B"], ["mint", "มิ้นต์", "#7FE3C6", "#FF7A59"], ["candy", "มาร์ชเมลโล่", "#FFF3F8", "#E84D8A"], ["tea", "ใบชา", "#FAF9F5", "#4E7264"], ["white", "ขาวล้วน", "#FFFFFF", "#1F1F1F"], ["dark", "ดำเทา", "#17181A", "#FFC845"]];
+  const THEMES = [["tea", "ใบชา", "#FAF9F5", "#4E7264"], ["sunny", "แดดอุ่น", "#FFF8E6", "#FFC845"], ["sky", "ท้องฟ้า", "#7FD3FF", "#FFD23F"], ["pink", "สตรอว์เบอร์รี", "#FF9EC6", "#6E44FF"], ["lemon", "เลมอน", "#FFD84D", "#2B2B2B"], ["mint", "มิ้นต์", "#7FE3C6", "#FF7A59"], ["candy", "มาร์ชเมลโล่", "#FFF3F8", "#E84D8A"], ["white", "ขาวล้วน", "#FFFFFF", "#1F1F1F"], ["dark", "ดำเทา", "#17181A", "#FFC845"]];
   const BGS = [["grid", "ตาราง"], ["note", "สมุดจด"], ["dot", "จุด"], ["plain", "เรียบ"]];
   const FONTS = [["classic", "คลาสสิค", '"Noto Sans Thai"'], ["itim", "น่ารัก", '"Itim"'], ["mali", "ลายมือ", '"Mali"']];
-  const TH = { th: "sunny", bg: "grid", font: "itim" };
+  const TH = { th: "tea", bg: "grid", font: "classic" }; // owner 2026-12-22: default ใบชา + ตาราง + คลาสสิค
   try { const s = JSON.parse(localStorage.getItem("cbTheme") || "{}"); if (THEMES.some((t) => t[0] === s.th)) TH.th = s.th; if (BGS.some((t) => t[0] === s.bg)) TH.bg = s.bg; if (FONTS.some((t) => t[0] === s.font)) TH.font = s.font; } catch (e) {}
   function applyTheme() {
     const b = document.body; b.dataset.th = TH.th; b.dataset.bg = TH.bg; b.dataset.font = TH.font;
@@ -2449,9 +2467,11 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   function renderHome() {
     const ai = PCCoach.AI, nTips = typeof PCPrinciples !== "undefined" ? PCPrinciples.length : 0;
     $("#v-home").innerHTML = `<div class="home3">
-      <header class="hb-top"><span class="brand">📷 Camera Buddy</span>${A.draft ? `<span class="draft-tag">ภาพร่าง</span>` : ""}${thBtn()}<a class="iconbtn" href="#profile" aria-label="ตั้งค่า">${I("gear", 22)}</a></header>
+      <header class="hb-top"><span class="brand"><img class="logo" src="icon-192.png" alt="" width="34" height="34">Camera Buddy</span>${A.draft ? `<span class="draft-tag">ภาพร่าง</span>` : ""}${thBtn()}<a class="iconbtn" href="#profile" aria-label="ตั้งค่า">${I("gear", 22)}</a></header>
       <div class="bg6">
-        <div class="tl s6 hero">${DOO.star("a")}<div><h1>สวัสดีค่ะ<br>บัดดี้เองค่ะ</h1><p>วันนี้ให้บัดดี้ดูรูปไหนดีคะ</p></div>${pose("curious", 160)}</div>
+        <div class="tl s6 hero">${DOO.star("a")}${DOO.heart("d")}<div class="hh"><span class="hi">สวัสดีค่ะ บัดดี้เองค่ะ 👋</span><h1>เพื่อนช่วยดูรูป<br>ที่คุณถ่าย</h1>
+          <ol class="h3s"><li><i>1</i>เลือกรูปที่ถ่ายไว้</li><li><i>2</i>บัดดี้บอกจุดดีและจุดที่ลองปรับ</li><li><i>3</i>ลองถ่ายใหม่ แล้วเทียบกัน</li></ol></div>
+          <div class="hcat">${pose("curious", 150)}<span class="spark" aria-hidden="true">✨</span><span class="cam" aria-hidden="true">📷</span></div></div>
         <button class="bigbtn" id="btnLib">${I("image", 26)}เลือกรูปให้บัดดี้ดู</button>
         <p class="cnote">เลือกทีละรูป หรือหลายรูปพร้อมกันสูงสุด ${MAX_BATCH} รูป</p>
         <button class="tl qt s3" id="btnDemo"><span class="e" aria-hidden="true">🖼️</span><b>ลองภาพตัวอย่าง</b><span>ยังไม่มีรูปก็ลองได้</span></button>
