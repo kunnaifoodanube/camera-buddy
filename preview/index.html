@@ -756,6 +756,8 @@ html,body{font-size:var(--fs-body);line-height:1.5}
 /* Thai: break only between words, never inside one; enough line height for tone marks */
 body,button,a{word-break:normal;overflow-wrap:normal;line-break:auto}
 h1,h2,h3{line-height:1.35}
+/* balance only short headings; running text wraps naturally so Thai compounds are not split to even out lines */
+p,li,.bsay1 b,.tip2 b,.tip2 .why,.qt b,.qt span,ul.ok,.cap,.small{text-wrap:pretty}
 /* fainter notebook paper */
 body[data-bg=grid] .app{background-image:linear-gradient(color-mix(in srgb,var(--dot) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--dot) 55%,transparent) 1px,transparent 1px)}
 body[data-bg=dot] .app{background-image:radial-gradient(color-mix(in srgb,var(--dot) 60%,transparent) 1.5px,transparent 1.7px)}
