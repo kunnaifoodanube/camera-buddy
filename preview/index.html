@@ -747,6 +747,89 @@ ul.ok li{display:flex;gap:8px;align-items:flex-start;padding:2px 0}
 .doo.d{left:-8px;top:-10px}
 .hero>.hcat{padding-bottom:0;flex:none}
 .hero>.hh{flex:none}
+
+/* ===== v0.9.5 · professional pass (owner brief 2026-12-22): one type scale, 4/8/12/16/24/32 spacing, 16px screen edge, calmer lines ===== */
+body{--fs-app:20px;--fs-h1:25px;--fs-sect:20px;--fs-card:17.5px;--fs-body:16px;--fs-sub:13.5px;--fs-btn:16px;--fs-tab:12.5px;
+  --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--sp6:32px;--line:color-mix(in srgb,var(--ink) 12%,transparent)}
+html,body{font-size:var(--fs-body);line-height:1.5}
+.app{font-size:var(--fs-body);line-height:1.5}
+/* Thai: break only between words, never inside one; enough line height for tone marks */
+body,button,a{word-break:normal;overflow-wrap:normal;line-break:auto}
+h1,h2,h3{line-height:1.35}
+/* fainter notebook paper */
+body[data-bg=grid] .app{background-image:linear-gradient(color-mix(in srgb,var(--dot) 55%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--dot) 55%,transparent) 1px,transparent 1px)}
+body[data-bg=dot] .app{background-image:radial-gradient(color-mix(in srgb,var(--dot) 60%,transparent) 1.5px,transparent 1.7px)}
+body[data-bg=note] .app{background-image:linear-gradient(90deg,transparent 30px,#FF8FA840 30px,#FF8FA840 32px,transparent 32px),repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,var(--dot) 60%,transparent) 29px 30px)}
+/* calmer outlines: solid hairline on cards, dashes kept only for the hero and the photo (notebook feel) */
+.tl,.h-tile,.fix3,.panel,.card,.wk,.th,.tipcard,.set,.pcard,.demo button,.bx,.pur,.login-card,.bubble,.note,.infobox,.qbtn{border:1.5px solid var(--line)!important}
+.tl.hero,.tl.ph{border:2px dashed color-mix(in srgb,var(--ink) 18%,transparent)!important}
+.tl.tint{border-color:color-mix(in srgb,var(--c) 35%,transparent)!important}
+.chip,.ttabs button,.btn-cream,.btn-outline,.topbar .iconbtn,.hb-top .iconbtn,.thbtn,.ovseg .chip{border-style:solid!important;border-width:1.5px!important;border-color:var(--line)!important}
+.chip.on,.ttabs button[aria-pressed=true]{border-color:var(--ink)!important}
+/* grid + edges */
+.bg6{gap:var(--sp3);padding:var(--sp4) var(--sp4) 0}
+.tl{padding:var(--sp3) var(--sp4);border-radius:20px}
+.sct{font-size:var(--fs-sect);font-weight:600;margin:var(--sp3) 0 0;line-height:1.35}
+.lab,.cap,.small,.cnote,.qt span,.prow .s,.mrow{font-size:var(--fs-sub)}
+.btn{font-size:var(--fs-btn);font-weight:600;white-space:nowrap}
+/* compact Theme button: icon only */
+.thbtn{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;flex:none}
+.thbtn i{width:22px;height:22px}
+/* header */
+.hb-top{padding:var(--sp2) var(--sp4);gap:var(--sp2);min-height:60px}
+.hb-top .brand{font-size:var(--fs-app);font-weight:600;gap:var(--sp2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-top .logo{width:32px;height:32px;border-radius:9px}
+.topbar{padding:var(--sp2) var(--sp3);min-height:60px}
+.topbar h1{font-size:var(--fs-app);font-weight:600}
+/* home hero */
+.hero{grid-template-columns:minmax(0,1fr) clamp(92px,30%,132px);gap:var(--sp3);padding:var(--sp4) 0 0 var(--sp4);align-items:end}
+.hero .hh{padding-bottom:var(--sp4);gap:var(--sp2);align-self:center}
+.hero h1{font-size:var(--fs-h1);font-weight:700;line-height:1.3;margin:0}
+.hero .hi{justify-self:start;background:none;color:var(--muted);padding:0;font:400 var(--fs-sub)/1.4 "Noto Sans Thai",system-ui,sans-serif;margin:-4px 0 var(--sp1)}
+.h3s{gap:var(--sp2);margin:0;font-size:15px;line-height:1.45}
+.h3s li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--sp2);align-items:start}
+.h3s i{margin-top:1px}
+.hcat{align-self:end}
+.hero .hcat .pose{width:100%;max-width:132px}
+.hero .doo.a{width:24px;height:24px;right:-6px;top:-8px}
+.bigbtn{min-height:54px;font-size:17px;font-weight:600;border-radius:16px;white-space:nowrap;gap:var(--sp2);padding:0 var(--sp4)}
+.bigbtn .ic{width:22px;height:22px}
+.cnote{margin-top:-4px;opacity:1;color:var(--muted)}
+.qt{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:var(--sp3);row-gap:2px;align-items:center;min-height:0;padding:var(--sp4)}
+.qt .e{grid-row:1/3;font-size:28px;margin:0;line-height:1}
+.qt b{font-size:var(--fs-card);font-weight:600;line-height:1.35}
+.qt span:not(.e){line-height:1.4}
+.k-lav b{font-size:var(--fs-card)!important;font-weight:600}
+.prow b{font-size:var(--fs-card)}
+/* result */
+.v-res{padding-bottom:calc(var(--botbar-h,96px) + var(--sp4))}
+.bsay1 b{font-size:19px;font-weight:600;line-height:1.35}
+.bsay1 p{font-size:15px;margin-top:2px}
+.bsay1 .avatar{width:48px;height:48px}
+.gh{font-size:var(--fs-card);font-weight:600}
+ul.ok{font-size:var(--fs-body)}
+.tip2{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:var(--sp3);align-items:start;text-align:left;border-color:var(--line)!important}
+.tip2 .n{margin-top:1px}
+.tip2 .tx{display:grid;gap:var(--sp1)}
+.tip2 b{font-size:var(--fs-card);font-weight:600;line-height:1.4}
+.tip2 .why{font-size:15px;font-weight:400;line-height:1.55;color:var(--ink);font-family:inherit}
+.tip2 .more2{margin-top:var(--sp1);justify-self:start}
+.tip2[aria-expanded=true]{grid-column:span 6}
+.meter{padding:var(--sp3) var(--sp4);gap:6px}
+.mrow{grid-template-columns:6.5em minmax(0,1fr);gap:var(--sp3);line-height:1.3}
+.mrow>span:first-child{white-space:nowrap}
+.mbar{height:8px}
+.tryt b{font-size:var(--fs-card);font-weight:600}
+.alld>summary{font-size:var(--fs-card)}
+.botbar{gap:var(--sp2);padding:var(--sp3) var(--sp4) calc(var(--sp3) + env(safe-area-inset-bottom));background:var(--bg);border-top:1.5px solid var(--line)}
+.botbar .btn{min-height:52px;padding:0 var(--sp3);gap:6px;flex:1 1 0;min-width:0}
+.botbar .btn .ic{width:20px;height:20px}
+.botbar .btn.sq{flex:0 0 52px;width:52px;padding:0}
+@media (max-width:359px){.botbar .btn:not(.sq) .ic{display:none}.botbar .btn{font-size:15px}}
+/* tab bar */
+.tabbar a{font-size:var(--fs-tab)}
+/* small screens */
+@media (max-width:359px){body{--fs-h1:23px;--fs-card:17px}.bg6{gap:10px;padding:var(--sp3) var(--sp3) 0}.hero{padding:var(--sp3) 0 0 var(--sp3)}.qt{padding:var(--sp3)}.qt .e{font-size:24px}}
 </style>
 </head>
 <body data-th="tea" data-bg="grid" data-font="classic">
@@ -1973,7 +2056,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.9.4";
+  const APP_VERSION = "0.9.5";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2031,7 +2114,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute("content", t[2]);
   }
   applyTheme();
-  const thBtn = () => `<button class="thbtn" type="button" data-theme-open aria-haspopup="dialog"><i aria-hidden="true"></i>Theme</button>`;
+  const thBtn = () => `<button class="thbtn" type="button" data-theme-open aria-haspopup="dialog" aria-label="Theme" title="Theme"><i aria-hidden="true"></i></button>`;
   const themeName = () => (THEMES.find((x) => x[0] === TH.th) || THEMES[0])[1];
   function themeSheet() {
     return `<h2>Theme</h2><p class="cap muted" style="margin-top:4px">เลือกสี พื้นหลัง และตัวหนังสือที่ชอบ บัดดี้จำไว้ในเครื่องนี้ให้ค่ะ</p>
@@ -2469,11 +2552,11 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     $("#v-home").innerHTML = `<div class="home3">
       <header class="hb-top"><span class="brand"><img class="logo" src="icon-192.png" alt="" width="34" height="34">Camera Buddy</span>${A.draft ? `<span class="draft-tag">ภาพร่าง</span>` : ""}${thBtn()}<a class="iconbtn" href="#profile" aria-label="ตั้งค่า">${I("gear", 22)}</a></header>
       <div class="bg6">
-        <div class="tl s6 hero">${DOO.star("a")}${DOO.heart("d")}<div class="hh"><span class="hi">สวัสดีค่ะ บัดดี้เองค่ะ 👋</span><h1>เพื่อนช่วยดูรูป<br>ที่คุณถ่าย</h1>
-          <ol class="h3s"><li><i>1</i>เลือกรูปที่ถ่ายไว้</li><li><i>2</i>บัดดี้บอกจุดดีและจุดที่ลองปรับ</li><li><i>3</i>ลองถ่ายใหม่ แล้วเทียบกัน</li></ol></div>
-          <div class="hcat">${pose("curious", 150)}<span class="spark" aria-hidden="true">✨</span><span class="cam" aria-hidden="true">📷</span></div></div>
+        <div class="tl s6 hero">${DOO.star("a")}<div class="hh"><h1>เพื่อนช่วยดูรูป<br>ที่คุณถ่าย</h1><p class="hi">สวัสดีค่ะ บัดดี้เองค่ะ 👋</p>
+          <ol class="h3s"><li><i>1</i><span>เลือกรูปที่ถ่ายไว้</span></li><li><i>2</i><span>บัดดี้บอกจุดดีและจุดที่ลองปรับ</span></li><li><i>3</i><span>ลองถ่ายใหม่ แล้วเทียบกัน</span></li></ol></div>
+          <div class="hcat">${pose("curious", 132)}</div></div>
         <button class="bigbtn" id="btnLib">${I("image", 26)}เลือกรูปให้บัดดี้ดู</button>
-        <p class="cnote">เลือกทีละรูป หรือหลายรูปพร้อมกันสูงสุด ${MAX_BATCH} รูป</p>
+        <p class="cnote">เลือกได้สูงสุด ${MAX_BATCH} รูป</p>
         <button class="tl qt s3" id="btnDemo"><span class="e" aria-hidden="true">🖼️</span><b>ลองภาพตัวอย่าง</b><span>ยังไม่มีรูปก็ลองได้</span></button>
         <a class="tl qt s3" href="#chat"><span class="e" aria-hidden="true">💬</span><b>คุยกับบัดดี้</b><span>ถามเรื่องถ่ายภาพ</span></a>
         <a class="tl qt s3" href="#tips"><span class="e" aria-hidden="true">💡</span><b>เทคนิคถ่ายภาพ</b><span>${nTips ? nTips + " หัวข้อสั้น ๆ" : "อ่านง่าย ใช้ได้จริง"}</span></a>
@@ -2522,8 +2605,8 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const g = goods(p), f = fixes(p), tf = topFixes(p), allGen = tf.every((x) => x.gen), ss = ai && ai.shooting_setup && Object.values(ai.shooting_setup).some(Boolean) ? ai.shooting_setup : null;
     v.className = "view v-res" + (v.classList.contains("on") ? " on" : "");
     const n = tf.length;
-    const tipTile = (x, i) => { const cls = `tl tip2 ${n % 2 && i === n - 1 ? "s6" : "s3"}`, head = `<span class="n" aria-hidden="true">${i + 1}</span><b>${esc(x.title)}</b>`;
-      return x.how ? `<button class="${cls}" type="button" aria-expanded="false" data-tog>${head}<span class="why">${esc(x.how)}</span><span class="more2"><span class="mt">อ่านเพิ่ม</span>${I("chevron", 16)}</span></button>` : `<div class="${cls}">${head}</div>`; };
+    const tipTile = (x, i) => { const head = `<span class="n" aria-hidden="true">${i + 1}</span>`;
+      return x.how ? `<button class="tl tip2 s6" type="button" aria-expanded="false" data-tog>${head}<span class="tx"><b>${esc(x.title)}</b><span class="why">${esc(x.how)}</span><span class="more2"><span class="mt">อ่านเพิ่ม</span>${I("chevron", 16)}</span></span></button>` : `<div class="tl tip2 s6">${head}<span class="tx"><b>${esc(x.title)}</b></span></div>`; };
     const meterRows = Object.keys(D).map((d) => { const s = sc[d]; return `<div class="mrow${s.v ? "" : " na"}"><span>${esc(DSHORT[d] || D[d])}</span><span class="mbar"><i style="width:${(s.v || 0) * 20}%"></i></span></div>`; }).join("");
     const sub = allGen ? "ยังไม่เจอจุดที่ต้องแก้ชัด ๆ ค่ะ ลองเล่นตามนี้ดูนะคะ" : (g.length ? "มีหลายอย่างที่ทำได้ดีแล้ว ลองปรับอีกนิดนะคะ" : "ลองปรับตามนี้ทีละอย่างนะคะ");
     v.innerHTML = `${topbar("บัดดี้ดูให้แล้ว", state.resultBack)}
@@ -2538,8 +2621,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         <h2 class="sct">${allGen ? "ลองเล่นแบบนี้ดู" : "ลองปรับอีกนิด"}</h2>
         ${tf.map(tipTile).join("")}
         ${ai ? "" : `<p class="cnote">บัดดี้ดูแบบคร่าว ๆ ให้ AI ดูด้วยจะได้คำแนะนำที่ตรงภาพกว่าค่ะ</p>`}
-        <div class="tl meter s4" role="img" aria-label="ดาว 6 ด้าน ${STAR_TAG}">${meterRows}</div>
-        <div class="tl stkt s2">${DOO.paw("b")}${pose("welcome", 118, "บัดดี้นั่งมอง")}</div>
+        <div class="tl meter s6" role="img" aria-label="ดาว 6 ด้าน ${STAR_TAG}"><span class="lab">ดาว 6 ด้าน · ${STAR_TAG}</span>${meterRows}</div>
         <button class="tl s6 tryt" type="button" id="btnTry"><span class="e" aria-hidden="true">🖼️</span><span style="flex:1"><b>ลองใส่รูปนี้</b><span>ดูในโพสต์ สตอรี่ รูปโปรไฟล์ หน้าเว็บ และกรอบรูป</span></span>${I("chevron", 22)}</button>
         <div class="s6">${purposeHTML(p)}</div>
         <details class="tl s6 alld"><summary>ดูรายละเอียดทั้งหมด ${I("chevron", 20)}</summary>
@@ -2574,6 +2656,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     bindOverlay(p); bindLog(p.logId); bindBento(v); bindPurpose(p);
     v.querySelectorAll("[data-tog]").forEach((b) => (b.onclick = () => { const o = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", String(!o)); b.querySelector(".mt").textContent = o ? "อ่านเพิ่ม" : "ย่อ"; }));
     $("#btnTry").onclick = () => go("tryon");
+    fitBotbar(v);
     $("#btnSave").onclick = () => saveWork(p);
     if ($("#btnRetryAI")) $("#btnRetryAI").onclick = () => { p.aiError = null; p.aiPending = true; renderResult(); aiInBackground(p); };
     if ($("#btnSkipAI")) $("#btnSkipAI").onclick = () => { if (p.aiAbort) p.aiAbort.abort(); };
@@ -2910,6 +2993,12 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     return `${topbar(title, back || "home")}<div class="page no-tab"><div class="empty">${posePane("standing", 170, "c")}<h2>${esc(h)}</h2>${sub ? `<p class="muted">${esc(sub)}</p>` : ""}<a class="btn btn-amber" href="#home">${I("image", 22)}ไปเลือกรูป</a></div></div>`;
   }
 
+  // v0.9.5: reserve exactly the bottom bar's height (safe area included) under the result page
+  function fitBotbar(v) {
+    const bar = v.querySelector(".botbar"); if (!bar) return;
+    const set = () => v.style.setProperty("--botbar-h", Math.ceil(bar.getBoundingClientRect().height) + "px");
+    set(); if (window.ResizeObserver) { if (v._ro) v._ro.disconnect(); v._ro = new ResizeObserver(set); v._ro.observe(bar); }
+  }
   /* ---------- TRY-ON "ลองใส่" (v0.9.0, owner 2026-12-22): see the photo in a post, story, profile picture, website and frames.
      Generic mock-ups only (no real platform logos). Everything is drawn with CSS on this phone; the photo is never uploaded. ---------- */
   const TRY_TABS = [["social", "📱 โซเชียล"], ["profile", "🙂 รูปโปรไฟล์"], ["web", "💻 เว็บไซต์"], ["frame", "🖼️ กรอบรูป"]];
