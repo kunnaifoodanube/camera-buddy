@@ -842,6 +842,11 @@ ul.ok{font-size:var(--fs-body)}
 @container hbtop (max-width:290px){.hb-top .brand{font-size:15.5px}}
 .qt{container-type:inline-size;container-name:qt}
 @container qt (max-width:140px){.qt b{font-size:15.5px}.qt .e{font-size:24px}}
+
+/* v0.9.5: Buddy's reaction sits under the photo, never on top of it */
+.react-stk,.ph .react-stk,.react-stk.low{position:static!important;transform:none!important;display:flex;justify-content:flex-end;margin:var(--sp2) 0 0;filter:none}
+.react-stk img,.react-stk svg,.ph .react-stk img,.ph .react-stk svg,.react-stk .sticker,.react-stk figure{width:80px!important;height:auto!important;max-width:80px}
+.badge-react,.ph .badge-react,.badge-react.low{position:static!important;transform:none!important;display:table;margin:var(--sp2) 0 0 auto;font-size:15px}
 </style>
 </head>
 <body data-th="tea" data-bg="grid" data-font="classic">
