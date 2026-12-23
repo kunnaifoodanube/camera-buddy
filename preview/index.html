@@ -861,6 +861,81 @@ ul.ok{font-size:var(--fs-body)}
 .ph::before,.ph::after{display:none!important}
 .tl.ph{border:1.5px solid var(--line)!important;padding:8px!important}
 .ph .frame{border-radius:12px}
+
+/* ===== v1.0 (owner brief 2026-12-23): Japanese stationery / photo journal themes.
+   Soft paper background, white-ish cards, one accent colour, a Buddy backdrop colour (--bd),
+   and a neutral colour (--neutral) behind photos so colours and light are judged fairly. ===== */
+body{--bg:#FFF8EC;--surface:#FFFDF8;--ink:#3D2E1E;--on-bg:#3D2E1E;--muted:#6E5D4A;--pri:#E8A33D;--pri-ink:#2E2112;--sage:#C9822A;--sage-ink:#8A5410;--sage-deep:#6B400B;--sage-light:#FCEBCB;--bd:#F6DFB6;--neutral:#F1F0EE;
+  --sky:#E3EEF5;--sky-light:#EEF5F9;--sky-ink:#2F5D73;--sun:#F8E7BF;--sun-light:#FCF3DD;--sun-ink:#7A5A12;--tape1:#F6DFB6;--tape2:#FCEBCB}
+body[data-th=tea]{--bg:#F4F7F3;--surface:#FFFFFF;--ink:#273B38;--on-bg:#273B38;--muted:#5B6B66;--pri:#5FAA8E;--pri-ink:#FFFFFF;--sage:#5FAA8E;--sage-ink:#3F7A64;--sage-deep:#2F5D4C;--sage-light:#E3EFE8;--bd:#D7EADF;--neutral:#F1F1EF;
+  --sky:#E1EEF3;--sky-light:#EDF5F8;--sky-ink:#2F5D73;--sun:#F5E6C0;--sun-light:#FBF3DE;--sun-ink:#7A5A12;--tape1:#D7EADF;--tape2:#E3EFE8}
+body[data-th=sky]{--bg:#EAF7FF;--surface:#FFFFFF;--ink:#203D50;--on-bg:#203D50;--muted:#52697A;--pri:#327AA4;--pri-ink:#FFFFFF;--sage:#327AA4;--sage-ink:#23638A;--sage-deep:#1A4C6A;--sage-light:#DDEFFA;--bd:#CDE7F5;--neutral:#F1F2F3;
+  --sky:#DDEFFA;--sky-light:#EEF7FD;--sky-ink:#23638A;--sun:#F6EBC9;--sun-light:#FBF5E2;--sun-ink:#7A5A12;--tape1:#CDE7F5;--tape2:#DDEFFA}
+body[data-th=pink]{--bg:#FFF0F5;--surface:#FFFCFD;--ink:#492D40;--on-bg:#492D40;--muted:#765B6C;--pri:#C44D79;--pri-ink:#FFFFFF;--sage:#C44D79;--sage-ink:#A33A63;--sage-deep:#7E2B4C;--sage-light:#FBE3EC;--bd:#F5D5E4;--neutral:#F2F0F1;
+  --sky:#E8EEF6;--sky-light:#F2F5FA;--sky-ink:#3A5A7A;--sun:#F8E8C8;--sun-light:#FCF4E4;--sun-ink:#7A5A12;--tape1:#F5D5E4;--tape2:#FBE3EC}
+body[data-th=lemon]{--bg:#FFF7D6;--surface:#FFFEF7;--ink:#3B3022;--on-bg:#3B3022;--muted:#6A5E4C;--pri:#F2C94C;--pri-ink:#3B3022;--sage:#C99A1E;--sage-ink:#7F610C;--sage-deep:#5E480A;--sage-light:#FBEFC2;--bd:#F4E4AB;--neutral:#F2F1EE;
+  --sky:#E5EEF2;--sky-light:#F0F5F7;--sky-ink:#2F5D73;--sun:#FBEFC2;--sun-light:#FDF7DE;--sun-ink:#6E520C;--tape1:#F4E4AB;--tape2:#FBEFC2}
+body[data-th=mint]{--bg:#EAF7F0;--surface:#FFFFFF;--ink:#24473D;--on-bg:#24473D;--muted:#566E65;--pri:#287D69;--pri-ink:#FFFFFF;--sage:#287D69;--sage-ink:#1F6655;--sage-deep:#174D40;--sage-light:#DCF0E6;--bd:#C9E8DC;--neutral:#F0F1F0;
+  --sky:#E1EEF3;--sky-light:#EDF5F8;--sky-ink:#2F5D73;--sun:#F5E6C0;--sun-light:#FBF3DE;--sun-ink:#7A5A12;--tape1:#C9E8DC;--tape2:#DCF0E6}
+body[data-th=candy]{--bg:#FCF3F8;--surface:#FFFFFF;--ink:#47304A;--on-bg:#47304A;--muted:#735F75;--pri:#B65A93;--pri-ink:#FFFFFF;--sage:#B65A93;--sage-ink:#94457A;--sage-deep:#70345C;--sage-light:#F6E2EE;--bd:#EFD6E6;--neutral:#F2F0F1;
+  --sky:#E8EEF6;--sky-light:#F2F5FA;--sky-ink:#3A5A7A;--sun:#F8E8C8;--sun-light:#FCF4E4;--sun-ink:#7A5A12;--tape1:#EFD6E6;--tape2:#F6E2EE}
+body[data-th=white]{--bg:#F7F6F3;--surface:#FFFFFF;--ink:#222222;--on-bg:#222222;--muted:#5F5F5F;--pri:#2E2E2E;--pri-ink:#FFFFFF;--sage:#555555;--sage-ink:#333333;--sage-deep:#111111;--sage-light:#EEECE8;--bd:#E5E1DA;--neutral:#F1F1F0;
+  --sky:#ECEDEE;--sky-light:#F4F5F5;--sky-ink:#333;--sun:#EFEBE2;--sun-light:#F6F3EC;--sun-ink:#4A3F2A;--tape1:#E5E1DA;--tape2:#EEECE8}
+body[data-th=dark]{color-scheme:dark;--bg:#1D2027;--surface:#2A3039;--ink:#F5F1E9;--on-bg:#F5F1E9;--muted:#B9B3A8;--pri:#F3C969;--pri-ink:#2A2200;--sage:#F3C969;--sage-ink:#F6D78E;--sage-deep:#FBE6B5;--sage-light:#343B46;--bd:#39414D;--neutral:#24272C;
+  --sky:#26394A;--sky-light:#22303C;--sky-ink:#9CCBEA;--sun:#4A3F22;--sun-light:#363121;--sun-ink:#F6D78E;--danger:#FF8A80;--danger-light:#3A2422;--good:#7FE0B5;--good-l:#1E3229;--tape1:#39414D;--tape2:#343B46}
+body{--line:color-mix(in srgb,var(--ink) 11%,transparent);--dash:color-mix(in srgb,var(--ink) 18%,transparent);--dot:color-mix(in srgb,var(--ink) 9%,transparent);--frame-bg:var(--neutral)}
+/* background patterns: very faint so they never fight the text */
+body[data-bg=grid] .app{background-image:linear-gradient(color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 4%,transparent) 1px,transparent 1px);background-size:24px 24px}
+body[data-bg=dot] .app{background-image:radial-gradient(color-mix(in srgb,var(--ink) 8%,transparent) 1.2px,transparent 1.5px);background-size:22px 22px}
+body[data-bg=note] .app{background-image:linear-gradient(90deg,transparent 30px,color-mix(in srgb,var(--pri) 22%,transparent) 30px,color-mix(in srgb,var(--pri) 22%,transparent) 31.5px,transparent 31.5px),repeating-linear-gradient(transparent 0 29px,color-mix(in srgb,var(--ink) 5%,transparent) 29px 30px)}
+/* one accent everywhere: buttons, active chips, active tab */
+.chip.on,.ovseg .chip.on,.ttabs button.on,.filter .chip.on{background:var(--pri)!important;color:var(--pri-ink)!important;border-color:var(--pri)!important}
+.tabbar a.on span[data-ic],.tabbar a.on .ic{background:var(--pri);color:var(--pri-ink)}
+.tabbar{background:var(--surface);border-top:1px solid var(--line)}
+.topbar,.hb-top{background:var(--bg)!important;border-bottom:1px solid var(--line)!important}
+.tl,.tipcard,.pcard,.wk,.card,.panel,.bubble{border-color:var(--line)}
+.tl.hero{border:1.5px solid var(--line)!important}
+/* neutral surround for photos (result, before/after, try-on) */
+.tl.ph{background:var(--neutral)!important}
+.cmp,.pair .pi,.frame-wrap .frame{background:var(--neutral)}
+/* Buddy on a soft arch with a shadow under the feet, never floating on the pattern */
+.glow::before{left:50%!important;bottom:6px!important;width:86%!important;height:80%!important;aspect-ratio:auto!important;transform:translateX(-50%)!important;border-radius:999px 999px 22px 22px!important;background:var(--bd)!important;opacity:1!important}
+.glow::after{content:"";position:absolute;z-index:-1;left:24%;right:24%;bottom:3px;height:10px;border-radius:50%;background:rgba(0,0,0,.13);filter:blur(4px)}
+.glow .pose{position:relative}
+.hero .hcat::before{background:var(--bd)!important;border:0!important}
+.fpose{background:var(--bd)!important}
+/* tips: Buddy and the short note share one compact card */
+.tips-hero{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:end;gap:12px;margin:4px 0 14px;padding:10px 14px 0;background:var(--surface);border:1.5px solid var(--line);border-radius:20px;overflow:hidden}
+.tips-hero .glow .pose{width:84px}
+.tips-hero .bubble{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 14px!important}
+.tips-hero .bubble::before,.tips-hero .bubble::after{display:none!important}
+.tips-hero .bubble b{font-size:var(--fs-card,17px)}
+/* empty states: Buddy in an arch, then the title, a short line and the button */
+.empty{padding:20px 16px 24px;gap:10px}
+.empty .glow .pose,.empty .pane .pose{width:min(40vw,150px)!important}
+.empty .glow{width:min(52vw,200px)}
+/* headers: Back on the left, Home and Theme on the right, all 44 px */
+.topbar .tb-r{display:flex;gap:6px;align-items:center}
+.topbar .iconbtn,.topbar .thbtn{width:44px;height:44px;min-width:44px;flex:none}
+.topbar button.iconbtn{display:inline-grid;place-items:center;border-radius:50%;cursor:pointer;padding:0;font:inherit}
+@media (max-width:359px){.topbar{gap:4px;padding:6px 8px}.topbar .tb-r{gap:4px}.topbar .iconbtn,.topbar .thbtn{width:40px;height:40px;min-width:40px}}
+.topbar{padding-top:max(6px,env(safe-area-inset-top))}
+/* "continue with Buddy" card and the recent-work list */
+.resume{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:20px}
+.resume img{width:72px;height:72px;border-radius:14px;object-fit:cover;background:var(--neutral)}
+.resume .rt b{display:block;font-size:var(--fs-card,17px);font-weight:600;line-height:1.35}
+.resume .rt span{display:block;font-size:var(--fs-sub,13.5px);color:var(--muted);line-height:1.4}
+.resume .ra{grid-column:1/-1;display:flex;gap:8px}
+.resume .ra .btn{flex:1 1 0;min-height:44px;font-size:15px;white-space:nowrap;padding:0 12px}
+.sesslist{display:grid;gap:10px}
+.sess{display:grid;grid-template-columns:64px minmax(0,1fr) 44px;gap:10px;align-items:center;padding:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px}
+.sess img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--neutral)}
+.sess .open{display:block;text-align:left;background:none;border:0;padding:0;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.sess .open b{display:block;font-size:16px;font-weight:600;line-height:1.35}
+.sess .open span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
+.sess .del{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.works-h{font-size:var(--fs-sec,20px);font-weight:600;margin:6px 0 10px}
+.chat .composer{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 </style>
 </head>
 <body data-th="tea" data-bg="grid" data-font="classic">
@@ -2090,7 +2165,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "0.9.9";
+  const APP_VERSION = "1.0.0";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])).replace(/ ([ๆฯ])/g, "\u00a0$1"); // v0.9.5: never start a line with ๆ
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2298,6 +2373,8 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     p.genre = p.genreChosen !== "auto" ? p.genreChosen : (p.ai && p.ai.genre) || "other";
     p.reaction = RX.forPhoto(p);
     addLog(p, "analyze");
+    if (p._sid && p._sid === SESS.id && state.before === p) saveSession();
+    else if (p._sid) { try { const rec = await SDB.get(p._sid); if (rec) { rec.before = packPhoto(p); rec.updated = new Date().toISOString(); await SDB.put(rec); } } catch (e) {} }
     // refresh the page only if this photo is still the one on screen
     if (state.before === p && location.hash === "#result") {
       if (quotaStop(p.aiMeta, "result")) { go("quota"); return; }
@@ -2312,12 +2389,14 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     quickLocal(p);
     clearPhotos(p.url);
     Object.assign(state, { batch: null, before: p, after: null, compare: null, chat: [], resultBack: "home" });
-    go("result");
+    newSession(); p._sid = SESS.id; SESS.page = "result";
+    if (location.hash === "#prep") location.replace("#result"); else go("result");
+    saveSession("result");
     aiInBackground(p);
   }
   function renderPrep() {
     const v = $("#v-prep"), p = state.pending;
-    if (!p) { setTimeout(() => go("home"), 0); return; } // app reopened on this page: nothing picked yet
+    if (!p) { setTimeout(() => location.replace("#home"), 0); return; } // app reopened on this page: nothing picked yet
     const P = PCCoach.PURPOSES, ic = { social: "phone", sell: "bag", contest: "trophy" };
     v.innerHTML = `${topbar("ก่อนให้บัดดี้ดูรูป", "home")}<div class="page">
       <div style="display:flex;gap:12px;align-items:center;margin-top:4px"><img src="${p.url}" alt="รูปที่เลือก" style="width:88px;height:88px;object-fit:cover;border-radius:16px;flex:none">
@@ -2421,6 +2500,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     busy(false);
     clearPhotos(items.map((p) => p.url));
     Object.assign(state, { batch, before: null, after: null, compare: null, chat: [] });
+    newSession(); SESS.page = "batch"; saveSession("batch");
     addBatchLog(batch);
     go(quotaStop(batch.aiMeta, "batch") ? "quota" : "batch");
   }
@@ -2449,6 +2529,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     if (state.after) { URL.revokeObjectURL(state.after.url); state.urls = state.urls.filter((u) => u !== state.after.url); }
     state.after = a; state.compare = cmp;
     addLog(a, "compare", cmp);
+    saveSession("compare");
     go(quotaStop(cmp.aiMeta, "compare") ? "quota" : "compare");
   }
   function useAI() { try { return localStorage.getItem("cb_ai") !== "off"; } catch (e) { return true; } }
@@ -2511,7 +2592,9 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   }
 
   /* ---------- shared pieces ---------- */
-  const topbar = (title, back, right = "") => `<header class="topbar">${back ? `<a class="iconbtn" href="#${back}" aria-label="ย้อนกลับ">${I("back")}</a>` : "<span></span>"}<h1>${esc(title)}</h1><div class="tb-r">${right}${thBtn()}</div></header>`;
+  let curView = "home";
+  const topbar = (title, back, right = "") => { const tab = TABBED.includes(curView), showBack = !tab || NAV.depth > 0;
+    return `<header class="topbar">${showBack ? `<button class="iconbtn" type="button" data-back="${back || "home"}" aria-label="ย้อนกลับ">${I("back")}</button>` : "<span></span>"}<h1>${esc(title)}</h1><div class="tb-r">${right}${tab ? "" : homeBtn()}${thBtn()}</div></header>`; };
   const oops = (t) => `<div class="note">${I("info", 20)}<span>${esc(t)}</span></div>`;
   function buddySay(reactKey, text, extra = "") {
     const r = RX.R[reactKey] || {};
@@ -2585,6 +2668,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     renderHome(); if (location.hash === "#profile") renderProfile();
   }
   function renderHome() {
+    setTimeout(fillResume, 0);
     const ai = PCCoach.AI, nTips = typeof PCPrinciples !== "undefined" ? PCPrinciples.length : 0;
     $("#v-home").innerHTML = `<div class="home3">
       <header class="hb-top"><span class="brand"><img class="logo" src="icon-192.png" alt="" width="34" height="34">Camera Buddy</span>${A.draft ? `<span class="draft-tag">ภาพร่าง</span>` : ""}${thBtn()}<a class="iconbtn" href="#profile" aria-label="ตั้งค่า">${I("gear", 22)}</a></header>
@@ -2594,6 +2678,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
           <div class="hcat">${pose("curious", 132)}</div></div>
         <button class="bigbtn" id="btnLib">${I("image", 26)}เลือกรูปให้บัดดี้ดู</button>
         <p class="cnote">เลือกได้สูงสุด ${MAX_BATCH} รูป</p>
+        <div class="s6" id="resumeSlot"></div>
         <button class="tl qt s3" id="btnDemo"><span class="e" aria-hidden="true">🖼️</span><b>ลองภาพตัวอย่าง</b><span>ยังไม่มีรูปก็ลองได้</span></button>
         <a class="tl qt s3" href="#chat"><span class="e" aria-hidden="true">💬</span><b>คุยกับบัดดี้</b><span>ถามเรื่องถ่ายภาพ</span></a>
         <a class="tl qt s3" href="#tips"><span class="e" aria-hidden="true">💡</span><b>เทคนิคถ่ายภาพ</b><span>${nTips ? nTips + " หัวข้อสั้น ๆ" : "อ่านง่าย ใช้ได้จริง"}</span></a>
@@ -2757,7 +2842,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     v.querySelectorAll(".wk-b").forEach((el) => el.addEventListener("click", async () => {
       const p = b.items[+el.dataset.i];
       if (!p.reaction || !p.ai) await analyzePrepared(p);
-      Object.assign(state, { before: p, after: null, compare: null, chat: [], resultBack: "batch" }); go("result");
+      Object.assign(state, { before: p, after: null, compare: null, chat: [], resultBack: "batch" }); go("result"); saveSoon("result");
     }));
     bindLog(b.logId); bindBento(v);
   }
@@ -2834,13 +2919,15 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const photoMsg = p ? `<div class="m me"><img class="photo-msg" src="${p.url}" alt="ภาพของคุณ"></div>${p.ai && p.ai.coach_message ? `<div class="m">${avatar()}<div class="bubble">${esc(p.ai.coach_message)}</div></div>` : ""}` : "";
     const hist = state.chat.map((mm) => mm.role === "user" ? `<div class="m me"><div class="bubble">${esc(mm.content)}</div></div>` : buddyBubbles(mm.content)).join("");
     const sugg = p ? ["ควรเพิ่มไฟตรงไหน?", "ถ้าถ่ายใหม่ควรยืนตรงไหน?", "แต่งภาพนี้ยังไงดี?", "ภาพนี้สื่ออารมณ์อะไร?"] : ["ถ่ายแมวในห้องมืดยังไง?", "ถ่ายย้อนแสงยังไงให้หน้าไม่มืด?", "ถ่ายอาหารให้น่ากินทำยังไง?"];
-    v.innerHTML = `<header class="topbar"><a class="iconbtn" href="#${p ? "result" : "home"}" aria-label="ย้อนกลับ">${I("back")}</a><div class="who">${avatar()}<div><b>บัดดี้</b><span>Camera Buddy</span></div></div><span></span></header>
+    v.innerHTML = `<header class="topbar"><button class="iconbtn" type="button" data-back="${p ? "result" : "home"}" aria-label="ย้อนกลับ">${I("back")}</button><div class="who">${avatar()}<div><b>บัดดี้</b><span>Camera Buddy</span></div></div><div class="tb-r">${homeBtn()}</div></header>
       <div class="msgs" id="msgs">${greet}${photoMsg}${hist}${ok ? "" : `<div class="m">${avatar()}<div class="bubble">ตอนนี้บัดดี้ยังเชื่อม AI ไม่ได้ เลยตอบคำถามไม่ได้ค่ะ เข้าสู่ระบบ Puter ที่หน้าแรกหรือหน้าโปรไฟล์ก่อนนะคะ</div></div>`}</div>
       ${ok ? `<div class="suggest" id="sugg">${sugg.map((s) => `<button class="chip">${esc(s)}</button>`).join("")}</div>` : ""}
       <form class="composer" id="composer"><button type="button" class="iconbtn" id="chatImg" aria-label="ส่งรูปใหม่">${I("image", 26)}</button>
         <input id="chatIn" placeholder="${ok ? "พิมพ์ถามบัดดี้ได้เลย..." : "ต้องเชื่อม AI ก่อน"}" ${ok ? "" : "disabled"} autocomplete="off" maxlength="400">
         <button class="send" type="submit" aria-label="ส่ง" ${ok ? "" : "disabled"}>${I("send", 22)}</button></form>`;
     const msgs = $("#msgs"); msgs.scrollTop = msgs.scrollHeight;
+    const cin = $("#chatIn");
+    if (cin && ok) { cin.value = SESS.pendingQ || SESS.draft || ""; cin.addEventListener("input", () => { SESS.draft = cin.value; if (SESS.id) saveSoon(); }); }
     $("#chatImg").onclick = () => $("#inChat").click();
     const sg = $("#sugg"); if (sg) sg.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) ask(b.textContent); });
     $("#composer").addEventListener("submit", (e) => { e.preventDefault(); const q = $("#chatIn").value.trim(); if (q) ask(q); });
@@ -2851,10 +2938,12 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const p = state.before, msgs = $("#msgs");
     msgs.insertAdjacentHTML("beforeend", `<div class="m me"><div class="bubble">${esc(q)}</div></div><div class="m" id="typing">${avatar()}<div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div></div>`);
     msgs.scrollTop = msgs.scrollHeight; $("#chatIn").value = "";
+    SESS.pendingQ = q; SESS.draft = ""; if (SESS.id) saveSession("chat");
     const t0 = new Date();
     try {
       const r = await PCCoach.callAI(PCCoach.buildChatMessages({ photo: p, history: state.chat, question: q }), p ? [p.blob] : [], { onProgress: (txt) => { const t = $("#typing .bubble"); if (t && txt && txt !== "Thinking...") t.textContent = txt; } });
       state.chat.push({ role: "user", content: q }, { role: "assistant", content: (r.text || "").trim() });
+      SESS.pendingQ = ""; if (SESS.id) saveSession("chat");
       state.logs.push({ id: "C" + Date.now().toString(36), kind: "chat", date: t0.toISOString(), app: APP_VERSION, ai: { engine: r.engine, model: r.model, promptVersion: PCCoach.CHAT_PROMPT_VERSION, seconds: Math.round((Date.now() - t0) / 1000) }, question: q, answer: r.text, reviewer: { verdict: "", note: "" } });
     } catch (e) {
       const t = $("#typing"); if (t) t.remove();
@@ -2872,16 +2961,17 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const c = canvasOf(Math.round(p.view.width * k), Math.round(p.view.height * k)); c.getContext("2d").putImageData(scaleImageData(p.view, c.width, c.height), 0, 0);
     const item = { id: "W" + Date.now().toString(36), date: new Date().toISOString(), thumb: c.toDataURL("image/jpeg", 0.72), reaction: p.reaction, genre: p.genre,
       goods: goods(p).slice(0, 4), fixes: fixes(p).slice(0, 3), first: firstAdvice(p), scores: Object.fromEntries(Object.entries(merged(p)).map(([d, s]) => [d, s.v])), ai: !!p.ai };
-    const w = [item, ...loadWorks()].slice(0, 15);
-    if (!storeWorks(w)) { toast("บันทึกในเบราว์เซอร์นี้ไม่ได้ (พื้นที่เต็มหรือถูกปิดไว้)", 4000); return; }
+    const w = [item, ...loadWorks()];
+    if (!storeWorks(w)) { toast("พื้นที่ในเครื่องไม่พอ บัดดี้บันทึกผลงานนี้ไม่ได้ค่ะ ลบผลงานเก่าที่ไม่ใช้ก่อนนะคะ", 5200); return; }
     toast("บันทึกไว้ในผลงานแล้ว (เก็บในเครื่องนี้เท่านั้น)");
   }
   function scaleImageData(img, w, h) { const s = canvasOf(img.width, img.height); s.getContext("2d").putImageData(img, 0, 0); const d = canvasOf(w, h), x = d.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(s, 0, 0, w, h); return x.getImageData(0, 0, w, h); }
   function renderWorks() {
     const v = $("#v-works"), w = loadWorks();
-    v.innerHTML = `${topbar("ผลงานของฉัน", null)}<div class="page">${w.length ? `<div class="grid2">${w.map((x) => `<button class="wk" data-id="${x.id}"><img src="${x.thumb}" alt="ผลงาน">${RX.R[x.reaction] && RX.R[x.reaction].text ? `<span class="pill${PRAISE.includes(x.reaction) ? " praise" : ""}">${esc(RX.R[x.reaction].text)}</span>` : ""}<div class="meta"><b>${esc(PCCoach.GENRES[x.genre] || "ภาพ")}</b><span>${new Date(x.date).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" })}</span></div></button>`).join("")}</div>
-      <p class="cap muted" style="margin-top:14px">ผลงานเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น (สูงสุด 15 รายการ) และอาจหายเมื่อล้างข้อมูลเบราว์เซอร์</p>`
-      : `<div class="empty"><div class="glow">${pose("standing", 180)}</div><h2>ยังไม่มีผลงานที่บันทึก</h2><p class="muted">วิเคราะห์ภาพแล้วกด "บันทึก" ภาพจะมาอยู่ที่นี่</p><a class="btn btn-amber" href="#home">${I("image", 22)}ไปเลือกรูป</a></div>`}</div>`;
+    setTimeout(fillSessions, 0);
+    v.innerHTML = `${topbar("ผลงานของฉัน", null)}<div class="page"><div id="sessBox"></div>${w.length ? `<h2 class="works-h" style="margin-top:18px">ผลงานที่บันทึกไว้</h2><div class="grid2">${w.map((x) => `<button class="wk" data-id="${x.id}"><img src="${x.thumb}" alt="ผลงาน">${RX.R[x.reaction] && RX.R[x.reaction].text ? `<span class="pill${PRAISE.includes(x.reaction) ? " praise" : ""}">${esc(RX.R[x.reaction].text)}</span>` : ""}<div class="meta"><b>${esc(PCCoach.GENRES[x.genre] || "ภาพ")}</b><span>${new Date(x.date).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" })}</span></div></button>`).join("")}</div>
+      <p class="cap muted" style="margin-top:14px">ผลงานเก็บในเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเว็บหรือถอนแอป ผลงานอาจหายได้</p>`
+      : `<div class="empty" id="worksEmpty"><div class="glow">${pose("standing", 150)}</div><h2>ยังไม่มีผลงาน</h2><p class="muted">เลือกรูปให้บัดดี้ดู งานจะเก็บไว้ที่นี่ให้อัตโนมัติ</p><a class="btn btn-amber" href="#home">${I("image", 22)}เลือกรูป</a></div>`}</div>`;
     v.querySelectorAll(".wk").forEach((el) => el.addEventListener("click", () => { state.workId = el.dataset.id; go("work"); }));
   }
   function renderWork() {
@@ -3017,7 +3107,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const mins = Math.max(1, Math.ceil((q.freeInSec || 0) / 60));
     const when = mins >= 60 ? `${Math.floor(mins / 60)} ชม. ${mins % 60} นาที` : `${mins} นาที`;
     const full = q.kind === "hour" || q.kind === "day";
-    v.innerHTML = `<div class="quota">${posePane("welcome", 280, "c")}
+    v.innerHTML = `${topbar("ใช้ AI ครบแล้ว", next || "home")}<div class="quota">${posePane("welcome", 280, "c")}
       <h2>พักแป๊บ~<span>แล้วมาถ่ายต่อ!</span></h2>
       ${full ? `<p class="muted">${q.kind === "day" ? `วันนี้ใช้ AI ครบ ${q.limits.perDay} ครั้งแล้ว` : `ชั่วโมงนี้ใช้ AI ครบ ${q.limits.perHour} ครั้งแล้ว`}<br>ใช้ AI ได้อีกครั้งในอีกประมาณ</p><div class="big">${when}</div>`
         : `<p class="muted">ตอนนี้ใช้ AI ได้ตามปกติ</p>`}
@@ -3095,6 +3185,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   function go(name) { if (location.hash !== "#" + name) location.hash = name; else show(name); }
   function show(name) {
     if (!VIEWS[name]) name = "home";
+    curView = name;
     Object.keys(VIEWS).forEach((x) => $("#v-" + x).classList.toggle("on", x === name));
     VIEWS[name]();
     $("#v-" + name).classList.add("on");
@@ -3102,7 +3193,170 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     document.querySelectorAll("#tabbar a").forEach((a) => a.classList.toggle("on", a.dataset.v === name));
     window.scrollTo(0, 0);
   }
-  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  window.addEventListener("hashchange", () => { navTrack(); const n = location.hash.slice(1); show(n); if (SESSION_PAGES.includes(n) && SESS.id) saveSoon(n); });
+
+
+  /* ---------- v1.0 NAVIGATION (owner 2026-12-23): Back follows the real path, Home on every inner page ---------- */
+  // Each history entry carries its depth, so Back knows whether there is an in-app page to return to.
+  const NAV = { depth: 0 };
+  try { NAV.depth = (history.state && typeof history.state.cbn === "number") ? history.state.cbn : 0; history.replaceState({ cbn: NAV.depth }, ""); } catch (e) {}
+  function navTrack() {
+    try {
+      const s = history.state;
+      if (s && typeof s.cbn === "number") NAV.depth = s.cbn; // back / forward to a known entry
+      else { NAV.depth += 1; history.replaceState({ cbn: NAV.depth }, ""); } // a new page
+    } catch (e) {}
+  }
+  function navBack(fallback) {
+    if (NAV.depth > 0) history.back();
+    else location.replace("#" + (fallback || "home"));
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-back]"); if (!b) return; e.preventDefault(); navBack(b.dataset.back); });
+  const homeBtn = () => `<a class="iconbtn" href="#home" aria-label="หน้าแรก">${I("home", 22)}</a>`;
+
+  /* ---------- v1.0 SESSIONS (owner 2026-12-23): every piece of work and its chat is kept on this device ---------- */
+  // IndexedDB keeps the photo itself (Blob), Buddy's results, the before/after pair, the whole chat and the page.
+  // Nothing is uploaded. Restoring never calls the AI again.
+  const SDB = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((res, rej) => {
+      if (!window.indexedDB) { rej(new Error("no-idb")); return; }
+      const r = indexedDB.open("camera-buddy", 1);
+      r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains("sessions")) d.createObjectStore("sessions", { keyPath: "id" }); };
+      r.onsuccess = () => res(r.result); r.onerror = () => { dbp = null; rej(r.error); };
+    }));
+    const run = async (mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction("sessions", mode), q = fn(t.objectStore("sessions")); let out; if (q) q.onsuccess = () => { out = q.result; }; t.oncomplete = () => res(out); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error("abort")); }); };
+    return { put: (r) => run("readwrite", (s) => s.put(r)), get: (id) => run("readonly", (s) => s.get(id)), all: () => run("readonly", (s) => s.getAll()), del: (id) => run("readwrite", (s) => s.delete(id)) };
+  })();
+  const SESS = { id: null, created: null, thumb: null, draft: "", page: "result", timer: null, warned: false };
+  const SESSION_PAGES = ["result", "adjust", "compare", "chat", "tryon", "batch"];
+  const SKIP_KEYS = new Set(["view", "url", "aiAbort", "aiPending", "aiNote", "aiStart"]);
+  function plain(x, seen = new WeakSet(), top = true) { // a copy IndexedDB can store: no functions, no ImageData, no loops
+    if (x == null) return x;
+    if (typeof x === "function") return undefined;
+    if (typeof x !== "object") return x;
+    if (x instanceof Blob) return x;
+    if (ArrayBuffer.isView(x)) return x.slice ? x.slice() : x;
+    if (typeof ImageData !== "undefined" && x instanceof ImageData) return undefined;
+    if (x instanceof Date) return new Date(x.getTime());
+    if (seen.has(x)) return undefined;
+    seen.add(x);
+    if (Array.isArray(x)) return x.map((v) => { const c = plain(v, seen, false); return c === undefined ? null : c; });
+    const o = {};
+    for (const k of Object.keys(x)) { if (top && SKIP_KEYS.has(k)) continue; const c = plain(x[k], seen, false); if (c !== undefined) o[k] = c; }
+    return o;
+  }
+  function packPhoto(p) { if (!p) return null; const o = plain(p); o.vw = p.view ? p.view.width : 0; o.vh = p.view ? p.view.height : 0; return o; }
+  async function viewFromBlob(blob, w, h) {
+    const bmp = await decode(blob);
+    if (!bmp) return new ImageData(Math.max(1, w || 1), Math.max(1, h || 1));
+    const W = w || bmp.width || bmp.naturalWidth, H = h || bmp.height || bmp.naturalHeight;
+    const c = canvasOf(W, H), x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(bmp, 0, 0, W, H);
+    if (bmp.close) bmp.close();
+    return x.getImageData(0, 0, W, H);
+  }
+  async function unpackPhoto(o) {
+    if (!o || !o.blob) return null;
+    const p = Object.assign({}, o);
+    p.url = track(URL.createObjectURL(o.blob));
+    p.view = await viewFromBlob(o.blob, o.vw, o.vh);
+    p.aiPending = false; p.aiAbort = null;
+    return p;
+  }
+  function thumbOf(p) {
+    if (!p || !p.view) return "";
+    try { const k = Math.min(1, 240 / Math.max(p.view.width, p.view.height)); const c = canvasOf(Math.max(1, Math.round(p.view.width * k)), Math.max(1, Math.round(p.view.height * k))); c.getContext("2d").putImageData(scaleImageData(p.view, c.width, c.height), 0, 0); return c.toDataURL("image/jpeg", 0.72); } catch (e) { return ""; }
+  }
+  function newSession() {
+    SESS.id = "S" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    SESS.created = new Date().toISOString(); SESS.thumb = null; SESS.draft = ""; SESS.pendingQ = ""; SESS.warned = false;
+    try { localStorage.setItem("cb_cur_session", SESS.id); } catch (e) {}
+  }
+  function sessTitle(rec) {
+    if (rec.kind === "batch") return `ภาพชุด ${rec.batch && rec.batch.items ? rec.batch.items.length : ""} รูป`.replace(/\s+รูป$/, " รูป");
+    const g = rec.before && (rec.before.genre || rec.before.genreChosen);
+    return g && g !== "auto" && g !== "other" && PCCoach.GENRES[g] ? "ภาพ" + PCCoach.GENRES[g].replace(/^ภาพ/, "") : "ภาพของคุณ";
+  }
+  async function saveSession(page) {
+    clearTimeout(SESS.timer);
+    const p = state.before, b = state.batch;
+    if (!SESS.id || (!p && !b)) return false;
+    if (page && SESSION_PAGES.includes(page)) SESS.page = page;
+    if (!SESS.thumb) SESS.thumb = thumbOf(p || (b && b.items[0]));
+    const rec = {
+      id: SESS.id, created: SESS.created, updated: new Date().toISOString(), app: APP_VERSION,
+      kind: b ? "batch" : "single", page: SESS.page || (b ? "batch" : "result"), thumb: SESS.thumb,
+      before: packPhoto(p), after: packPhoto(state.after), compare: plain(state.compare), chat: plain(state.chat) || [],
+      draft: SESS.draft || "", pendingQ: SESS.pendingQ || "", resultBack: state.resultBack || "home",
+      batch: b ? { items: b.items.map(packPhoto), ai: plain(b.ai), aiMeta: plain(b.aiMeta), aiError: b.aiError || null } : null
+    };
+    rec.title = sessTitle(rec);
+    try { await SDB.put(rec); SESS.warned = false; return true; }
+    catch (e) {
+      if (!SESS.warned) {
+        SESS.warned = true;
+        toast(e && e.name === "QuotaExceededError" ? "พื้นที่ในเครื่องเต็ม บัดดี้เก็บงานนี้ไม่ได้ค่ะ ลบงานเก่าที่ไม่ใช้ได้ในหน้าผลงาน" : "บัดดี้เก็บงานนี้ในเครื่องไม่ได้ค่ะ", 5200);
+      }
+      return false;
+    }
+  }
+  const saveSoon = (page) => { if (page && SESSION_PAGES.includes(page)) SESS.page = page; clearTimeout(SESS.timer); SESS.timer = setTimeout(() => saveSession(), 500); };
+  async function listSessions() { try { const a = await SDB.all(); return (a || []).sort((x, y) => (y.updated || "").localeCompare(x.updated || "")); } catch (e) { return []; } }
+  async function resumeSession(id, page) {
+    let rec = null;
+    try { rec = await SDB.get(id); } catch (e) {}
+    if (!rec) { toast("ไม่พบงานนี้ในเครื่องแล้วค่ะ"); return false; }
+    if (state.before && state.before.aiAbort) { try { state.before.aiAbort.abort(); } catch (e) {} }
+    clearPhotos();
+    const before = await unpackPhoto(rec.before), after = await unpackPhoto(rec.after);
+    let batch = null;
+    if (rec.batch && rec.batch.items) batch = { items: (await Promise.all(rec.batch.items.map(unpackPhoto))).filter(Boolean), ai: rec.batch.ai || null, aiMeta: rec.batch.aiMeta || null, aiError: rec.batch.aiError || null };
+    if (before) before._sid = rec.id;
+    Object.assign(state, { before, after, compare: rec.compare || null, chat: rec.chat || [], batch, pending: null, resultBack: rec.resultBack || "home" });
+    Object.assign(SESS, { id: rec.id, created: rec.created, thumb: rec.thumb || null, draft: rec.draft || "", pendingQ: rec.pendingQ || "", page: rec.page || "result", warned: false });
+    try { localStorage.setItem("cb_cur_session", rec.id); } catch (e) {}
+    let to = page || rec.page || (batch ? "batch" : "result");
+    if (!before && to !== "batch") to = batch ? "batch" : "home";
+    if (to === "compare" && !after) to = "result";
+    go(to);
+    return true;
+  }
+  function agoTH(iso) {
+    const t = new Date(iso).getTime(); if (!t) return "";
+    const m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return "เมื่อสักครู่";
+    if (m < 60) return `${m} นาทีที่แล้ว`;
+    const h = Math.round(m / 60); if (h < 24) return `${h} ชั่วโมงที่แล้ว`;
+    return new Date(iso).toLocaleString("th-TH", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  }
+  const PAGE_TH = { result: "ผลวิเคราะห์", adjust: "วิธีถ่ายใหม่", compare: "ก่อน–หลัง", chat: "คุยกับบัดดี้", tryon: "ดูตอนใช้งานจริง", batch: "ผลภาพชุด" };
+  function sessLine(rec) { const n = (rec.chat || []).filter((m) => m.role === "user").length; return [agoTH(rec.updated), n ? `คุยแล้ว ${n} ข้อความ` : PAGE_TH[rec.page] || ""].filter(Boolean).join(" · "); }
+  async function fillResume() {
+    const slot = document.getElementById("resumeSlot"); if (!slot) return;
+    const list = await listSessions(), rec = list[0];
+    if (!rec || !document.body.contains(slot)) { if (slot) slot.innerHTML = ""; return; }
+    const single = rec.kind !== "batch";
+    slot.innerHTML = `<div class="resume">${rec.thumb ? `<img src="${rec.thumb}" alt="">` : `<span></span>`}<div class="rt"><b>ทำงานต่อกับบัดดี้</b><span>${esc(rec.title || "งานล่าสุด")} · ${esc(sessLine(rec))}</span></div>
+      <div class="ra"><button class="btn btn-cream" type="button" data-resume="${rec.id}" data-page="${single ? "result" : "batch"}">ดูผลเดิม</button>${single ? `<button class="btn btn-amber" type="button" data-resume="${rec.id}" data-page="chat">คุยต่อ</button>` : ""}</div></div>`;
+  }
+  document.addEventListener("click", (e) => { const b = e.target.closest("[data-resume]"); if (!b) return; e.preventDefault(); resumeSession(b.dataset.resume, b.dataset.page || ""); });
+  async function fillSessions() {
+    const box = document.getElementById("sessBox"); if (!box) return;
+    const list = await listSessions();
+    if (!document.body.contains(box)) return;
+    box.innerHTML = list.length ? `<h2 class="works-h">งานล่าสุด</h2><div class="sesslist">${list.map((r) => `<div class="sess">${r.thumb ? `<img src="${r.thumb}" alt="">` : `<span></span>`}<button class="open" type="button" data-resume="${r.id}" data-page=""><b>${esc(r.title || "งาน")}</b><span>${esc(sessLine(r))}</span></button><button class="del" type="button" data-delsess="${r.id}" aria-label="ลบงานนี้">${I("trash", 20)}</button></div>`).join("")}</div>
+      <p class="cap muted" style="margin-top:10px">บัดดี้เก็บงานและบทสนทนาไว้ในเครื่องนี้ให้อัตโนมัติ ถ้าล้างข้อมูลเว็บหรือถอนแอป งานอาจหายได้ค่ะ</p>` : "";
+    const empty = document.getElementById("worksEmpty"); if (empty) empty.hidden = !!list.length || loadWorks().length > 0;
+  }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-delsess]"); if (!b) return; e.preventDefault();
+    if (!window.confirm("ลบงานนี้ออกจากเครื่อง รูปและบทสนทนาของงานนี้จะหายไป ลบแล้วกู้คืนไม่ได้")) return;
+    try { await SDB.del(b.dataset.delsess); toast("ลบงานนี้แล้วค่ะ"); } catch (er) { toast("ลบไม่สำเร็จค่ะ"); }
+    if (b.dataset.delsess === SESS.id) { SESS.id = null; try { localStorage.removeItem("cb_cur_session"); } catch (er) {} }
+    fillSessions();
+  });
+  window.addEventListener("pagehide", () => { if (SESS.id && (state.before || state.batch)) saveSession(); });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden" && SESS.id && (state.before || state.batch)) saveSession(); });
 
   /* ---------- inputs ---------- */
   const pick = (list) => { const fs = Array.from(list || []); if (!fs.length) return; if (fs.length > MAX_BATCH) toast(`เลือกได้สูงสุด ${MAX_BATCH} รูป จะใช้ ${MAX_BATCH} รูปแรก`, 3500); fs.length === 1 ? runMain(fs[0]) : runBatch(fs); };
@@ -3113,10 +3367,15 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   document.querySelectorAll("[data-ic]").forEach((el) => (el.innerHTML = I(el.dataset.ic, 24)));
 
   /* ---------- boot ---------- */
-  show(location.hash.slice(1) || "home");
+  (function boot() {
+    const n = location.hash.slice(1) || "home";
+    let cur = ""; try { cur = localStorage.getItem("cb_cur_session") || ""; } catch (e) {}
+    if (SESSION_PAGES.includes(n) && cur) { show("home"); resumeSession(cur, n).then((ok) => { if (!ok) location.replace("#home"); }); }
+    else show(n);
+  })();
   maybeSplash();
   PCCoach.initAI().then(() => { const n = location.hash.slice(1) || "home"; renderHome(); if (["profile", "chat"].includes(n)) show(n); });
-  window.PCApp = { state, runMain, runAfter, runBatch, prepare };
+  window.PCApp = { state, runMain, runAfter, runBatch, prepare, coach: PCCoach, sessions: SDB, sess: SESS, resumeSession, listSessions };
 })();
 </script>
 </body>

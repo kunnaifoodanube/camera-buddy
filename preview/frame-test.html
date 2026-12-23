@@ -11,6 +11,7 @@ document.getElementById("lab").textContent = "";
 f.src = src + "?t=" + Date.now() + "#home";
 f.onload = () => {
   const d = f.contentDocument, W = f.contentWindow;
+  if (q.get("fakeai")) { W.__aiCalls = 0; const arm = () => { const C = W.PCApp && W.PCApp.coach; if (!C) return; C.AI.kind = "test"; C.callAI = async (p, imgs) => { W.__aiCalls++; await new Promise((r) => setTimeout(r, 300)); return { text: "คำตอบทดสอบจากบัดดี้ " + W.__aiCalls + "\n\nลองถือมือถือให้นิ่งแล้วแตะโฟกัสที่ตัวหลักนะคะ", engine: "test", model: "test" }; }; }; arm(); setTimeout(arm, 1500); setTimeout(arm, 3000); }
   if (z !== 1) { const s = d.createElement("style"); s.textContent = "html{zoom:" + z + "}"; d.head.appendChild(s); }
   if (v === "result") {
     const demo = (W.PC_DEMOS || [])[+(q.get("d") || 2)], bin = atob(demo.src.split(",")[1]), u8 = new Uint8Array(bin.length);
