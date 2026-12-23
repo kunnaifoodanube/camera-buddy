@@ -2930,7 +2930,9 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
         <input id="chatIn" placeholder="${ok ? "พิมพ์ถามบัดดี้ได้เลย..." : "ต้องเชื่อม AI ก่อน"}" ${ok ? "" : "disabled"} autocomplete="off" maxlength="400">
         <button class="send" type="submit" aria-label="ส่ง" ${ok ? "" : "disabled"}>${I("send", 22)}</button></form>`;
     const msgs = $("#msgs"); msgs.scrollTop = msgs.scrollHeight;
-    requestAnimationFrame(() => { if (v.classList.contains("on")) window.scrollTo(0, document.documentElement.scrollHeight); }); // newest message in view
+    const toEnd = () => { msgs.scrollTop = msgs.scrollHeight; if (v.classList.contains("on")) window.scrollTo(0, document.documentElement.scrollHeight); }; // newest message in view
+    requestAnimationFrame(toEnd); setTimeout(toEnd, 250);
+    msgs.querySelectorAll("img").forEach((im) => { if (!im.complete) im.addEventListener("load", toEnd, { once: true }); });
     const cin = $("#chatIn");
     if (cin && ok) { cin.value = SESS.pendingQ || SESS.draft || ""; cin.addEventListener("input", () => { SESS.draft = cin.value; if (SESS.id) saveSoon(); }); }
     $("#chatImg").onclick = () => $("#inChat").click();
