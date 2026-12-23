@@ -8,7 +8,8 @@ const q = new URLSearchParams(location.search), w = +q.get("w") || 390, h = +q.g
 try { localStorage.removeItem("cbTheme"); localStorage.setItem("cb_splash", "1"); if (q.get("th")) localStorage.setItem("cbTheme", JSON.stringify({ th: q.get("th"), bg: q.get("bg") || "grid", font: "classic" })); } catch (e) {}
 const f = document.getElementById("f"); f.style.width = w + "px"; f.style.height = h + "px";
 document.getElementById("lab").textContent = "";
-f.src = src + "?t=" + Date.now() + "#home";
+const start = () => { f.src = src + "?t=" + Date.now() + "#home"; };
+if (q.get("wipe")) { try { localStorage.removeItem("cb_works"); localStorage.removeItem("cb_cur_session"); } catch (e) {} const r = indexedDB.deleteDatabase("camera-buddy"); r.onsuccess = r.onerror = r.onblocked = start; } else start();
 f.onload = () => {
   const d = f.contentDocument, W = f.contentWindow;
   if (q.get("fakeai")) { W.__aiCalls = 0; const arm = () => { const C = W.PCApp && W.PCApp.coach; if (!C) return; C.AI.kind = "test"; C.callAI = async (p, imgs) => { W.__aiCalls++; await new Promise((r) => setTimeout(r, 300)); return { text: "คำตอบทดสอบจากบัดดี้ " + W.__aiCalls + "\n\nลองถือมือถือให้นิ่งแล้วแตะโฟกัสที่ตัวหลักนะคะ", engine: "test", model: "test" }; }; }; arm(); setTimeout(arm, 1500); setTimeout(arm, 3000); }
