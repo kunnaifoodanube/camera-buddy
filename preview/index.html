@@ -934,6 +934,7 @@ body[data-bg=note] .app{background-image:linear-gradient(90deg,transparent 30px,
 .sess .open b{display:block;font-size:16px;font-weight:600;line-height:1.35}
 .sess .open span{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
 .sess .del{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.nw{font-style:normal;white-space:nowrap}
 .works-h{font-size:var(--fs-sec,20px);font-weight:600;margin:6px 0 10px}
 .chat .composer{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 </style>
@@ -2214,7 +2215,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
   function closeSheet() { $("#sheet").classList.remove("on"); }
   $("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet" || e.target.closest("[data-close]")) closeSheet(); });
   /* ---------- THEME (v0.9.0, owner 2026-12-22): the student picks colour, background and font; saved on this phone only ---------- */
-  const THEMES = [["tea", "มัทฉะลาเต้", "#FAF9F5", "#5FAA8E"], ["sunny", "ฮันนี่โทสต์", "#FFF8E6", "#FFC845"], ["sky", "บลูฮาวาย", "#7FD3FF", "#FFD23F"], ["pink", "บิงซูสตรอว์เบอร์รี", "#FF9EC6", "#6E44FF"], ["lemon", "เลมอนโซดา", "#FFD84D", "#2B2B2B"], ["mint", "มิ้นต์ช็อกชิป", "#7FE3C6", "#FF7A59"], ["candy", "มาร์ชเมลโล่", "#FFF3F8", "#E84D8A"], ["white", "นมสด", "#FFFFFF", "#1F1F1F"], ["dark", "ไข่มุกดำ", "#17181A", "#FFC845"]];
+  const THEMES = [["tea", "มัทฉะลาเต้", "#F4F7F3", "#5FAA8E"], ["sunny", "ฮันนี่โทสต์", "#FFF8EC", "#E8A33D"], ["sky", "บลูฮาวาย", "#EAF7FF", "#327AA4"], ["pink", "บิงซูสตรอว์เบอร์รี", "#FFF0F5", "#C44D79"], ["lemon", "เลมอนโซดา", "#FFF7D6", "#F2C94C"], ["mint", "มิ้นต์ช็อกชิป", "#EAF7F0", "#287D69"], ["candy", "มาร์ชเมลโล่", "#FCF3F8", "#B65A93"], ["white", "นมสด", "#F7F6F3", "#2E2E2E"], ["dark", "ไข่มุกดำ", "#1D2027", "#F3C969"]];
   const BGS = [["grid", "ตาราง"], ["note", "สมุดจด"], ["dot", "จุด"], ["plain", "เรียบ"]];
   const FONTS = [["classic", "คลาสสิค", '"Noto Sans Thai"'], ["itim", "น่ารัก", '"Itim"'], ["mali", "ลายมือ", '"Mali"']];
   const TH = { th: "tea", bg: "grid", font: "classic" }; // owner 2026-12-22: default ใบชา + ตาราง + คลาสสิค
@@ -2970,7 +2971,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const v = $("#v-works"), w = loadWorks();
     setTimeout(fillSessions, 0);
     v.innerHTML = `${topbar("ผลงานของฉัน", null)}<div class="page"><div id="sessBox"></div>${w.length ? `<h2 class="works-h" style="margin-top:18px">ผลงานที่บันทึกไว้</h2><div class="grid2">${w.map((x) => `<button class="wk" data-id="${x.id}"><img src="${x.thumb}" alt="ผลงาน">${RX.R[x.reaction] && RX.R[x.reaction].text ? `<span class="pill${PRAISE.includes(x.reaction) ? " praise" : ""}">${esc(RX.R[x.reaction].text)}</span>` : ""}<div class="meta"><b>${esc(PCCoach.GENRES[x.genre] || "ภาพ")}</b><span>${new Date(x.date).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "2-digit" })}</span></div></button>`).join("")}</div>
-      <p class="cap muted" style="margin-top:14px">ผลงานเก็บในเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเว็บหรือถอนแอป ผลงานอาจหายได้</p>`
+      <p class="cap muted" style="margin-top:14px">งานและบทสนทนาเก็บในเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเว็บหรือถอนแอป งานอาจหายได้</p>`
       : `<div class="empty" id="worksEmpty"><div class="glow">${pose("standing", 150)}</div><h2>ยังไม่มีผลงาน</h2><p class="muted">เลือกรูปให้บัดดี้ดู งานจะเก็บไว้ที่นี่ให้อัตโนมัติ</p><a class="btn btn-amber" href="#home">${I("image", 22)}เลือกรูป</a></div>`}</div>`;
     v.querySelectorAll(".wk").forEach((el) => el.addEventListener("click", () => { state.workId = el.dataset.id; go("work"); }));
   }
@@ -3336,7 +3337,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const list = await listSessions(), rec = list[0];
     if (!rec || !document.body.contains(slot)) { if (slot) slot.innerHTML = ""; return; }
     const single = rec.kind !== "batch";
-    slot.innerHTML = `<div class="resume">${rec.thumb ? `<img src="${rec.thumb}" alt="">` : `<span></span>`}<div class="rt"><b>ทำงานต่อกับบัดดี้</b><span>${esc(rec.title || "งานล่าสุด")} · ${esc(sessLine(rec))}</span></div>
+    slot.innerHTML = `<div class="resume">${rec.thumb ? `<img src="${rec.thumb}" alt="">` : `<span></span>`}<div class="rt"><b>ทำงานต่อกับบัดดี้</b><span>${[rec.title || "งานล่าสุด", ...sessLine(rec).split(" · ")].map((t) => `<i class="nw">${esc(t)}</i>`).join(" · ")}</span></div>
       <div class="ra"><button class="btn btn-cream" type="button" data-resume="${rec.id}" data-page="${single ? "result" : "batch"}">ดูผลเดิม</button>${single ? `<button class="btn btn-amber" type="button" data-resume="${rec.id}" data-page="chat">คุยต่อ</button>` : ""}</div></div>`;
   }
   document.addEventListener("click", (e) => { const b = e.target.closest("[data-resume]"); if (!b) return; e.preventDefault(); resumeSession(b.dataset.resume, b.dataset.page || ""); });
@@ -3344,8 +3345,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     const box = document.getElementById("sessBox"); if (!box) return;
     const list = await listSessions();
     if (!document.body.contains(box)) return;
-    box.innerHTML = list.length ? `<h2 class="works-h">งานล่าสุด</h2><div class="sesslist">${list.map((r) => `<div class="sess">${r.thumb ? `<img src="${r.thumb}" alt="">` : `<span></span>`}<button class="open" type="button" data-resume="${r.id}" data-page=""><b>${esc(r.title || "งาน")}</b><span>${esc(sessLine(r))}</span></button><button class="del" type="button" data-delsess="${r.id}" aria-label="ลบงานนี้">${I("trash", 20)}</button></div>`).join("")}</div>
-      <p class="cap muted" style="margin-top:10px">บัดดี้เก็บงานและบทสนทนาไว้ในเครื่องนี้ให้อัตโนมัติ ถ้าล้างข้อมูลเว็บหรือถอนแอป งานอาจหายได้ค่ะ</p>` : "";
+    box.innerHTML = list.length ? `<h2 class="works-h">งานล่าสุด</h2><div class="sesslist">${list.map((r) => `<div class="sess">${r.thumb ? `<img src="${r.thumb}" alt="">` : `<span></span>`}<button class="open" type="button" data-resume="${r.id}" data-page=""><b>${esc(r.title || "งาน")}</b><span>${sessLine(r).split(" · ").map((t) => `<i class="nw">${esc(t)}</i>`).join(" · ")}</span></button><button class="del" type="button" data-delsess="${r.id}" aria-label="ลบงานนี้">${I("trash", 20)}</button></div>`).join("")}</div>${loadWorks().length ? "" : `<p class="cap muted" style="margin-top:12px">งานและบทสนทนาเก็บในเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเว็บหรือถอนแอป งานอาจหายได้</p>`}` : "";
     const empty = document.getElementById("worksEmpty"); if (empty) empty.hidden = !!list.length || loadWorks().length > 0;
   }
   document.addEventListener("click", async (e) => {
