@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Camera Buddy">
-<script src="https://js.puter.com/v2/"></script>
+<script src="https://js.puter.com/v2/" async onload="window.__cbPuterLoaded=1;window.__cbPuterReady&&window.__cbPuterReady()"></script>
 <style>/* Camera Buddy — UI v0.7 · Natural Light Photography (Production Assets v2, tokens.json)
    Cream background, white cards, sage actions, sky + sunlight accents. No dark UI, no sweet pink.
    Text contrast checked to WCAG AA: ink #273B38, muted #5E6E69, sage button #4E7264 with white text (5.4:1). */
@@ -1939,6 +1939,9 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
   async function puterModels() {
     try { const l = await window.puter.ai.listModels(); return (l || []).map((m) => (typeof m === "string" ? m : m.id)).filter(Boolean); } catch (e) { return []; }
   }
+  function withTimeout(pr, ms) { // v1.0.1: an AI call that hangs ends with a clear message instead of waiting forever
+    return new Promise((res, rej) => { const t = setTimeout(() => { const e = new Error("timeout"); e.code = "timeout"; rej(e); }, ms); pr.then((v) => { clearTimeout(t); res(v); }, (e) => { clearTimeout(t); rej(e); }); });
+  }
   function raceAbort(pr, signal) {
     if (!signal) return pr;
     return new Promise((res, rej) => {
@@ -1963,6 +1966,7 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
     } catch (x) { raw = String(e); }
     raw = String(raw || "unknown").slice(0, 300);
     const err = new Error(raw); err.raw = raw;
+    if (e && e.code === "timeout") { err.code = "timeout"; return err; }
     err.code = /insufficient|funds|credit|balance|upgrade|402|usage.?limit|limit.?exceeded|allowance/i.test(raw) ? "puter_credit"
       : /429|rate/i.test(raw) ? "rate_limited"
       : /not.?signed|sign.?in|unauthori[sz]ed|auth|401|token/i.test(raw) ? "not_granted" : "ai_error";
@@ -2055,7 +2059,7 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
           if (signal && signal.aborted) { const e = new Error("aborted"); e.name = "AbortError"; throw e; }
         }
         try {
-          const r = await raceAbort(send(), signal);
+          const r = await raceAbort(withTimeout(send(), 45000), signal);
           if (r && (r.success === false || (r.error && !r.message))) throw r;
           const text = puterText(r);
           if (!text) { const e = new Error("AI ตอบกลับมาว่างเปล่า"); e.code = "empty"; throw e; }
@@ -2063,7 +2067,7 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
         } catch (e) {
           if (e && e.name === "AbortError") throw e;
           lastErr = puterError(e);
-          if (lastErr.code !== "ai_error") throw lastErr; // credit, sign-in or rate limit: retrying will not help
+          if (lastErr.code !== "ai_error") throw lastErr; // credit, sign-in, rate limit or too slow: retrying will not help
           try { console.warn("[Camera Buddy] AI attempt", i + 1, "failed:", lastErr.raw); } catch (x) {}
         }
       }
@@ -2096,6 +2100,7 @@ score คือจำนวนดาวรวม 1–5 (แอปแสดงเ
     if (code === "not_granted") return "การเข้าสู่ระบบ Puter หมดอายุค่ะ ไปที่หน้าโปรไฟล์ กดออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
     if (code === "rate_limited") return "ตอนนี้มีคนใช้ AI เยอะค่ะ รอสัก 1–2 นาทีแล้วกด \"ให้ AI ดูอีกครั้ง\" — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
     if (code === "puter_credit") return "AI ฟรีของบัญชี Puter นี้ใช้ครบแล้วในเดือนนี้ค่ะ — บัดดี้ยังดูให้แบบคร่าว ๆ ได้นะคะ";
+    if (code === "timeout") return "AI ตอบช้ากว่าปกติค่ะ อาจเป็นเพราะเน็ตช้าหรือคนใช้เยอะ ลองกด \"ให้ AI ดูอีกครั้ง\" อีกสักพัก — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
     if (code === "no_ai") return "ยังไม่ได้เข้าสู่ระบบ Puter ค่ะ เข้าสู่ระบบได้ที่หน้าแรกหรือหน้าโปรไฟล์ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
     return "บัดดี้ต่อ AI ไม่สำเร็จค่ะ ลองกด \"ให้ AI ดูอีกครั้ง\" ถ้ายังไม่ได้ ให้ออกจากระบบ Puter แล้วเข้าใหม่ — ตอนนี้บัดดี้ดูให้แบบคร่าว ๆ ก่อนนะคะ";
   }
@@ -2169,7 +2174,7 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
 ;
 /* Camera Buddy — UI v0.7 (Natural Light Photography · Production Assets v2 · 2026-11-22) */
 (() => {
-  const APP_VERSION = "1.0.0";
+  const APP_VERSION = "1.0.1";
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])).replace(/ ([ๆฯ])/g, "\u00a0$1"); // v0.9.5: never start a line with ๆ
   const I = CBIcons.icon, D = PCCoach.DIMS, RX = CBReactions;
@@ -2652,7 +2657,9 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
       const v = (await r.text()).trim();
       if (!v || v === APP_VERSION) return;
       const h = (location.hash || "#home").slice(1);
-      if (["home", "tips", "works", "profile", ""].includes(h)) { history.replaceState(null, "", location.pathname + "#home"); location.reload(); }
+      let tried = ""; try { tried = sessionStorage.getItem("cb_reload_for") || ""; } catch (e) {}
+      if (tried === v) return; // already reloaded once for this version: the service worker picks it up on the next open
+      if (["home", "tips", "works", "profile", ""].includes(h)) { try { sessionStorage.setItem("cb_reload_for", v); } catch (e) {} history.replaceState(null, "", location.pathname + "#home"); location.reload(); }
       else toast("มีเวอร์ชันใหม่ของแอปแล้ว กลับหน้าแรกเพื่ออัปเดตค่ะ", 3500);
     } catch (e) {}
   }
@@ -3380,7 +3387,12 @@ if (typeof module !== "undefined") module.exports = PCPrinciples;
     else show(n);
   })();
   maybeSplash();
-  PCCoach.initAI().then(() => { const n = location.hash.slice(1) || "home"; renderHome(); if (["profile", "chat"].includes(n)) show(n); });
+  // v1.0.1 (tester feedback 11 and 16 Dec: "กดเข้าแอปแล้วค้าง"): the Puter script now loads in the background, so the app
+  // opens even when js.puter.com is slow. When it arrives, the AI state is read again and the open page refreshes.
+  const afterAI = () => { const n = location.hash.slice(1) || "home"; if (n === "home" || n === "") renderHome(); if (["profile", "chat"].includes(n)) show(n); };
+  PCCoach.initAI().then(afterAI);
+  window.__cbPuterReady = () => PCCoach.initAI().then(afterAI);
+  if (window.__cbPuterLoaded) window.__cbPuterReady();
   window.PCApp = { state, runMain, runAfter, runBatch, prepare, coach: PCCoach, sessions: SDB, sess: SESS, resumeSession, listSessions };
 })();
 </script>
